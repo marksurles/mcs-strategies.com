@@ -42,15 +42,36 @@
   <div class="wrap">
     <p class="kicker">Selected work</p>
     <h1>Thirty years of software that <em>created markets.</em></h1>
-    <p class="lede">From the first desktop 3D modeling software for drug design to AI-native builds in 2026.
+    <p class="lede">From the first desktop 3D modeling software for drug design to the AI-native builds I have made at
+      MCS Strategies in the last six months.
       For current products, see <a href="/products.html" style="color:#fff">Answer Reel and PillSheet</a>.</p>
   </div>
 </section>
 
 <section>
   <div class="wrap">
-    <div class="section-head"><p class="eyebrow">Built with AI, 2025–2026</p><h2>Expert-checked, not just plausible.</h2>
+    <div class="section-head"><p class="eyebrow">Built with AI at MCS · the last six months</p><h2>Expert-checked, not just plausible.</h2>
       <p>I choose problems where I can verify every answer. That is how I learned what AI-built software can be trusted to do.</p></div>
+    <div class="grid g3 briefs" style="margin-bottom:24px">
+      <article class="card tile">
+        <a class="shot" href="#sculpt"><img src="/assets/sculpt.jpg" width="800" height="1031" alt="" loading="lazy"></a>
+        <h3><a href="#sculpt">Sculpt, rebuilt</a></h3>
+        <p class="muted">My 1992 Ph.D. software, rebuilt from the original papers in about a week and checked by its author.</p>
+        <a class="more" href="#sculpt">Details ↓</a>
+      </article>
+      <article class="card tile">
+        <a class="shot text" href="#document-qa" style="text-decoration:none" aria-label="Long-document Q&amp;A details"><b>Q</b> Contrast dosing across the treatment arms.<br><br><b>A</b> Arm A starts at… Arm B adds…<br><br><b>Sources</b> §6.2 p.41 · Table 4 p.43</a>
+        <h3><a href="#document-qa">Long-document Q&amp;A</a></h3>
+        <p class="muted">Ask a 100-page trial protocol a question; get an answer that cites the exact pages.</p>
+        <a class="more" href="#document-qa">Details ↓</a>
+      </article>
+      <article class="card tile">
+        <a class="shot" href="#course-builder"><img src="/assets/course-builder.jpg" width="1200" height="842" alt="" loading="lazy"></a>
+        <h3><a href="#course-builder">Disease courses, drafted by AI</a></h3>
+        <p class="muted">Learning objectives in; a narrated, fully referenced 30-minute course out, in three hours for about $100.</p>
+        <a class="more" href="#course-builder">Details ↓</a>
+      </article>
+    </div>
     <article class="work-item" id="sculpt">
       <div class="media"><img src="/assets/sculpt.jpg" width="800" height="1031" alt="Sculpt rebuilt: a protein rendered with ribbons, atoms, and hydrogen bonds on a dark background." loading="lazy"></div>
       <div>
@@ -74,10 +95,29 @@
         <p>Clinical teams live inside 100+ page trial protocols, where the answer to one question spans a multi-page table,
           three sections, and an amendment. Generic chat tools lose that structure. This system keeps it: an AI agent
           navigates the document's own section tree and answers with clickable, page-anchored citations.</p>
-        <p>I built it twice: by hand in 2025 (custom retrieval, structure-preserving parsing, specialist agents per question
-          type), then rebuilt API-first in 2026 with an evaluation set and a latency budget.</p>
+        <p>I built it twice: first by hand (custom retrieval, structure-preserving parsing, specialist agents per question
+          type), then rebuilt API-first with an evaluation set and a latency budget.</p>
         <dl>
           <dt>Built as</dt><dd>An embeddable API for document-heavy products, plus a review UI.</dd>
+        </dl>
+      </div>
+    </article>
+
+    <article class="work-item" id="course-builder">
+      <div class="media"><img src="/assets/course-builder.jpg" width="1200" height="842" alt="A screen from the AI-built multiple myeloma course: the continuum from MGUS to smoldering to active myeloma, with prevalence figures." loading="lazy"></div>
+      <div>
+        <h2>Disease courses, drafted by AI</h2>
+        <p>For thirteen years I ran a company whose product was expert-built disease education. In November 2026 I tested
+          how much of that work AI can now do: a 30-minute, fully referenced course on multiple myeloma, from learning
+          objectives to a narrated, interactive course with captions and layouts for phone and tablet.</p>
+        <p>Building the system took one person about a week. Building the course took about three hours and $100 of AI
+          compute: 7 chapters, 53 narrated screens, and 87 references. Every claim cites a source checked against PubMed,
+          with its location. At each stage (outline, storyboard, finished course) a reviewer approves or adds notes, and
+          gets a short “for your review” list, not raw machine output.</p>
+        <dl>
+          <dt>Inside</dt><dd>A research library, an outline checked against the objectives, a storyboard writer, claim-to-source checks, a layout planner, AI narration, and an independent AI scorer.</dd>
+          <dt>Built as</dt><dd>A service with an API and a review interface, for any disease and any audience.</dd>
+          <dt>Status</dt><dd>Proof of concept; the course has not been medically reviewed.</dd>
         </dl>
       </div>
     </article>

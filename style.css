@@ -111,6 +111,11 @@ section.alt .card{background:var(--bg)}
 .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:auto;padding-top:14px}
 .tags span{font-size:12.5px;background:var(--chip);color:var(--accent);padding:4px 9px;border-radius:999px;font-weight:600}
 
+.tile .shot.contain{background:#fff;display:flex;align-items:center;padding:12px}
+.tile .shot.contain img{object-fit:contain;object-position:center}
+.briefs .tile h3 a{color:inherit;text-decoration:none}
+.briefs .tile .more{margin-top:auto;padding-top:12px;font-weight:600;text-decoration:none}
+
 /* Work detail page */
 .work-item{display:grid;grid-template-columns:1fr 1.25fr;gap:48px;padding:56px 0;border-top:1px solid var(--line)}
 .work-item:first-of-type{border-top:0}
