@@ -246,3 +246,7 @@ section.alt .card{background:var(--bg)}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 @media print{.site-header,.hero::after,.actions{display:none}.hero,.contact{background:none;color:#000}}
+
+.claim > *{min-width:0}
+.claim-stack .prose{max-width:760px}
+.claim-stack .baseline{margin-top:36px}

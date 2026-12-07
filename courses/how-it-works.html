@@ -48,7 +48,7 @@
     <nav class="toc" aria-label="On this page">
       <a href="#failure">Why course agents fail</a><a href="#lessons">Lessons</a><a href="#pipeline">The pipeline</a><a href="#roles">Roles and models</a>
       <a href="#gates">Quality gates</a><a href="#patient">The patient profile</a><a href="#people">Where people come in</a>
-      <a href="#cost">Time and cost</a><a href="#engineering">Engineering</a>
+      <a href="#cost">Time and cost</a><a href="#engineering">Engineering</a><a href="#field">Against the field</a>
     </nav>
   </div>
 </section>
@@ -237,9 +237,8 @@
     <div class="table-wrap">
       <table>
         <tbody>
-          <tr><td>Patient course, 9 chapters</td><td>Under $300 of AI compute at list prices, including every rebuild through publication; about $16 of it billed through the API, the rest on a Claude subscription</td></tr>
-          <tr><td>Plan to published</td><td>6 days for the patient course, chapters built one after another in a paced queue</td></tr>
-          <tr><td>For comparison</td><td>An hour of animated patient video at published agency rates ($3k–25k a minute): $190k–$1.6M, before review and revisions</td></tr>
+          <tr><td>Build time</td><td>A chapter builds unattended in hours, in a queue that paces itself; review, not production, sets the schedule</td></tr>
+          <tr><td>Compute</td><td>A small line item, rebuilds included: the real cost of a course is design and expert review</td></tr>
           <tr><td>Where the money goes</td><td>The animator is over 80% of a story chapter's cost: the next model A/B test</td></tr>
           <tr><td>A cut found by measuring</td><td>Each command-line model call was carrying 8,800 tokens of developer context; stripping it cut cost per chapter by about 17%</td></tr>
           <tr><td>Long builds</td><td>Jobs are idempotent and queued; the queue paces itself by subscription usage, pauses at the cap, and resumes after the reset</td></tr>
@@ -272,6 +271,43 @@
   </div>
 </section>
 
+
+<section id="field" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Against the field</p>
+      <h2>The full comparison against ten public sources.</h2>
+      <p>Patient groups, academic medical centers and brand sites, each scored alone on the standard patient-education
+        instruments: fifteen public pieces from ten sources. Ours scored at the top for understandability and was the only
+        one where the learner does anything. A patient story video was more engaging; we would expect that.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th>Source</th><th>Format</th><th>Understandable</th><th>Actionable</th><th>SAM</th><th>Interactive</th><th>Engaging</th></tr></thead>
+        <tbody>
+          <tr class="ours"><td>This course (3 of 9 chapters)</td><td>Animated story + activities</td><td>100%</td><td>96%</td><td>85%</td><td>3</td><td>4</td></tr>
+          <tr><td>Patient group A</td><td>Animation</td><td>94%</td><td>84%</td><td>77%</td><td>1</td><td>3</td></tr>
+          <tr><td>Academic center A</td><td>Web page</td><td>84%</td><td>40%</td><td>60%</td><td>1</td><td>2.5</td></tr>
+          <tr><td>Patient group B</td><td>Animation</td><td>73%</td><td>42%</td><td>47%</td><td>1</td><td>3.5</td></tr>
+          <tr><td>Brand site B</td><td>Animation</td><td>58%</td><td>67%</td><td>46%</td><td>1</td><td>2</td></tr>
+          <tr><td>Pharma video</td><td>Video</td><td>61%</td><td>n/a*</td><td>42%</td><td>1</td><td>4.5</td></tr>
+          <tr><td>Academic center B</td><td>Web page + video</td><td>58%</td><td>20%</td><td>38%</td><td>1</td><td>2.5</td></tr>
+          <tr><td>Patient group C</td><td>Video</td><td>52%</td><td>58%</td><td>42%</td><td>1</td><td>3</td></tr>
+          <tr><td>Brand site A</td><td>Animation</td><td>58%</td><td>84%</td><td>33%</td><td>1</td><td>2</td></tr>
+          <tr><td>Patient group D</td><td>Animation</td><td>54%</td><td>0%</td><td>30%</td><td>1</td><td>2.5</td></tr>
+          <tr><td>Academic center C</td><td>Web page</td><td>47%</td><td>45%</td><td>30%</td><td>1</td><td>2</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine muted">Understandable and Actionable: PEMAT (AHRQ), where 70% passes. SAM: Suitability Assessment of
+      Materials, where 70% or more is superior. PEMAT and SAM are published instruments; Interactive and Engaging are our
+      own 1–5 rubric. *A story video, not built to instruct. One or two public pieces per source, not a rating of the
+      organization; our chapters 1, 2 and 5 were chosen before scoring. Two AI raters (Claude Fable and Opus) scored each
+      piece alone. A human rater scored three comparators, agreed on 76–81% of PEMAT items, and rated two of them 100%
+      understandable too. Medical accuracy was not scored. December 2026.</p>
+    <p><a class="btn btn-quiet" href="/assets/courses/patient-education-comparison.pdf">Download the one-page comparison (PDF)</a></p>
+  </div>
+</section>
 
 <section class="contact" id="contact">
   <div class="wrap">
