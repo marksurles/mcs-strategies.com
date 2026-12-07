@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How the AI course builder works | MCS Strategies, LLC</title>
+<meta name="description" content="The engineering behind an AI course builder whose output holds up: narrow model roles, code-verified references, separate judges, pinned safety checks, human approval gates, measured cost, and the lessons for any multi-agent pipeline.">
+<link rel="canonical" href="https://mcs-strategies.com/courses/how-it-works.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MCS Strategies, LLC">
+<meta property="og:title" content="How the AI course builder works">
+<meta property="og:description" content="Narrow roles, code that checks them, judges that are not the writer, and people at the gates: the engineering behind multi-agent course building that works.">
+<meta property="og:url" content="https://mcs-strategies.com/courses/how-it-works.html">
+<meta property="og:image" content="https://mcs-strategies.com/assets/courses/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E3A58">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MCS Strategies, LLC home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14537E"/><path d="M8.5 21.5v-12l7.5 7.5 7.5-7.5v12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="8.5" y="24.5" width="15" height="2.5" rx="1" fill="#C45C26"/></svg>
+      <span class="brand-name"><b>MCS</b> Strategies <span>LLC</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/#services">Services</a>
+      <a href="/courses/" aria-current="page">AI courses</a>
+      <a href="/products.html">Products</a>
+      <a href="/work.html">Work</a>
+      <a href="/about.html">About</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero page-hero">
+  <div class="wrap">
+    <p class="kicker"><a href="/courses/" style="color:inherit">AI courses</a> · How it works</p>
+    <h1>Agents with narrow jobs, <em>code that checks them</em>, and people at the gates.</h1>
+    <p class="lede">The engineering behind a multi-agent course builder whose output holds up, and what it teaches about
+      building any pipeline where AI writes something people will rely on.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#failure">Why course agents fail</a><a href="#lessons">Lessons</a><a href="#pipeline">The pipeline</a><a href="#roles">Roles and models</a>
+      <a href="#gates">Quality gates</a><a href="#patient">The patient profile</a><a href="#people">Where people come in</a>
+      <a href="#cost">Time and cost</a><a href="#engineering">Engineering</a>
+    </nav>
+  </div>
+</section>
+
+<section id="failure" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The starting problem</p>
+      <h2>Why "research, write, judge" produces bad courses.</h2>
+      <p>The three-agent pattern fails in predictable ways. Each failure below has a specific fix in this system.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>What goes wrong</th><th>Why</th><th>What this system does instead</th></tr></thead>
+        <tbody>
+          <tr><td>Invented or wrong citations</td><td>The writer is asked to cite and has no way to check</td><td>Code re-fetches every journal reference from PubMed by its ID and rebuilds it from registry data. Unverifiable references are dropped.</td></tr>
+          <tr><td>Claims the source does not say</td><td>The judge sees the claim, not the source</td><td>The reviewer sees the located passage from the open-access full text for each citation. Fixes may only use references already in the library.</td></tr>
+          <tr><td>A list of facts, not a lesson</td><td>Nothing asks for teaching</td><td>The outline must give each screen a cause, an effect and why it matters to the learner, and say what it builds on. Checks flag screens without a reason.</td></tr>
+          <tr><td>The judge likes its own writing</td><td>Same model, same blind spots</td><td>The chapter scorecard uses a different model from the writer; benchmarks use two raters and run pairwise judging in both orders.</td></tr>
+          <tr><td>Good drafts get worse</td><td>Every pass may rewrite anything</td><td>Approved content is frozen. Design steps that would change it raise an error; fixes touch only named screens, with backups.</td></tr>
+          <tr><td>Safety gaps pass review</td><td>An overall score hides one missing warning sign</td><td>A must-teach checklist per chapter (signs, thresholds, when to call) is extracted once from sources and pinned. A gap fails the build. In a side-by-side run, the plain three-agent chain fully taught 1 of 6 items after its judge's revision.</td></tr>
+          <tr><td>The course runs long</td><td>Each stage adds a little</td><td>Narration is budgeted to the voice's measured pace. More than 15% over triggers one automatic trim round, then a gate.</td></tr>
+          <tr><td>Reviewers re-find the same problems</td><td>Feedback fixes the artifact</td><td>Each review note becomes a generator rule plus a regression check, so it cannot come back.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="lessons" class="alt deep">
+  <div class="wrap narrow">
+    <p class="eyebrow">Lessons for any multi-agent build</p>
+    <h2>What made the difference.</h2>
+    <ol class="reasons">
+      <li><b>Verify with code wherever a fact can be fetched.</b> Models are good writers and poor witnesses.</li>
+      <li><b>Fix the generator, never the output.</b> A hand edit helps once; a rule with a regression check helps every course after it.</li>
+      <li><b>Show a sample before you scale.</b> A three-screen sample got a yes in minutes. A day of unsampled visuals got a no.</li>
+      <li><b>Pin what was approved, in code.</b> Without a freeze, every improvement pass is also a chance to break something good.</li>
+      <li><b>Score with a different model, against a published standard.</b> PEMAT and SAM gave comparisons a reviewer can trust.</li>
+      <li><b>Measure cost per stage before optimizing.</b> The biggest saving was hidden context nobody had looked at.</li>
+      <li><b>Spend human time on judgment.</b> Nothing reached a person with open machine findings, and the review became a short triage, not a watch-through.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="pipeline" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The pipeline</p>
+      <h2>From a course definition to a published player.</h2>
+      <p>The only required input is a topic, an audience and learning objectives. Every stage writes validated JSON
+        before the next starts, so any stage can be re-run, resumed or forked.</p>
+    </div>
+    <svg class="pipeline" viewBox="0 0 1040 300" role="img" aria-label="Pipeline diagram: course definition, research, outline, write, check and revise, then content is frozen; story, drawings, voice and render, then review and finalize, then publish. Human approval gates after outline, after checks, and after review.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
+      <style>.m{fill:#E8F0FE;stroke:#4A6FA5}.c{fill:#EEF7EE;stroke:#4F8A4F}.h{fill:#FFF4E0;stroke:#C98A1A}.b{stroke-width:1.5;rx:10}.t{font:600 13px -apple-system,Segoe UI,sans-serif;fill:#1F2A37}.s{font:12px -apple-system,Segoe UI,sans-serif;fill:#4B5563}.g{font:700 11px -apple-system,Segoe UI,sans-serif;fill:#9A5B00;letter-spacing:.04em}.l{stroke:#6B7280;stroke-width:1.5;fill:none;marker-end:url(#ar)}</style>
+      <rect class="h b" x="10" y="40" width="120" height="70"/><text class="t" x="70" y="68" text-anchor="middle">Course definition</text><text class="s" x="70" y="88" text-anchor="middle">topic · audience</text><text class="s" x="70" y="102" text-anchor="middle">objectives · minutes</text>
+      <rect class="m b" x="160" y="40" width="120" height="70"/><text class="t" x="220" y="68" text-anchor="middle">Research</text><text class="s" x="220" y="88" text-anchor="middle">PubMed tool loop</text><text class="s" x="220" y="102" text-anchor="middle">+ code verification</text>
+      <rect class="m b" x="310" y="40" width="120" height="70"/><text class="t" x="370" y="68" text-anchor="middle">Outline</text><text class="s" x="370" y="88" text-anchor="middle">claims → references</text><text class="s" x="370" y="102" text-anchor="middle">ranked for time</text>
+      <rect class="m b" x="460" y="40" width="120" height="70"/><text class="t" x="520" y="68" text-anchor="middle">Write</text><text class="s" x="520" y="88" text-anchor="middle">script · screens</text><text class="s" x="520" y="102" text-anchor="middle">checks · glossary</text>
+      <rect class="m b" x="610" y="40" width="130" height="70"/><text class="t" x="675" y="68" text-anchor="middle">Check and revise</text><text class="s" x="675" y="88" text-anchor="middle">rules · safety list</text><text class="s" x="675" y="102" text-anchor="middle">source passages</text>
+      <rect class="h b" x="770" y="40" width="120" height="70"/><text class="t" x="830" y="68" text-anchor="middle">Content frozen</text><text class="s" x="830" y="88" text-anchor="middle">enforced in code</text><text class="s" x="830" y="102" text-anchor="middle">storyboard .docx</text>
+      <path class="l" d="M130 75H158"/><path class="l" d="M280 75H308"/><path class="l" d="M430 75H458"/><path class="l" d="M580 75H608"/><path class="l" d="M740 75H768"/>
+      <text class="g" x="370" y="30" text-anchor="middle">▲ PERSON APPROVES</text><text class="g" x="830" y="30" text-anchor="middle">▲ EXPERT REVIEW</text>
+      <path class="l" d="M890 75H1000V160H960"/>
+      <rect class="m b" x="830" y="190" width="130" height="70"/><text class="t" x="895" y="218" text-anchor="middle">Tell as story</text><text class="s" x="895" y="238" text-anchor="middle">cast · activities</text><text class="s" x="895" y="252" text-anchor="middle">word budget</text>
+      <rect class="m b" x="670" y="190" width="130" height="70"/><text class="t" x="735" y="218" text-anchor="middle">Draw</text><text class="s" x="735" y="238" text-anchor="middle">scene edits · SVG</text><text class="s" x="735" y="252" text-anchor="middle">animated builds</text>
+      <rect class="c b" x="510" y="190" width="130" height="70"/><text class="t" x="575" y="218" text-anchor="middle">Voice and render</text><text class="s" x="575" y="238" text-anchor="middle">TTS · timings</text><text class="s" x="575" y="252" text-anchor="middle">HTML5 player</text>
+      <rect class="m b" x="350" y="190" width="130" height="70"/><text class="t" x="415" y="218" text-anchor="middle">Review, finalize</text><text class="s" x="415" y="238" text-anchor="middle">screenshots · scores</text><text class="s" x="415" y="252" text-anchor="middle">fix → re-check ×2</text>
+      <rect class="h b" x="190" y="190" width="130" height="70"/><text class="t" x="255" y="218" text-anchor="middle">Self-review gate</text><text class="s" x="255" y="238" text-anchor="middle">scorecard · devices</text><text class="s" x="255" y="252" text-anchor="middle">open findings block</text>
+      <rect class="c b" x="30" y="190" width="130" height="70"/><text class="t" x="95" y="218" text-anchor="middle">Publish</text><text class="s" x="95" y="238" text-anchor="middle">view-only player</text><text class="s" x="95" y="252" text-anchor="middle">private link</text>
+      <path class="l" d="M895 162V188" style="display:none"/><path class="l" d="M960 160H895V188"/>
+      <path class="l" d="M830 225H802"/><path class="l" d="M670 225H642"/><path class="l" d="M510 225H482"/><path class="l" d="M350 225H322"/><path class="l" d="M190 225H162"/>
+      <text class="g" x="255" y="284" text-anchor="middle">▲ PERSON WATCHES</text>
+    </svg>
+    <div class="legend"><span style="--c:#E8F0FE">Model step</span><span style="--c:#EEF7EE">Code only</span><span style="--c:#FFF4E0">Input, gate or hand-off to a person</span></div>
+  </div>
+</section>
+
+<section id="roles" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Roles and models</p>
+      <h2>Each role is a separate call with its own instructions and its own model.</h2>
+      <p>Instructions live in files, not code, so each role can be tested and swapped alone. Model choices are made by
+        A/B tests on a grader, not by habit.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Role</th><th>Model</th><th>Job</th></tr></thead>
+        <tbody>
+          <tr><td>Researcher, outliner</td><td>Claude Opus</td><td>Searches PubMed and guidelines in a tool loop, then plans each screen's claims against the references</td></tr>
+          <tr><td>Author</td><td>Claude Opus</td><td>Narration, screen text, info layers, endnotes, knowledge checks; later, targeted fixes only</td></tr>
+          <tr><td>QC reviewer</td><td>Claude Opus</td><td>Reads each claim against its located source passage; triages findings as fix, expert or ignore</td></tr>
+          <tr><td>Story writer, animator</td><td>Claude Opus</td><td>Re-tells the frozen content with the cast; lays out and times each animated build</td></tr>
+          <tr><td>Illustrator, art director</td><td>Claude Opus (vision)</td><td>Draws mechanisms as SVG; vets every picture for whether it teaches the point</td></tr>
+          <tr><td>Scene artist</td><td>OpenAI image model</td><td>Draws each scene as an edit of the same character sheets, so the cast stays consistent</td></tr>
+          <tr><td>Scorer</td><td>Claude Sonnet</td><td>The chapter scorecard, including PEMAT and SAM for patient material</td></tr>
+          <tr><td>Grader</td><td>Claude Fable</td><td>Benchmarks and pairwise comparisons, run in both orders</td></tr>
+          <tr><td>Voice</td><td>Google text-to-speech</td><td>Narration with timings for every reveal; pronunciations come from the script</td></tr>
+          <tr><td>Listener</td><td>OpenAI Whisper</td><td>Word timings find rushed stretches, which are slowed in place without re-voicing</td></tr>
+          <tr><td>Fact sources</td><td>PubMed, PubMed Central</td><td>Reference metadata and open-access passages, fetched and cached by code</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="gates" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Quality gates</p>
+      <h2>What models judge, what code enforces, and what blocks.</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Gate</th><th>Checked by</th><th>On failure</th></tr></thead>
+        <tbody>
+          <tr><td>Reference exists and matches</td><td>Code (PubMed)</td><td>Reference dropped</td></tr>
+          <tr><td>Every claim cited</td><td>Code</td><td>Error, then revise</td></tr>
+          <tr><td>Claim supported by its source</td><td>Model, with the source passage</td><td>Fix, re-source, or send to an expert</td></tr>
+          <tr><td>Reading level and plain words</td><td>Code (patient profile)</td><td>Error, then revise</td></tr>
+          <tr><td>Must-teach safety items, correct urgency</td><td>Pinned checklist, model check</td><td>Gate: the chapter cannot pass</td></tr>
+          <tr><td>Seat time within 15%</td><td>Code, at the voice's real pace</td><td>One trim round, then gate</td></tr>
+          <tr><td>Approved content unchanged</td><td>Code</td><td>Run stops</td></tr>
+          <tr><td>Slide fits, nothing clipped</td><td>Measured in a real browser</td><td>Screen re-planned</td></tr>
+          <tr><td>Design quality</td><td>Vision model on screenshots</td><td>Weak screens re-planned, bounded rounds</td></tr>
+          <tr><td>Works on Mac, iPhone, Safari</td><td>Browser test matrix</td><td>Blocks the hand-off</td></tr>
+          <tr><td>Open machine findings</td><td>Self-review gate in the publish code</td><td>Nothing reaches a person until they are fixed or triaged</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="muted" style="margin-top:16px">The safety and seat-time gates were added after the myeloma course was published, from what its
+      review taught. Validated on chapter 4: the gate caught all three missing urgent items in an early draft, and flags
+      the two remaining gaps in the published version, which a rebuild under the gate would fix.</p>
+  </div>
+</section>
+
+<section id="patient" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The patient profile</p>
+      <h2>One core, two audiences. The difference is a folder, not a fork.</h2>
+      <p>Everything that depends on the learner (instructions, checks, scoring weights, chapter format) lives in an
+        audience folder. A snapshot test kept the professional course byte-identical while the patient one was built.</p>
+    </div>
+    <div class="grid g2">
+      <div class="card"><h3>Story first, facts second</h3><p class="muted">The chapter is written and checked as plain
+        teaching text, then re-told with Walter, Grace and Priya. The re-telling may not add facts, and a code check keeps chapters
+        from leaning on each other, so any chapter can be used alone.</p></div>
+      <div class="card"><h3>Active learning, used judiciously</h3><p class="muted">Predict pauses, pointing at real
+        controls, sorting, scenario checks with spoken feedback. They are a toolkit, not a quota: the writer uses them
+        where they help someone remember.</p></div>
+      <div class="card"><h3>Fewer numbers, more meaning</h3><p class="muted">Three or four tests a patient will see,
+        no units or reference ranges, and metaphors that animate (a jar filling, cells crowding the marrow).</p></div>
+      <div class="card"><h3>Safety taught to the source</h3><p class="muted">Warning signs, thresholds and when to call
+        come only from cited guidance. Invented timing tiers ("call the same day") were a real failure; now they are a rule.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="people" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Where people come in</p>
+      <h2>Human time goes to judgment, not to proofreading.</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Approve the plan</h3><p class="muted">The outline shows what each screen will teach and
+        which reference supports each claim, before any writing.</p></div>
+      <div class="card"><h3>Expert review</h3><p class="muted">The referenced storyboard exports to Word for a subject
+        expert, with a short "for your review" list of what the machine could not settle.</p></div>
+      <div class="card"><h3>Watch and comment</h3><p class="muted">In the player, each note is tagged to its chapter and
+        screen and routed: layout to re-planning, wording to a targeted fix, chapter-wide notes to a re-layout.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cost" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Time and cost</p>
+      <h2>Every build records its time and spend per stage.</h2>
+      <p>Estimates in the builder come from those records, not guesses.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td>Patient course, 9 chapters</td><td>Under $300 of AI compute at list prices, including every rebuild through publication; about $16 of it billed through the API, the rest on a Claude subscription</td></tr>
+          <tr><td>Plan to published</td><td>6 days for the patient course, chapters built one after another in a paced queue</td></tr>
+          <tr><td>For comparison</td><td>An hour of animated patient video at published agency rates ($3k–25k a minute): $190k–$1.6M, before review and revisions</td></tr>
+          <tr><td>Where the money goes</td><td>The animator is over 80% of a story chapter's cost: the next model A/B test</td></tr>
+          <tr><td>A cut found by measuring</td><td>Each command-line model call was carrying 8,800 tokens of developer context; stripping it cut cost per chapter by about 17%</td></tr>
+          <tr><td>Long builds</td><td>Jobs are idempotent and queued; the queue paces itself by subscription usage, pauses at the cap, and resumes after the reset</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="engineering" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Engineering</p>
+      <h2>Built like a product, by one person with coding agents.</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Service first</h3><p class="muted">One service layer; the command line, the API and the
+        builder app all call the same functions. Long work returns a job id to poll.</p></div>
+      <div class="card"><h3>JSON contracts</h3><p class="muted">Every stage writes a validated model. The Word storyboard
+        and the HTML player are renderings of it, never the source.</p></div>
+      <div class="card"><h3>Fast, honest tests</h3><p class="muted">Over 420 unit tests in about seven seconds. Every external
+        call is mocked, and a test fails if any real model call slips through.</p></div>
+      <div class="card"><h3>Spend caps in code</h3><p class="muted">Every paid run carries a hard dollar cap that stops
+        the run, not a warning.</p></div>
+      <div class="card"><h3>Clean provenance</h3><p class="muted">Third-party reference material lives outside the
+        project. A guard test builds every role's input with that folder unreadable.</p></div>
+      <div class="card"><h3>Hosting</h3><p class="muted">Published courses are static folders on a view-only Cloud Run
+        service at an unguessable link. The builder never leaves my machine.</p></div>
+    </div>
+  </div>
+</section>
+
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Want this for your subject, or your pipeline?</h2>
+    <p>I build these systems and help teams build their own.</p>
+    <div class="grid g3">
+      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=AI%20course%20builder">Email me →</a><p>Courses, or a pipeline that isn't there yet</p></div>
+      <div class="card"><a href="/courses/">See the course →</a><p>The patient course, the comparison, the tour</p></div>
+      <div class="card"><a href="/assets/courses/course-builder-brief.pdf">Two-page brief →</a><p>For your team</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 MCS Strategies, LLC · San Diego, California<br>No cookies or tracking.</div>
+    <nav aria-label="Footer"><a href="/courses/">AI courses</a><a href="/products.html">Products</a><a href="/work.html">Work</a><a href="/about.html">About</a><a href="/pillsheet/">PillSheet support</a><a href="/pillsheet/privacy.html">PillSheet privacy</a><a href="mailto:hello@mcs-strategies.com">Email</a></nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "524bc832831a4cb69624e9e7eacaaf52"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
