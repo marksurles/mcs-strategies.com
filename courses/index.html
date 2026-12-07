@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "Multiple myeloma: a course for patients and caregivers", "url": "https://learn.mcs-strategies.com/c/jp2rwrz8/", "description": "Nine narrated, illustrated chapters, about an hour, on what multiple myeloma is, its tests, treatment and when to call the care team. Built with Course Builder.", "inLanguage": "en", "educationalLevel": "Patients and caregivers", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "MCS Strategies, LLC", "url": "https://mcs-strategies.com/"}}, {"@type": "SoftwareApplication", "name": "Course Builder", "applicationCategory": "EducationalApplication", "url": "https://mcs-strategies.com/courses/", "description": "A multi-agent AI pipeline that researches, writes, illustrates, narrates and checks disease-education courses, with code-verified references and expert approval points.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/about.html"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "Multiple myeloma: a course for patients and caregivers", "url": "https://learn.mcs-strategies.com/c/jp2rwrz8/", "description": "Nine narrated, illustrated chapters, about an hour, on what multiple myeloma is, its tests, treatment and when to call the care team. Built with Course Builder.", "inLanguage": "en", "educationalLevel": "Patients and caregivers", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "MCS Strategies, LLC", "url": "https://mcs-strategies.com/"}}, {"@type": "SoftwareApplication", "name": "Course Builder", "applicationCategory": "EducationalApplication", "url": "https://mcs-strategies.com/courses/", "description": "A multi-agent AI pipeline (13 model roles, 6 models, code gates, 3 human approval points) that researches, writes, illustrates, narrates and checks disease-education courses. On the same chapter and model, the common research-write-judge chain fully taught 1 of 6 must-teach safety items; this pipeline's published chapter taught 4 of 6, and its safety checklist now fails the build on any gap.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/about.html"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -49,7 +49,7 @@
         each stage. <strong>Built by one person in four weeks, after thirteen years running a disease-education company.</strong></p>
       <div class="actions">
         <a class="btn btn-primary" href="https://learn.mcs-strategies.com/c/jp2rwrz8/">Watch the course</a>
-        <a class="btn btn-ghost" href="#tour">Watch the short tour</a>
+        <a class="btn btn-ghost" href="#why">Why it works</a>
       </div>
     </div>
     <figure class="hero-video">
@@ -65,34 +65,13 @@
     <ul>
       <li><b>100%</b><span>understandable on PEMAT, AHRQ's standard for patient materials, in the 3 chapters scored: top of ten public myeloma sources</span></li>
       <li><b>Hands-on</b><span>the only one of the ten where learners answer as they watch, and hear why</span></li>
-      <li><b>Every reference</b><span>re-checked by code against PubMed; one that can't be verified is dropped</span></li>
+      <li><b>Every reference</b><span>verified by code against PubMed; support for each claim checked by a model against the source passage</span></li>
       <li><b>Hours per chapter</b><span>to a narrated, illustrated draft, built unattended; expert review sets the schedule</span></li>
     </ul>
   </div>
 </div>
 
-<section id="tour" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">See it teach</p>
-      <h2>A story to follow, drawings that explain, and a learner who does things.</h2>
-      <p>Walter has myeloma; Grace, his wife, cares for him; Priya is their nurse. This short tour, with sound, is cut
-        straight from the player.</p>
-    </div>
-    <video class="demo-video" src="/assets/courses/trailer.mp4" poster="/assets/courses/trailer-poster.jpg" controls preload="none" playsinline width="1280" height="720"></video>
-    <div class="grid g3 shots wide">
-      <figure><img src="/assets/courses/still-report.jpg" width="1280" height="720" alt="Nurse Priya explains an electrophoresis band beside a sample lab report." loading="lazy">
-        <figcaption><b>The reports patients actually get.</b> Drawings explain what a line on the report means.</figcaption></figure>
-      <figure><img src="/assets/courses/still-predict.jpg" width="1280" height="720" alt="A predict pause asks the learner what happens to plasma cells once the germ has gone." loading="lazy">
-        <figcaption><b>Guess first.</b> The narration stops and asks before it reveals, a well-studied way to remember.</figcaption></figure>
-      <figure><img src="/assets/courses/still-safety.jpg" width="1280" height="720" alt="A screen on spinal cord pressure: warning signs that need a call at once." loading="lazy">
-        <figcaption><b>When to call, taught to the source.</b> Warning signs and urgency come only from cited guidance.</figcaption></figure>
-    </div>
-    <p class="demo-note muted">Then <a href="https://learn.mcs-strategies.com/c/jp2rwrz8/">open the full course</a>: nine chapters, about an hour, in any browser.</p>
-  </div>
-</section>
-
-<section id="why">
+<section id="why" class="alt">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Why it is different</p>
@@ -109,11 +88,6 @@
           public sources.</p>
         <p>The difference is not a better prompt. It is the engineering around the models:
           <a href="/courses/how-it-works.html">how it works, in depth →</a></p>
-        <ul class="checks">
-          <li>Expert review at the outline, a referenced Word storyboard, or the finished player</li>
-          <li>Several models, each where it is best: writing, judging, drawing, voice</li>
-          <li>Any seat time you set; narration is budgeted to the voice's real pace</li>
-        </ul>
       </div>
       <div class="baseline">
         <p class="eyebrow">The plain pattern, measured</p>
@@ -135,12 +109,33 @@
   </div>
 </section>
 
+<section id="tour">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">See it teach</p>
+      <h2>A story to follow, drawings that explain, and a learner who does things.</h2>
+      <p>Walter has myeloma; Grace, his wife, cares for him; Priya is their nurse. This short tour, with sound, is cut
+        straight from the player.</p>
+    </div>
+    <video class="demo-video" src="/assets/courses/trailer.mp4" poster="/assets/courses/trailer-poster.jpg" controls preload="none" playsinline width="1280" height="720"></video>
+    <div class="grid g3 shots wide">
+      <figure><img src="/assets/courses/still-report.jpg" width="1280" height="720" alt="Nurse Priya explains an electrophoresis band beside a sample lab report." loading="lazy">
+        <figcaption><b>The reports patients actually get.</b> Drawings explain what a line on the report means.</figcaption></figure>
+      <figure><img src="/assets/courses/still-predict.jpg" width="1280" height="720" alt="A predict pause asks the learner what happens to plasma cells once the germ has gone." loading="lazy">
+        <figcaption><b>Guess first.</b> The narration stops and asks before it reveals, a well-studied way to remember.</figcaption></figure>
+      <figure><img src="/assets/courses/still-safety.jpg" width="1280" height="720" alt="A screen on spinal cord pressure: warning signs that need a call at once." loading="lazy">
+        <figcaption><b>When to call, taught to the source.</b> Warning signs and urgency come only from cited guidance.</figcaption></figure>
+    </div>
+    <p class="demo-note muted">Then <a href="https://learn.mcs-strategies.com/c/jp2rwrz8/">open the full course</a>: nine chapters, about an hour, in any browser.</p>
+  </div>
+</section>
+
 <section id="system" class="alt">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">The system behind it</p>
-      <h2>Input: a disease, an audience and objectives. Output: a published course.</h2>
-      <p>Every stage writes validated JSON before the next starts, so any stage can be re-run, resumed or forked.
+      <h2>The pipeline.</h2>
+      <p>Input: a disease, an audience and learning objectives. Output: a published course. Every stage writes validated JSON before the next starts, so any stage can be re-run, resumed or forked.
         Models write and judge; code verifies; people approve.</p>
     </div>
     <ul class="sysnums">
