@@ -257,3 +257,11 @@ section.alt .card{background:var(--bg)}
 .sysnums span{font-size:14px;color:#5B6472}
 .pipe-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
 @media (max-width:700px){.pipe-scroll svg.pipeline{min-width:820px}}
+.builder-band{background:#0E3A58;color:#fff}
+.builder-band .eyebrow{color:#E07A3D}
+.builder-band h2{color:#fff}
+.builder-band p{color:#D5E0EA}
+.builder-band a{color:#fff}
+.builder{display:grid;grid-template-columns:155px 1fr;gap:36px;align-items:start}
+.builder .headshot{border-radius:12px;width:155px;height:auto}
+@media (max-width:700px){.builder{grid-template-columns:1fr}.builder .headshot{width:110px}}
