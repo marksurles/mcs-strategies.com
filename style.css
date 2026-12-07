@@ -250,3 +250,10 @@ section.alt .card{background:var(--bg)}
 .claim > *{min-width:0}
 .claim-stack .prose{max-width:760px}
 .claim-stack .baseline{margin-top:36px}
+.sysnums{list-style:none;padding:0;margin:0 0 28px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+@media (max-width:700px){.sysnums{grid-template-columns:1fr 1fr}}
+.sysnums li{border-left:3px solid var(--accent,#C45C26);padding-left:12px}
+.sysnums b{display:block;font-size:34px;font-weight:800;line-height:1.1;color:#14537E;margin-bottom:4px}
+.sysnums span{font-size:14px;color:#5B6472}
+.pipe-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+@media (max-width:700px){.pipe-scroll svg.pipeline{min-width:820px}}

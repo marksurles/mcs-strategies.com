@@ -135,7 +135,48 @@
   </div>
 </section>
 
-<section id="field" class="alt">
+<section id="system" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The system behind it</p>
+      <h2>Input: a disease, an audience and objectives. Output: a published course.</h2>
+      <p>Every stage writes validated JSON before the next starts, so any stage can be re-run, resumed or forked.
+        Models write and judge; code verifies; people approve.</p>
+    </div>
+    <ul class="sysnums">
+      <li><b>13</b><span>model roles, each a separate call with its own instructions</span></li>
+      <li><b>6</b><span>models from three providers, each placed where it does best</span></li>
+      <li><b>3</b><span>points where a person approves or reviews</span></li>
+      <li><b>425</b><span>unit tests; every reviewer note becomes a rule plus a test</span></li>
+    </ul>
+    <div class="pipe-scroll"><svg class="pipeline" viewBox="0 0 1040 300" role="img" aria-label="Pipeline diagram: course definition, research, outline, write, check and revise, then content is frozen; story, drawings, voice and render, then review and finalize, then publish. Human approval gates after outline, after checks, and after review.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
+      <style>.m{fill:#E8F0FE;stroke:#4A6FA5}.c{fill:#EEF7EE;stroke:#4F8A4F}.h{fill:#FFF4E0;stroke:#C98A1A}.b{stroke-width:1.5;rx:10}.t{font:600 13px -apple-system,Segoe UI,sans-serif;fill:#1F2A37}.s{font:12px -apple-system,Segoe UI,sans-serif;fill:#4B5563}.g{font:700 11px -apple-system,Segoe UI,sans-serif;fill:#9A5B00;letter-spacing:.04em}.l{stroke:#6B7280;stroke-width:1.5;fill:none;marker-end:url(#ar)}</style>
+      <rect class="h b" x="10" y="40" width="120" height="70"/><text class="t" x="70" y="68" text-anchor="middle">Course definition</text><text class="s" x="70" y="88" text-anchor="middle">topic · audience</text><text class="s" x="70" y="102" text-anchor="middle">objectives · minutes</text>
+      <rect class="m b" x="160" y="40" width="120" height="70"/><text class="t" x="220" y="68" text-anchor="middle">Research</text><text class="s" x="220" y="88" text-anchor="middle">PubMed tool loop</text><text class="s" x="220" y="102" text-anchor="middle">+ code verification</text>
+      <rect class="m b" x="310" y="40" width="120" height="70"/><text class="t" x="370" y="68" text-anchor="middle">Outline</text><text class="s" x="370" y="88" text-anchor="middle">claims → references</text><text class="s" x="370" y="102" text-anchor="middle">ranked for time</text>
+      <rect class="m b" x="460" y="40" width="120" height="70"/><text class="t" x="520" y="68" text-anchor="middle">Write</text><text class="s" x="520" y="88" text-anchor="middle">script · screens</text><text class="s" x="520" y="102" text-anchor="middle">checks · glossary</text>
+      <rect class="m b" x="610" y="40" width="130" height="70"/><text class="t" x="675" y="68" text-anchor="middle">Check and revise</text><text class="s" x="675" y="88" text-anchor="middle">rules · safety list</text><text class="s" x="675" y="102" text-anchor="middle">source passages</text>
+      <rect class="h b" x="770" y="40" width="120" height="70"/><text class="t" x="830" y="68" text-anchor="middle">Content frozen</text><text class="s" x="830" y="88" text-anchor="middle">enforced in code</text><text class="s" x="830" y="102" text-anchor="middle">storyboard .docx</text>
+      <path class="l" d="M130 75H158"/><path class="l" d="M280 75H308"/><path class="l" d="M430 75H458"/><path class="l" d="M580 75H608"/><path class="l" d="M740 75H768"/>
+      <text class="g" x="370" y="30" text-anchor="middle">▲ PERSON APPROVES</text><text class="g" x="830" y="30" text-anchor="middle">▲ EXPERT REVIEW</text>
+      <path class="l" d="M890 75H1000V160H960"/>
+      <rect class="m b" x="830" y="190" width="130" height="70"/><text class="t" x="895" y="218" text-anchor="middle">Tell as story</text><text class="s" x="895" y="238" text-anchor="middle">cast · activities</text><text class="s" x="895" y="252" text-anchor="middle">word budget</text>
+      <rect class="m b" x="670" y="190" width="130" height="70"/><text class="t" x="735" y="218" text-anchor="middle">Draw</text><text class="s" x="735" y="238" text-anchor="middle">scene edits · SVG</text><text class="s" x="735" y="252" text-anchor="middle">animated builds</text>
+      <rect class="c b" x="510" y="190" width="130" height="70"/><text class="t" x="575" y="218" text-anchor="middle">Voice and render</text><text class="s" x="575" y="238" text-anchor="middle">TTS · timings</text><text class="s" x="575" y="252" text-anchor="middle">HTML5 player</text>
+      <rect class="m b" x="350" y="190" width="130" height="70"/><text class="t" x="415" y="218" text-anchor="middle">Review, finalize</text><text class="s" x="415" y="238" text-anchor="middle">screenshots · scores</text><text class="s" x="415" y="252" text-anchor="middle">fix → re-check ×2</text>
+      <rect class="h b" x="190" y="190" width="130" height="70"/><text class="t" x="255" y="218" text-anchor="middle">Self-review gate</text><text class="s" x="255" y="238" text-anchor="middle">scorecard · devices</text><text class="s" x="255" y="252" text-anchor="middle">open findings block</text>
+      <rect class="c b" x="30" y="190" width="130" height="70"/><text class="t" x="95" y="218" text-anchor="middle">Publish</text><text class="s" x="95" y="238" text-anchor="middle">view-only player</text><text class="s" x="95" y="252" text-anchor="middle">private link</text>
+      <path class="l" d="M895 162V188" style="display:none"/><path class="l" d="M960 160H895V188"/>
+      <path class="l" d="M830 225H802"/><path class="l" d="M670 225H642"/><path class="l" d="M510 225H482"/><path class="l" d="M350 225H322"/><path class="l" d="M190 225H162"/>
+      <text class="g" x="255" y="284" text-anchor="middle">▲ PERSON WATCHES</text>
+    </svg></div>
+    <div class="legend"><span style="--c:#E8F0FE">Model step</span><span style="--c:#EEF7EE">Code only</span><span style="--c:#FFF4E0">Input, gate or hand-off to a person</span></div>
+    <p style="margin-top:24px"><a class="btn btn-primary" href="/courses/how-it-works.html">How it works, in depth</a></p>
+  </div>
+</section>
+
+<section id="field">
   <div class="wrap">
     <div class="section-head">
       <p class="eyebrow">Against the field</p>
@@ -162,7 +203,7 @@
   </div>
 </section>
 
-<section id="professional">
+<section id="professional" class="alt">
   <div class="wrap feature">
     <div>
       <span class="badge">Same engine, deeper configuration</span>
@@ -182,10 +223,10 @@
   </div>
 </section>
 
-<section class="alt" id="status">
+<section id="status">
   <div class="wrap narrow">
     <p class="eyebrow">Where it stands</p>
-    <p>Both myeloma courses are complete and play on any device from a private link (no LMS package yet); a second
+    <p>Both myeloma courses are complete and play on any device from a private link; a second
       patient course, on chronic lymphocytic leukemia, is in production. Every journal reference is verified by code, each claim is checked by a model against its source passage,
       and an expert can review the storyboard in Word before anything is drawn. This demonstration has not had outside
       clinical review; a production course would. One person built all of it, working with AI coding agents.</p>
@@ -194,12 +235,12 @@
 
 <section class="contact" id="contact">
   <div class="wrap">
-    <h2>Let's talk.</h2>
-    <p>I take on a few engagements at a time, getting from a demo that looks right to output that is right.</p>
+    <h2>Building with agents? Let's talk.</h2>
+    <p>I advise and build multi-agent systems whose output has to be right, not just plausible.</p>
     <div class="grid g3">
-      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Courses">Need courses that teach? →</a><p>Tell me the disease and the audience: patients, site staff, or medical science liaisons</p></div>
-      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Agent%20pipeline">Building with agents? →</a><p>Tell me what your pipeline makes and where its output falls short</p></div>
-      <div class="card"><a href="/assets/courses/course-builder-brief.pdf">Two-page brief →</a><p>Course Builder on paper, for your team</p></div>
+      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Course%20Builder">Email me →</a><p>Tell me what your pipeline makes and where its output falls short</p></div>
+      <div class="card"><a href="/courses/how-it-works.html">How it works →</a><p>Roles, models, gates, and seven lessons for any multi-agent build</p></div>
+      <div class="card"><a href="/assets/courses/course-builder-brief.pdf">Two-page brief →</a><p>Course Builder on paper</p></div>
     </div>
   </div>
 </section>
