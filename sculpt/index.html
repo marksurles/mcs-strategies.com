@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sculpt Live: grab an atom, the protein answers in real time | MCS Strategies, LLC</title>
+<meta name="description" content="Sculpt Live: drag any atom of a protein in a browser or on a phone while constrained gradient descent relaxes the rest in real time. Say or type what to show; an outside AI agent can drive the same commands. Mark Surles invented Sculpt for his 1992 Ph.D. and rebuilt it in 2026.">
+<link rel="canonical" href="https://mcs-strategies.com/sculpt/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MCS Strategies, LLC">
+<meta property="og:title" content="Grab an atom. The protein answers in real time.">
+<meta property="og:description" content="Constrained optimization of a protein's energy, run live under your hand in a browser. Voice, typing and AI agents share one command layer. Invented in 1992, rebuilt in 2026.">
+<meta property="og:url" content="https://mcs-strategies.com/sculpt/">
+<meta property="og:image" content="https://mcs-strategies.com/assets/sculpt/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E3A58">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sculpt Live", "applicationCategory": "ScientificApplication", "operatingSystem": "Web browser (tested in Chrome, Safari and Firefox on Mac, iPhone and Android)", "url": "https://mcs-strategies.com/sculpt/", "description": "Interactive protein sculpting: a person drags any atom while projected gradient descent on a CHARMM19-style energy, with a small learned backbone-angle term, relaxes the structure in real time. Bond lengths, bond angles and planar groups are held as hard constraints by projecting each step onto the constraints' null space. One full step takes 0.54 ms for crambin (327 atoms; median of 60 steps, Apple M3); the worst bond error during an 8 Å pull is 0.017 Å or less on six benchmark proteins. Voice, typed commands and outside AI agents (over MCP) share one scene-command layer; the router maps 82 of 82 phrasings in its regression set (each a real request that once failed) to the right command. Status: a working prototype, privately hosted, one visitor at a time, demo link on request. The force field is simplified (no solvent): built for intuition and teaching, not structure prediction.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}, "citation": "Surles, Richardson, Richardson & Brooks. Sculpting proteins interactively: continual energy minimization embedded in a graphical modeling system. Protein Science 3(2):198-210, 1994. doi:10.1002/pro.5560030205"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MCS Strategies, LLC home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14537E"/><path d="M8.5 21.5v-12l7.5 7.5 7.5-7.5v12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="8.5" y="24.5" width="15" height="2.5" rx="1" fill="#C45C26"/></svg>
+      <span class="brand-name"><b>MCS</b> Strategies <span>LLC</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/built.html" aria-current="page">Built</a>
+      <a href="/#services">Services</a>
+      <a href="/track-record.html">Track record</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero course-hero">
+  <div class="wrap hero-split">
+    <div>
+      <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · Sculpt</p>
+      <h1>Grab an atom and pull. <em>The protein answers in real time.</em></h1>
+      <p class="lede">Sculpt Live runs constrained optimization of a protein's energy while you drag an atom with a mouse
+        or a finger, in a browser on a Mac or a phone. Say or type what you want to see; an outside AI agent can drive the same commands.
+        <strong>I invented Sculpt for my Ph.D. in 1992 and rebuilt it in 2026 with AI coding agents.</strong></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#tour">Watch the tour</a>
+        <a class="btn btn-ghost" href="/sculpt/how-it-works.html">How it works</a>
+      </div>
+    </div>
+    <figure class="hero-video">
+      <video src="/assets/sculpt/hero-loop.mp4" poster="/assets/sculpt/hero-loop-poster.jpg" autoplay muted loop playsinline
+        width="1280" height="720" aria-label="HIV protease with its drug bound: a hand pulls one flap open while contact dots show where it presses on the drug, then the structure settles, colored by how far each part moved."></video>
+      <figcaption>The real app: a hand pulls a flap of HIV protease off its drug. Dots show where atoms press together.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="proof">
+  <div class="wrap">
+    <ul>
+      <li><b>0.54 ms</b><span>one full optimization step for crambin, 327 atoms (median of 60, Apple M3); a model that size updated 1.5 times a second in 1992</span></li>
+      <li><b>≤ 0.017 Å</b><span>worst bond-length error during an 8 Å pull, on all six benchmark proteins, against 3.5–3.8 Å with bonds as springs</span></li>
+      <li><b>82 of 82</b><span>regression phrasings routed to the right command, each a real request that once failed, misheard words included</span></li>
+      <li><b>0.8 s</b><span>median from the end of a spoken request to the scene changing, in a scripted ten-turn session</span></li>
+    </ul>
+  </div>
+</div>
+
+<section id="why" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Why it is different</p>
+      <h2>Molecular viewers show a frozen snapshot. Sculpt lets you push on it and watch it push back.</h2>
+    </div>
+    <div class="claim-stack">
+      <div class="prose">
+        <p>Under the graphics is the optimizer machine learning runs on: gradient descent on a non-linear energy
+          with thousands of terms, plus a small neural network, trained on public structures, that scores backbone angles.
+          Every bond length, bond angle and planar group is a hard constraint, held by projecting each step onto the
+          constraints' null space, then pulled back with a few Newton iterations. For a small protein it takes hundreds of steps a second,
+          streamed to the screen while a person drags an atom.</p>
+        <p>In 1992 that was my dissertation at UNC–Chapel Hill, advised by Fred Brooks, with David and Jane Richardson.
+          It made the cover of <em>Science</em> and became Interactive Simulations, the company I founded and sold to
+          Reed Elsevier. In 2026 I rebuilt it from the papers with AI coding agents, then put it in a browser and on a
+          phone, with voice, and open to other AI agents.</p>
+        <p><a href="/sculpt/how-it-works.html">How it works, in depth →</a></p>
+      </div>
+      <div class="baseline">
+        <p class="eyebrow">Then and now</p>
+        <div class="table-wrap">
+          <table class="compare">
+            <thead><tr><th></th><th>Sculpt, 1992</th><th>Sculpt Live, 2026</th></tr></thead>
+            <tbody>
+              <tr><td>Machine</td><td>Silicon Graphics workstation</td><td>A browser, Mac or phone</td></tr>
+              <tr><td>Speed, ~350 atoms</td><td>1.5 updates a second</td><td>0.54 ms a step</td></tr>
+              <tr><td>How you ask</td><td>Mouse and dial box</td><td>Hand, voice, typing, AI agents</td></tr>
+              <tr class="ours"><td>Hard constraints</td><td>Bonds, angles, peptide planes</td><td>The same, plus side-chain planes</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="fine muted">1992: dissertation figure for a 355-atom model. 2026: crambin, 327 atoms, median of 60 pulled steps on an
+          Apple M3 (November 2026). Different code and hardware, so read the ratio as rough. The hosted service runs about
+          3.4 times slower per step than the laptop.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">See it work</p>
+      <h2>Ask for the pocket, pull a flap, see what moved, change proteins.</h2>
+      <p>Fifty seconds of the real app, no sound. Each request is typed into the same box you can talk to, and goes through
+        the same router voice uses.</p>
+    </div>
+    <video class="demo-video" src="/assets/sculpt/tour.mp4" poster="/assets/sculpt/tour-poster.jpg" controls preload="none" playsinline width="1280" height="720"></video>
+    <div class="grid g3 shots wide">
+      <figure><img src="/assets/sculpt/still-contacts-tug.jpg" width="1280" height="720" alt="HIV protease mid-pull: a sheet of colored dots between the flap and the drug shows where atoms touch and overlap." loading="lazy">
+        <figcaption><b>Feel the contact.</b> Dots between surfaces: blue near, green and yellow touching, pink overlapping.</figcaption></figure>
+      <figure><img src="/assets/sculpt/still-movement.jpg" width="1280" height="720" alt="HIV protease colored by movement: the pulled flap red, the rest blue." loading="lazy">
+        <figcaption><b>See what moved.</b> "Color by movement": blue stayed put, red moved.</figcaption></figure>
+      <figure><img src="/assets/sculpt/still-describe.jpg" width="1280" height="720" alt="Hemoglobin colored by chain, with the reply to 'what am I looking at?' on screen." loading="lazy">
+        <figcaption><b>Ask what you're seeing.</b> Every reply is short, and every change can be undone.</figcaption></figure>
+      <figure><img src="/assets/sculpt/still-pocket.jpg" width="1280" height="720" alt="HIV protease with the drug-binding pocket highlighted as sticks." loading="lazy">
+        <figcaption><b>Name it, see it.</b> "Show the binding pocket" draws the residues around the drug.</figcaption></figure>
+      <figure><img src="/assets/sculpt/still-hbonds.jpg" width="1280" height="720" alt="Felix, a designed four-helix bundle, with its backbone hydrogen bonds drawn as thin lines." loading="lazy">
+        <figcaption><b>Watch bonds break and re-form.</b> Hydrogen bonds update live as you pull. Felix, designed by the Richardsons.</figcaption></figure>
+      <figure><img src="/assets/sculpt/still-hemoglobin.jpg" width="1280" height="720" alt="Hemoglobin, four chains in four colors, with the heme groups highlighted." loading="lazy">
+        <figcaption><b>Any structure.</b> Seven built in; any entry in the Protein Data Bank by its ID, or a file of your own.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="system" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The system behind it</p>
+      <h2>One command layer. People and agents share it.</h2>
+      <p>A hand on an atom, a spoken request, a typed one, and an outside agent all end up as the same small, logged,
+        undoable change to one scene. The page only draws the state it is sent; it never interprets language.</p>
+    </div>
+    <ul class="sysnums">
+      <li><b>24</b><span>scene commands: load, color, highlight, hold, pull, settle, undo, describe…</span></li>
+      <li><b>4</b><span>ways in: hand, voice, typing, and AI agents over MCP</span></li>
+      <li><b>82</b><span>phrasings in the router's regression set, each a real request that once failed; rerun on every change</span></li>
+      <li><b>189</b><span>unit tests in about 5 seconds; every energy gradient checked against finite differences</span></li>
+    </ul>
+    <div class="pipe-scroll"><svg class="pipeline" viewBox="0 0 1040 270" role="img" aria-label="System diagram: hand, voice, typed text and outside AI agents feed a router (fast path, then a language model) and a scene-command layer; that updates one session holding the scene state and a live simulation, which streams coordinates to the browser renderer.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
+      <style>.m{fill:#E8F0FE;stroke:#4A6FA5}.c{fill:#EEF7EE;stroke:#4F8A4F}.h{fill:#FFF4E0;stroke:#C98A1A}.b{stroke-width:1.5;rx:10}.t{font:600 13px -apple-system,Segoe UI,sans-serif;fill:#1F2A37}.s{font:12px -apple-system,Segoe UI,sans-serif;fill:#4B5563}.l{stroke:#6B7280;stroke-width:1.5;fill:none;marker-end:url(#ar)}</style>
+      <rect class="h b" x="10" y="20" width="130" height="44"/><text class="t" x="75" y="47" text-anchor="middle">Hand / touch</text>
+      <rect class="h b" x="10" y="78" width="130" height="44"/><text class="t" x="75" y="105" text-anchor="middle">Voice</text>
+      <rect class="h b" x="10" y="136" width="130" height="44"/><text class="t" x="75" y="163" text-anchor="middle">Typed</text>
+      <rect class="h b" x="10" y="194" width="130" height="44"/><text class="t" x="75" y="221" text-anchor="middle">AI agent (MCP)</text>
+      <rect class="m b" x="190" y="78" width="160" height="102"/><text class="t" x="270" y="108" text-anchor="middle">Router</text><text class="s" x="270" y="130" text-anchor="middle">fast path for common</text><text class="s" x="270" y="146" text-anchor="middle">phrases, then a model</text><text class="s" x="270" y="162" text-anchor="middle">picks one command</text>
+      <rect class="c b" x="400" y="78" width="170" height="160"/><text class="t" x="485" y="108" text-anchor="middle">Scene commands</text><text class="s" x="485" y="130" text-anchor="middle">(state, args) →</text><text class="s" x="485" y="146" text-anchor="middle">new state + a short</text><text class="s" x="485" y="162" text-anchor="middle">spoken reply</text><text class="s" x="485" y="190" text-anchor="middle">logged · undoable</text><text class="s" x="485" y="206" text-anchor="middle">"not possible" is a</text><text class="s" x="485" y="222" text-anchor="middle">normal answer</text>
+      <rect class="c b" x="620" y="20" width="190" height="218"/><text class="t" x="715" y="50" text-anchor="middle">Session</text><text class="s" x="715" y="74" text-anchor="middle">scene state (JSON)</text><text class="s" x="715" y="104" text-anchor="middle">simulation thread:</text><text class="s" x="715" y="120" text-anchor="middle">energy + gradient</text><text class="s" x="715" y="136" text-anchor="middle">null-space projection</text><text class="s" x="715" y="152" text-anchor="middle">Newton restore</text><text class="s" x="715" y="168" text-anchor="middle">compiled kernels</text><text class="s" x="715" y="198" text-anchor="middle">contacts · H-bonds</text>
+      <rect class="c b" x="860" y="78" width="170" height="102"/><text class="t" x="945" y="108" text-anchor="middle">Browser</text><text class="s" x="945" y="130" text-anchor="middle">WebGL renderer</text><text class="s" x="945" y="146" text-anchor="middle">ribbons · picking</text><text class="s" x="945" y="162" text-anchor="middle">Mac · phone</text>
+      <path class="l" d="M140 100H188"/><path class="l" d="M140 158H188"/><path class="l" d="M140 216H398"/><path class="l" d="M350 129H398"/>
+      <path class="l" d="M140 42H600V60H618"/><path class="l" d="M570 158H618"/><path class="l" d="M810 129H858"/>
+      <text class="s" x="834" y="120" text-anchor="middle">stream</text>
+    </svg></div>
+    <div class="legend"><span style="--c:#E8F0FE">Model step</span><span style="--c:#EEF7EE">Code only</span><span style="--c:#FFF4E0">A person or an agent</span></div>
+    <p style="margin-top:24px"><a class="btn btn-primary" href="/sculpt/how-it-works.html">How it works, in depth</a></p>
+  </div>
+</section>
+
+<section id="builder" class="builder-band">
+  <div class="wrap builder">
+    <img class="headshot" src="/assets/mark.png" width="155" height="160" alt="Mark Surles">
+    <div>
+      <p class="eyebrow">Who built it</p>
+      <h2>The inventor rebuilt it, thirty years on.</h2>
+      <p>Mark Surles founded Interactive Simulations, the venture-backed company behind the first desktop 3D modeling
+        software for drug design, and sold it to Reed Elsevier. He was CEO of ScienceMedia for thirteen years, growing
+        revenue five-fold with nearly 70% recurring. He holds a Ph.D. in computer science from UNC–Chapel Hill, where he
+        was advised by Fred Brooks. He rebuilt Sculpt himself, with AI coding agents, and checked their code against his own 1992 equations, line by line.</p>
+      <p><a href="/track-record.html"><strong>Track record →</strong></a> · <a href="/built.html"><strong>Everything built →</strong></a></p>
+    </div>
+  </div>
+</section>
+
+<section id="field">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Against the field</p>
+      <h2>Each piece exists somewhere. Together, in a browser, I found none.</h2>
+      <p>Interactive simulation, voice control and AI-agent control of molecules all exist, mostly in desktop or VR
+        tools. What is new is the combination, on a phone, with nothing to install.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th></th><th>Web viewers</th><th>Desktop suites</th><th>VR apps</th><th>Voice or AI add-ons</th><th>Sculpt Live</th></tr></thead>
+        <tbody>
+          <tr><td>Pull an atom; the structure relaxes live</td><td>No</td><td>With add-ons</td><td>Some</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Hands-free voice</td><td>Not found</td><td>Via add-ons</td><td>Some</td><td>Yes</td><td>Yes</td></tr>
+          <tr><td>Outside AI agents drive it (MCP)</td><td>Not found</td><td>Yes</td><td>Not found</td><td>Some</td><td>Yes</td></tr>
+          <tr class="ours"><td>One command layer for hand, voice, typing and agents</td><td>Not found</td><td>Not found</td><td>Not found</td><td>Not found</td><td>Yes</td></tr>
+          <tr><td>Nothing to install; works on a phone</td><td>Yes</td><td>No</td><td>No</td><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine muted">From a scan of 15 published systems and products (November 2026): research voice interfaces,
+      commercial VR, desktop voice consoles, MCP servers for desktop viewers, and a chat-driven web viewer. "Not found"
+      means a search did not find one, not proof that none exists. Categories, not products, are named here.
+      <a href="/sculpt/how-it-works.html#field">Method and lineage</a> ·
+      <a href="/assets/sculpt/sculpt-then-and-now.pdf">one-page PDF</a></p>
+  </div>
+</section>
+
+<section id="pattern" class="alt">
+  <div class="wrap feature">
+    <div>
+      <span class="badge">Same pattern, other models</span>
+      <h3>The pattern carries over.</h3>
+      <p class="why">The protein is the showcase. The pattern underneath carries over: an optimizer running live under a
+        person's hand, and one small command layer that a person's voice, their typing and an AI agent all call, each
+        change visible, confirmed in a sentence and undoable.</p>
+      <p class="muted">Nothing here is protein-specific except the energy: the router and its eval set, the scene state,
+        the agent server and the device checks are built to carry to a forecast or a schedule.</p>
+    </div>
+    <div class="art" style="background:#05080e;padding:18px;text-align:center"><img src="/assets/sculpt/still-phone.jpg" width="645" height="1398" alt="Sculpt Live on a phone in portrait: HIV protease with its binding pocket highlighted." style="height:480px;width:auto;max-width:100%;object-fit:contain;border-radius:14px;display:block;margin:0 auto"></div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap narrow">
+    <p class="eyebrow">Where it stands</p>
+    <p>Sculpt Live is a working prototype, hosted privately and shared by link. It is sized for one visitor at a time. The
+      force field is a simplified CHARMM19 united-atom set with no solvent: it is built for intuition, teaching and
+      exploration, not for predicting structures, and no outside structural biologist has reviewed it yet. Voice goes to
+      a speech model to be transcribed and requests go to a language model to be understood; files people open stay in
+      server memory. One person built all of it, working with AI coding agents.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Building something people steer live? Let's talk.</h2>
+    <p>I advise and build AI systems where people, agents and a live model share the controls.</p>
+    <div class="grid g3">
+      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Sculpt%20Live">Ask for the demo link →</a><p>Try it yourself on a Mac or a phone</p></div>
+      <div class="card"><a href="/sculpt/how-it-works.html">How it works →</a><p>The optimizer, the command layer, the evals, and lessons for any live system</p></div>
+      <div class="card"><a href="/assets/sculpt/sculpt-brief.pdf">Two-page brief →</a><p>Sculpt Live on paper</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 MCS Strategies, LLC · San Diego, California<br>No cookies or tracking.</div>
+    <nav aria-label="Footer"><a href="/built.html">Built</a><a href="/track-record.html">Track record</a><a href="/pillsheet/">PillSheet support</a><a href="/pillsheet/privacy.html">PillSheet privacy</a><a href="mailto:hello@mcs-strategies.com">Email</a></nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "524bc832831a4cb69624e9e7eacaaf52"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

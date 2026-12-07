@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Sculpt Live works | MCS Strategies, LLC</title>
+<meta name="description" content="The engineering behind Sculpt Live: projected gradient descent with hard geometric constraints, run live under a person's hand; compiled kernels gated against the reference physics; one command layer shared by voice, typing and AI agents, with an eval set behind the router.">
+<link rel="canonical" href="https://mcs-strategies.com/sculpt/how-it-works.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MCS Strategies, LLC">
+<meta property="og:title" content="How Sculpt Live works: an optimizer under your hand, and one command layer for people and agents">
+<meta property="og:description" content="Hard constraints by null-space projection, a learned backbone term, kernels gated against the reference physics, and a voice and agent layer with its own eval set.">
+<meta property="og:url" content="https://mcs-strategies.com/sculpt/how-it-works.html">
+<meta property="og:image" content="https://mcs-strategies.com/assets/sculpt/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E3A58">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How Sculpt Live works: an optimizer under your hand, and one command layer for people and agents", "author": {"@type": "Person", "name": "Mark Surles", "url": "https://mcs-strategies.com/track-record.html"}, "publisher": {"@type": "Organization", "name": "MCS Strategies, LLC"}, "url": "https://mcs-strategies.com/sculpt/how-it-works.html", "datePublished": "2026-12-07", "about": "Interactive constrained energy minimization of proteins; voice and AI-agent control of a live scientific model"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MCS Strategies, LLC home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14537E"/><path d="M8.5 21.5v-12l7.5 7.5 7.5-7.5v12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="8.5" y="24.5" width="15" height="2.5" rx="1" fill="#C45C26"/></svg>
+      <span class="brand-name"><b>MCS</b> Strategies <span>LLC</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/built.html" aria-current="page">Built</a>
+      <a href="/#services">Services</a>
+      <a href="/track-record.html">Track record</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero page-hero">
+  <div class="wrap">
+    <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · <a href="/sculpt/" style="color:inherit">Sculpt</a> · How it works</p>
+    <h1>An optimizer under your hand, <em>and one command layer</em> for people and agents.</h1>
+    <p class="lede">The engineering behind Sculpt Live: why a naive interactive simulation falls apart, what holds the
+      geometry, how a 4–6× speed-up was accepted only after matching the reference physics, and how voice and
+      AI agents control it reliably.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#failure">Why naive versions fail</a><a href="#lessons">Lessons</a><a href="#step">The step</a><a href="#speed">Speed</a>
+      <a href="#language">Voice and agents</a><a href="#engineering">Engineering</a><a href="#field">Lineage and the field</a>
+    </nav>
+  </div>
+</section>
+
+<section id="failure" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The starting problem</p>
+      <h2>Why "run a force field and let people drag atoms" falls apart.</h2>
+      <p>Each failure below was seen in this build, measured, and fixed with a specific mechanism.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>What goes wrong</th><th>Why</th><th>What Sculpt does instead</th></tr></thead>
+        <tbody>
+          <tr><td>Bonds stretch when you pull hard</td><td>Springs for bonds trade geometry against the pull</td><td>Bond lengths, angles and planar groups are hard constraints. Each step is projected onto their null space and restored with Newton iterations; the drag backs off when the constraints can't keep up. Worst bond error in an 8 Å pull: 3.5–3.8 Å with the first drag code, ≤ 0.017 Å after, on all six benchmark proteins.</td></tr>
+          <tr><td>The molecule jumps the moment it loads</td><td>Textbook bond targets differ from the crystal</td><td>Constraint targets are measured from the loaded structure, so violations start at exactly zero.</td></tr>
+          <tr><td>Energy spikes, atoms fly</td><td>Steep repulsion and fixed step sizes</td><td>Backtracking line search when no one is pulling, per-atom step caps when someone is.</td></tr>
+          <tr><td>The atom trails far behind the hand</td><td>One capped step per screen frame</td><td>The simulation steps as fast as it can on its own thread and streams separately; the grabbed atom leads its neighbors; the step itself is compiled.</td></tr>
+          <tr><td>Flat groups wobble</td><td>Soft planarity terms fight the pull</td><td>Hard planarity as fixed dihedrals, from the 1992 dissertation. Worst carbonyl bend: 12–19° before, 0.1–2.2° after.</td></tr>
+          <tr><td>You grab the wrong atom</td><td>Picking by nearest atom, not by what is drawn</td><td>What is drawn under the pointer wins. Wrong picks on visible atoms: 50 of 264 → 2 (HIV protease, sticks).</td></tr>
+          <tr><td>Contact displays bury the view</td><td>Every overlap everywhere, every frame</td><td>Contacts only near the pull, as one sheet of dots between the surfaces; dot templates binned by direction so only a 45° cone is visited. 2.3–2.6 ms → 0.4–0.5 ms.</td></tr>
+          <tr><td>Spoken control is slow or wrong</td><td>Free-form language, free-form actions</td><td>A fast path for common phrases, then a model that must pick one typed command; an eval set of real phrasings, including misheard words; "not possible here" is a normal, spoken answer.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="lessons" class="alt deep">
+  <div class="wrap narrow">
+    <p class="eyebrow">Lessons for any live AI system</p>
+    <h2>What made the difference.</h2>
+    <ol class="reasons">
+      <li><b>Check every gradient against finite differences.</b> The check found a sign error copied into three energy terms (one off by ~44%) and an H-bond gradient that ignored the hydrogen's construction (~66% error, now ~1e-9).</li>
+      <li><b>Gate speed-ups on the reference physics.</b> Each compiled term had to match the original to 1e-6 relative, and a whole step to within millionths of an Å (worst 8e-6 Å), before it shipped. The gate also exposed a float32 defect in the original code, fixed separately with its own tests.</li>
+      <li><b>Build the regression set from real use.</b> Every phrasing that failed on a real phone joined the router's set: 82 of 82 now, rerun on every prompt or model change. It is a regression set, not a held-out test: it guards against backsliding.</li>
+      <li><b>A/B the model, then keep the fast path.</b> Two router models scored 61/61 and 59/61 on 61 phrasings, one run: close on accuracy, so the smaller, faster model won. A fast path answers the most common phrases before any model runs.</li>
+      <li><b>Small, visible, undoable steps.</b> Every change, from a person or an agent, is one logged command with a one-sentence reply. Agents move atoms through gradual spring targets, never by jumping coordinates.</li>
+      <li><b>Old papers hold unbuilt ideas.</b> Hard planarity, contacts focused where you work, and reusing the factorization's ordering all came from 1992 pages that the first version skipped.</li>
+      <li><b>Test on the device.</b> A real phone found what emulation missed: a pinch that started on an atom, and a microphone that went silent after the app was backgrounded.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="step" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The step</p>
+      <h2>Projected gradient descent on a molecular energy, with a learned term.</h2>
+      <p>Each step computes the energy's gradient, removes the part that would break a constraint, takes an adaptive
+        step, and restores the constraints exactly. A person's pull is one more energy term: a spring to the pointer.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Part</th><th>What it is</th></tr></thead>
+        <tbody>
+          <tr><td>Hard constraints</td><td>Bond lengths, bond angles and peptide planes (about 840 for crambin), plus side-chain planes as fixed dihedrals. Sparse Jacobian J; the step is projected with (JJᵀ + 0.1 I), then restored with 3–4 Newton iterations reusing one factorization.</td></tr>
+          <tr><td>Soft energy</td><td>CHARMM19-style united-atom terms: torsions, impropers, van der Waals (Lennard-Jones 6-12, 8 Å neighbor list), backbone hydrogen bonds (10-12 with an angle term), optional electrostatics.</td></tr>
+          <tr><td>Learned term</td><td>A small neural network trained on public Protein Data Bank structures scores backbone φ/ψ angles; its gradient joins the rest.</td></tr>
+          <tr><td>The pull</td><td>A spring from the grabbed atom to the pointer. Held residues are stiff tethers. Helices, sheets and rotatable bonds can be grabbed as one object.</td></tr>
+          <tr><td>Step control</td><td>Backtracking line search when relaxing; step caps and a lead budget for the grabbed atom when pulling.</td></tr>
+          <tr><td>Checks</td><td>Every energy term has a finite-difference gradient test; benchmarks track bond error, planarity, step time and how far the atom trails the hand.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="speed" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Speed</p>
+      <h2>About 4–6× faster per step; the same step to millionths of an Å.</h2>
+      <p>The constraint math, torsions, hydrogen bonds and the learned term were compiled, and the sparse factorization
+        now reuses a stored fill-reducing ordering, as the 1992 dissertation proposed. Median of 60 steps, Apple M3, November 2026.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Protein</th><th>Atoms (heavy)</th><th>Step while pulling</th><th>Step while relaxing</th></tr></thead>
+        <tbody>
+          <tr><td>Crambin</td><td>327</td><td>3.2 → 0.54 ms</td><td>4.1 → 0.74 ms</td></tr>
+          <tr><td>HIV protease + drug</td><td>~1,600</td><td>9.6 → 1.95 ms</td><td>11.8 → 2.7 ms</td></tr>
+          <tr><td>Hemoglobin, four chains</td><td>~4,500</td><td>23.7 → 5.3 ms</td><td>29.0 → 7.7 ms</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine muted">Hemoglobin row: the older 4HHB entry used in this benchmark, since replaced in the app by the
+      higher-resolution 2DN2. Same start, one step each: worst atom difference from the old code 2–8 millionths of an Å.
+      The factorization alone fell from 8.5 to about 1 ms on hemoglobin; van der Waals is now half the step. On the hosted
+      service a step is about 3.4× slower than on the laptop.</p>
+  </div>
+</section>
+
+<section id="language" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Voice and agents</p>
+      <h2>Talk, type, or let an agent call it. Same commands, same log.</h2>
+      <p>24 scene commands, each a function from (state, arguments) to (new state, one-sentence reply). The browser
+        draws whatever state it is sent.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <tbody>
+          <tr><td>Router</td><td>A fast path for the most common phrases, then a small model that must choose exactly one typed command. On the first eval set of 61, the chosen model scored 61/61 at a median 744 ms; the runner-up 59/61 at 783 ms (one run).</td></tr>
+          <tr><td>Eval set</td><td>A regression set of 82 phrasings with the expected resulting scene, each a real request that once failed, including follow-ups ("now just chain B") and words a speech model mishears ("context" for contacts). 82 of 82; rerun on every change. No held-out set yet.</td></tr>
+          <tr><td>Voice</td><td>Hands-free after one tap, with barge-in. Median 0.8 s from the end of speech to the scene changing, in a scripted ten-turn session.</td></tr>
+          <tr><td>AI agents</td><td>An MCP server over the same functions. The page shows a short pairing code; an agent in Claude or any MCP client then drives that live viewer.</td></tr>
+          <tr><td>Honest refusals</td><td>"I don't see the binding pocket in this structure" or "that's not possible here" are normal replies, not errors.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="engineering" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Engineering</p>
+      <h2>Built like a product, by one person with coding agents.</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Service first</h3><p class="muted">One service layer; the page, voice, typing, the agent server and the evals all call the same functions.</p></div>
+      <div class="card"><h3>One simulation per session</h3><p class="muted">A background thread per visitor owns the coordinates; the page gets a throttled stream over a WebSocket.</p></div>
+      <div class="card"><h3>Fast, honest tests</h3><p class="muted">189 unit tests in about five seconds, every external call mocked; separate benchmarks for bonds, planarity, step time and drag.</p></div>
+      <div class="card"><h3>Checked in real browsers</h3><p class="muted">Scripted checks at Mac, iPhone and Android sizes in Chrome, Safari's engine and Firefox, with zero console errors as the bar.</p></div>
+      <div class="card"><h3>Spend you can see</h3><p class="muted">Every command is a log line with its cost; a usage report reads sessions, minutes, spend and misunderstood requests.</p></div>
+      <div class="card"><h3>Hosting</h3><p class="muted">One container that scales to zero, behind a shared link; idle pages release the simulation and wake on a click.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="field" class="deep">
+  <div class="wrap narrow">
+    <p class="eyebrow">Lineage and the field</p>
+    <h2>Where this sits.</h2>
+    <p>Sculpt (1992–94) was among the first systems to embed continual energy minimization in an interactive graphics
+      modeler. Interactive molecular dynamics, now common in desktop and VR tools, follows the same idea. Voice control of
+      molecular graphics has a research line going back to 2000; language-model and MCP control of desktop viewers
+      appeared in 2025–26.</p>
+    <p>A scan of 15 systems in November 2026 found each piece of Sculpt Live somewhere, but no browser viewer combining
+      live sculpting, hands-free voice, and one command layer shared by people and outside agents. "Not found" is a
+      search result, not proof of absence. Comparators are named by category on this site.</p>
+    <p class="fine muted">Sources: Surles, Richardson, Richardson &amp; Brooks, <em>Protein Science</em> 3(2):198–210, 1994;
+      Surles, <em>ACM SIGGRAPH Computer Graphics</em> 26(2):221–230, 1992; Surles, Ph.D. dissertation, UNC–Chapel Hill
+      TR92-016, 1992. Structures: RCSB Protein Data Bank (CC0).</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Building something people steer live? Let's talk.</h2>
+    <p>I advise and build AI systems where people, agents and a live model share the controls.</p>
+    <div class="grid g3">
+      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Sculpt%20Live">Email me →</a><p>Tell me what your model does and who needs to steer it</p></div>
+      <div class="card"><a href="/sculpt/">See it work →</a><p>The tour, stills and status</p></div>
+      <div class="card"><a href="/assets/sculpt/sculpt-brief.pdf">Two-page brief →</a><p>Sculpt Live on paper</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 MCS Strategies, LLC · San Diego, California<br>No cookies or tracking.</div>
+    <nav aria-label="Footer"><a href="/built.html">Built</a><a href="/track-record.html">Track record</a><a href="/pillsheet/">PillSheet support</a><a href="/pillsheet/privacy.html">PillSheet privacy</a><a href="mailto:hello@mcs-strategies.com">Email</a></nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "524bc832831a4cb69624e9e7eacaaf52"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
