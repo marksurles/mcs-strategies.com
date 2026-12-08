@@ -19,6 +19,16 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sculpt Live", "applicationCategory": "ScientificApplication", "operatingSystem": "Web browser (tested in Chrome, Safari and Firefox on Mac, iPhone and Android)", "url": "https://mcs-strategies.com/sculpt/", "description": "Interactive protein sculpting: a person drags any atom while projected gradient descent on a CHARMM19-style energy, with a small learned backbone-angle term, relaxes the structure in real time. Bond lengths, bond angles and planar groups are held as hard constraints by projecting each step onto the constraints' null space. One full step takes 0.54 ms for crambin (327 atoms; median of 60 steps, Apple M3); the worst bond error during an 8 Å pull is 0.017 Å or less on six benchmark proteins. Voice, typed commands and outside AI agents (over MCP) share one scene-command layer; the router maps 82 of 82 phrasings in its regression set (each a real request that once failed) to the right command. Status: a working prototype, privately hosted, one visitor at a time, demo link on request. The force field is simplified (no solvent): built for intuition and teaching, not structure prediction.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}, "citation": "Surles, Richardson, Richardson & Brooks. Sculpting proteins interactively: continual energy minimization embedded in a graphical modeling system. Protein Science 3(2):198-210, 1994. doi:10.1002/pro.5560030205"}</script>
+<style>
+.leads h3{font-size:20px;margin:22px 0 8px}.leads h3:first-child{margin-top:0}
+.leads ul,.leads-list{margin:0 0 6px;padding-left:20px}.leads li,.leads-list li{font-size:17px;line-height:1.5;margin:4px 0}
+.leads-list li{font-size:18px}
+.clips{gap:28px;align-items:start}.clips figure{margin:0}
+.clips video{width:100%;height:auto;display:block;border-radius:12px;border:1px solid var(--line);background:#05080e}
+.clips figcaption{font-size:15px;color:var(--muted);margin-top:10px;line-height:1.45}.clips figcaption b{color:var(--ink)}
+.clips .phone-clip{grid-row:span 1}.clips .phone-clip video{width:auto;max-width:100%;height:min(420px,90vw);margin:0 auto;object-fit:contain}
+.clips .phone-clip figcaption{text-align:center}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -42,98 +52,107 @@
   <div class="wrap hero-split">
     <div>
       <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · Sculpt</p>
-      <h1>Grab an atom and pull. <em>The protein answers in real time.</em></h1>
-      <p class="lede">Sculpt Live runs constrained optimization of a protein's energy while you drag an atom with a mouse
-        or a finger, in a browser on a Mac or a phone. Say or type what you want to see; an outside AI agent can drive the same commands.
-        <strong>I invented Sculpt for my Ph.D. in 1992 and rebuilt it in 2026 with AI coding agents.</strong></p>
-      <div class="actions">
-        <a class="btn btn-primary" href="#tour">Watch the tour</a>
+      <h1>Grab a protein and pull. <em>It answers in real time.</em></h1>
+<p class="lede">Drag an atom, a whole helix or a single bond, with a mouse or a finger. Sculpt Live re-solves the
+protein's energy hundreds of times a second and holds every bond exact. Talk or type to it; AI agents drive the same commands.
+<strong>I invented Sculpt for my Ph.D. in 1992 and rebuilt it in 2026 with AI coding agents.</strong></p>
+<div class="actions">
+        <a class="btn btn-primary" href="#new">What's new since 1992</a>
         <a class="btn btn-ghost" href="/sculpt/how-it-works.html">How it works</a>
       </div>
     </div>
     <figure class="hero-video">
       <video src="/assets/sculpt/hero-loop.mp4" poster="/assets/sculpt/hero-loop-poster.jpg" autoplay muted loop playsinline
-        width="1280" height="720" aria-label="HIV protease with its drug bound: a hand pulls one flap open while contact dots show where it presses on the drug, then the structure settles, colored by how far each part moved."></video>
+        width="1280" height="720" aria-label="HIV protease in its textbook view, drug in the pocket: a hand pulls one flap off the drug while contact dots show where atoms press together, then the structure settles, colored by how far each part moved."></video>
       <figcaption>The real app: a hand pulls a flap of HIV protease off its drug. Dots show where atoms press together.</figcaption>
     </figure>
   </div>
 </section>
 
 <div class="proof">
-  <div class="wrap">
-    <ul>
-      <li><b>0.54 ms</b><span>one full optimization step for crambin, 327 atoms (median of 60, Apple M3); a model that size updated 1.5 times a second in 1992</span></li>
-      <li><b>≤ 0.017 Å</b><span>worst bond-length error during an 8 Å pull, on all six benchmark proteins, against 3.5–3.8 Å with bonds as springs</span></li>
-      <li><b>82 of 82</b><span>regression phrasings routed to the right command, each a real request that once failed, misheard words included</span></li>
-      <li><b>0.8 s</b><span>median from the end of a spoken request to the scene changing, in a scripted ten-turn session</span></li>
-    </ul>
-  </div>
+<div class="wrap">
+<ul>
+<li><b>0.54 ms</b><span>per optimization step, 327-atom protein. In 1992: 1.5 updates a second.</span></li>
+<li><b>5 moves</b><span>on a whole helix, sheet or bond: translate, swing, spin, twist, turn. New since 1992.</span></li>
+<li><b>≤ 0.017 Å</b><span>worst bond-length error while you pull. Bonds are held exact, not springs.</span></li>
+<li><b>Phone</b><span>in a browser, nothing to install. Touch, talk or type.</span></li>
+</ul>
+</div>
 </div>
 
 <section id="why" class="alt">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">Why it is different</p>
-      <h2>Molecular viewers show a frozen snapshot. Sculpt lets you push on it and watch it push back.</h2>
-    </div>
-    <div class="claim-stack">
-      <div class="prose">
-        <p>Under the graphics is the optimizer machine learning runs on: gradient descent on a non-linear energy
-          with thousands of terms, plus a small neural network, trained on public structures, that scores backbone angles.
-          Every bond length, bond angle and planar group is a hard constraint, held by projecting each step onto the
-          constraints' null space, then pulled back with a few Newton iterations. For a small protein it takes hundreds of steps a second,
-          streamed to the screen while a person drags an atom.</p>
-        <p>In 1992 that was my dissertation at UNC–Chapel Hill, advised by Fred Brooks, with David and Jane Richardson.
-          It made the cover of <em>Science</em> and became Interactive Simulations, the company I founded and sold to
-          Reed Elsevier. In 2026 I rebuilt it from the papers with AI coding agents, then put it in a browser and on a
-          phone, with voice, and open to other AI agents.</p>
-        <p><a href="/sculpt/how-it-works.html">How it works, in depth →</a></p>
-      </div>
-      <div class="baseline">
-        <p class="eyebrow">Then and now</p>
-        <div class="table-wrap">
-          <table class="compare">
-            <thead><tr><th></th><th>Sculpt, 1992</th><th>Sculpt Live, 2026</th></tr></thead>
-            <tbody>
-              <tr><td>Machine</td><td>Silicon Graphics workstation</td><td>A browser, Mac or phone</td></tr>
-              <tr><td>Speed, ~350 atoms</td><td>1.5 updates a second</td><td>0.54 ms a step</td></tr>
-              <tr><td>How you ask</td><td>Mouse and dial box</td><td>Hand, voice, typing, AI agents</td></tr>
-              <tr class="ours"><td>Hard constraints</td><td>Bonds, angles, peptide planes</td><td>The same, plus side-chain planes</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="fine muted">1992: dissertation figure for a 355-atom model. 2026: crambin, 327 atoms, median of 60 pulled steps on an
-          Apple M3 (November 2026). Different code and hardware, so read the ratio as rough. The hosted service runs about
-          3.4 times slower per step than the laptop.</p>
-      </div>
-    </div>
-  </div>
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow">Why it is different</p>
+<h2>Molecular viewers show a frozen snapshot. Sculpt lets you push on it and watch it push back.</h2>
+</div>
+<div class="claim-stack">
+<div class="prose leads">
+<h3>Real-time simulation</h3>
+<ul>
+<li>Gradient descent on a non-linear energy with thousands of terms, plus a small neural network that scores backbone angles.</li>
+<li>Bond lengths, angles and flat groups are hard constraints: each step is projected onto their null space, then corrected with a few Newton iterations.</li>
+<li>Hundreds of steps a second, streamed to the screen while you drag.</li>
+</ul>
+<h3>New in 2026</h3>
+<ul>
+<li><b>Grab a helix or a sheet as one piece.</b> Translate it, swing it about one end, spin it on its axis, or twist a whole sheet. The rest of the protein makes room.</li>
+<li><b>Turn a bond.</b> Click a side-chain or backbone bond and rotate everything beyond it.</li>
+<li><b>On a phone,</b> with finger-sized handles. <b>Voice, typing and AI agents</b> share one command layer.</li>
+</ul>
+<h3>1992</h3>
+<ul>
+<li>My dissertation at UNC–Chapel Hill, advised by Fred Brooks, with David and Jane Richardson.</li>
+<li>On the cover of <em>Science</em>; it became Interactive Simulations, which I founded and sold to Reed Elsevier.</li>
+<li>Its open problem: turning a helix took "numerous tugs tangent to the helix backbone." The 2026 handles answer it.</li>
+</ul>
+<p><a href="/sculpt/how-it-works.html">How it works, in depth →</a></p>
+</div>
+<div class="baseline">
+<p class="eyebrow">Then and now</p>
+<div class="table-wrap">
+<table class="compare">
+<thead><tr><th></th><th>Sculpt, 1992</th><th>Sculpt Live, 2026</th></tr></thead>
+<tbody>
+<tr><td>Machine</td><td>Silicon Graphics workstation</td><td>A browser, Mac or phone</td></tr>
+<tr><td>Speed, ~350 atoms</td><td>1.5 updates a second</td><td>0.54 ms a step</td></tr>
+<tr class="ours"><td>What you grab</td><td>Atoms; a segment could be made rigid</td><td>Handles on a helix, sheet or bond: translate, swing, spin, twist, turn</td></tr>
+<tr><td>How you ask</td><td>Mouse and dial box</td><td>Hand, voice, typing, AI agents</td></tr>
+<tr><td>Hard constraints</td><td>Bonds, angles, peptide planes</td><td>The same, plus side-chain planes</td></tr>
+</tbody>
+</table>
+</div>
+<p class="fine muted">1992: dissertation figure for a 355-atom model. 2026: crambin, 327 atoms, median of 60 pulled steps on an
+Apple M3 (November 2026). Different code and hardware, so read the ratio as rough. The hosted service runs about
+3.4 times slower per step than the laptop.</p>
+</div>
+</div>
+</div>
 </section>
 
-<section id="tour">
-  <div class="wrap">
-    <div class="section-head">
-      <p class="eyebrow">See it work</p>
-      <h2>Ask for the pocket, pull a flap, see what moved, change proteins.</h2>
-      <p>Fifty seconds of the real app, no sound. Each request is typed into the same box you can talk to, and goes through
-        the same router voice uses.</p>
-    </div>
-    <video class="demo-video" src="/assets/sculpt/tour.mp4" poster="/assets/sculpt/tour-poster.jpg" controls preload="none" playsinline width="1280" height="720"></video>
-    <div class="grid g3 shots wide">
-      <figure><img src="/assets/sculpt/still-contacts-tug.jpg" width="1280" height="720" alt="HIV protease mid-pull: a sheet of colored dots between the flap and the drug shows where atoms touch and overlap." loading="lazy">
-        <figcaption><b>Feel the contact.</b> Dots between surfaces: blue near, green and yellow touching, pink overlapping.</figcaption></figure>
-      <figure><img src="/assets/sculpt/still-movement.jpg" width="1280" height="720" alt="HIV protease colored by movement: the pulled flap red, the rest blue." loading="lazy">
-        <figcaption><b>See what moved.</b> "Color by movement": blue stayed put, red moved.</figcaption></figure>
-      <figure><img src="/assets/sculpt/still-describe.jpg" width="1280" height="720" alt="Hemoglobin colored by chain, with the reply to 'what am I looking at?' on screen." loading="lazy">
-        <figcaption><b>Ask what you're seeing.</b> Every reply is short, and every change can be undone.</figcaption></figure>
-      <figure><img src="/assets/sculpt/still-pocket.jpg" width="1280" height="720" alt="HIV protease with the drug-binding pocket highlighted as sticks." loading="lazy">
-        <figcaption><b>Name it, see it.</b> "Show the binding pocket" draws the residues around the drug.</figcaption></figure>
-      <figure><img src="/assets/sculpt/still-hbonds.jpg" width="1280" height="720" alt="Felix, a designed four-helix bundle, with its backbone hydrogen bonds drawn as thin lines." loading="lazy">
-        <figcaption><b>Watch bonds break and re-form.</b> Hydrogen bonds update live as you pull. Felix, designed by the Richardsons.</figcaption></figure>
-      <figure><img src="/assets/sculpt/still-hemoglobin.jpg" width="1280" height="720" alt="Hemoglobin, four chains in four colors, with the heme groups highlighted." loading="lazy">
-        <figcaption><b>Any structure.</b> Seven built in; any entry in the Protein Data Bank by its ID, or a file of your own.</figcaption></figure>
-    </div>
-  </div>
+<section id="new">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow">New since 1992</p>
+<h2>Move a helix, twist a sheet, turn a bond. The rest of the protein follows.</h2>
+<p>Click a helix, a sheet or a bond and it gets handles. Each gesture sets spring targets for every atom in it; the
+constraints and the energy decide how far the rest of the protein comes along. Real app, no sound.</p>
+</div>
+<div class="grid g2 clips">
+<figure><video src="/assets/sculpt/helix.mp4" poster="/assets/sculpt/helix-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
+aria-label="Protein G: the helix is clicked and gets purple handles; it is translated, swung about one end and spun on its axis, then the four-strand sheet is twisted."></video>
+<figcaption><b>A helix as one piece.</b> Drag the body to translate, an end to swing, the ring to spin. Then twist the whole sheet.</figcaption></figure>
+<figure><video src="/assets/sculpt/bond.mp4" poster="/assets/sculpt/bond-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
+aria-label="Protein G with side chains: a tryptophan's CA–CB bond is clicked and its ring handle turns the side chain one way, then back."></video>
+<figcaption><b>Turn a bond.</b> Click it; the ring turns everything beyond it. Bonds that can't turn say why.</figcaption></figure>
+<figure><video src="/assets/sculpt/ask.mp4" poster="/assets/sculpt/ask-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
+aria-label="HIV protease: typed requests show the binding pocket, color by hydrophobicity and fly around the drug."></video>
+<figcaption><b>Say it or type it.</b> "Show the binding pocket", "color by hydrophobicity": the same commands an AI agent calls.</figcaption></figure>
+<figure class="phone-clip"><video src="/assets/sculpt/phone.mp4" poster="/assets/sculpt/phone-poster.jpg" autoplay muted loop playsinline preload="metadata" width="480" height="1040"
+aria-label="Sculpt Live on a phone in portrait: a finger pulls a flap of HIV protease off its drug, then it settles."></video>
+<figcaption><b>On a phone.</b> The same pull with a finger. Nothing to install.</figcaption></figure>
+</div>
+</div>
 </section>
 
 <section id="system" class="alt">
@@ -214,18 +233,15 @@
 </section>
 
 <section id="pattern" class="alt">
-  <div class="wrap feature">
-    <div>
-      <span class="badge">Same pattern, other models</span>
-      <h3>The pattern carries over.</h3>
-      <p class="why">The protein is the showcase. The pattern underneath carries over: an optimizer running live under a
-        person's hand, and one small command layer that a person's voice, their typing and an AI agent all call, each
-        change visible, confirmed in a sentence and undoable.</p>
-      <p class="muted">Nothing here is protein-specific except the energy: the router and its eval set, the scene state,
-        the agent server and the device checks are built to carry to a forecast or a schedule.</p>
-    </div>
-    <div class="art" style="background:#05080e;padding:18px;text-align:center"><img src="/assets/sculpt/still-phone.jpg" width="645" height="1398" alt="Sculpt Live on a phone in portrait: HIV protease with its binding pocket highlighted." style="height:480px;width:auto;max-width:100%;object-fit:contain;border-radius:14px;display:block;margin:0 auto"></div>
-  </div>
+<div class="wrap narrow">
+<p class="eyebrow">Same pattern, other models</p>
+<h2>The protein is the showcase. The pattern carries over.</h2>
+<ul class="leads-list">
+<li>An optimizer running live under a person's hand.</li>
+<li>One small command layer that voice, typing and an AI agent all call; each change visible, confirmed in a sentence and undoable.</li>
+<li>Nothing here is protein-specific except the energy: the router and its eval set, the scene state, the agent server and the device checks carry to a forecast or a schedule.</li>
+</ul>
+</div>
 </section>
 
 <section id="status">
