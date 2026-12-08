@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "Multiple myeloma: a course for patients and caregivers", "url": "https://learn.mcs-strategies.com/c/jp2rwrz8/", "description": "Nine narrated, illustrated chapters, about an hour, on what multiple myeloma is, its tests, treatment and when to call the care team. Built with Course Builder.", "inLanguage": "en", "educationalLevel": "Patients and caregivers", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "MCS Strategies, LLC", "url": "https://mcs-strategies.com/"}}, {"@type": "SoftwareApplication", "name": "Course Builder", "applicationCategory": "EducationalApplication", "url": "https://mcs-strategies.com/courses/", "description": "A multi-agent AI pipeline (13 model roles, 6 models, code gates, 3 human approval points) that researches, writes, illustrates, narrates and checks disease-education courses. On the same chapter and model, the common research-write-judge chain fully taught 1 of 6 must-teach safety items; this pipeline's published chapter taught 4 of 6, and its safety checklist now fails the build on any gap.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Course", "name": "Multiple myeloma: a course for patients and caregivers", "url": "https://learn.mcs-strategies.com/c/jp2rwrz8/", "description": "Nine narrated, illustrated chapters, about an hour, on what multiple myeloma is, its tests, treatment and when to call the care team. Built with Course Builder.", "inLanguage": "en", "educationalLevel": "Patients and caregivers", "isAccessibleForFree": true, "provider": {"@type": "Organization", "name": "MCS Strategies, LLC", "url": "https://mcs-strategies.com/"}}, {"@type": "SoftwareApplication", "name": "Course Builder", "applicationCategory": "EducationalApplication", "url": "https://mcs-strategies.com/courses/", "description": "A multi-agent AI pipeline (13 model roles, 6 models, code gates, 3 human approval points) that researches, writes, illustrates, narrates and checks disease-education courses. On the same chapter and model, the common research-write-judge chain fully taught at most 1 of 6 must-teach safety items in three runs; this pipeline's published chapter taught 4 of 6, and its safety checklist now fails the build on any gap.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}}]}</script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -94,15 +94,15 @@
           <table class="compare">
             <thead><tr><th>Same chapter, same model</th><th>Research → write → judge</th><th>This pipeline</th></tr></thead>
             <tbody>
-              <tr><td>Must-teach safety items fully taught</td><td>1 of 6</td><td>4 of 6</td></tr>
-              <tr><td>Urgency on infection</td><td>"Call the same day": wrong</td><td>Right away</td></tr>
-              <tr class="ours"><td>What catches the gap</td><td>Its judge gave it 7 of 10</td><td>A checklist fails the build</td></tr>
+              <tr><td>Must-teach safety items fully taught</td><td>0–1 of 6</td><td>4 of 6</td></tr>
+              <tr><td>When to call about infection</td><td>Wrong or incomplete, all 3 runs</td><td>Right away</td></tr>
+              <tr class="ours"><td>What catches the gap</td><td>Its judge gave 7 of 10, every run</td><td>A checklist fails the build</td></tr>
             </tbody>
           </table>
         </div>
-        <p class="fine muted">One run on chapter 4, "How it affects you", December 2026, checked by the same code. Our
+        <p class="fine muted">Three runs of the plain chain on chapter 4, "How it affects you", December 2026, all checked by the same code. Our
           published chapter missed 2 of 6; it was approved before the safety checklist existed, and the checklist now
-          stops the build on both. The naive chain cited real papers (12 of 13 matched): citations were not where it failed.</p>
+          stops the build on both. The plain chain cited real papers (44 of 45 matched the paper it named): citations were not where it failed.</p>
       </div>
     </div>
   </div>
