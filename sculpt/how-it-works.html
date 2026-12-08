@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How Sculpt Live works | MCS Strategies, LLC</title>
-<meta name="description" content="The engineering behind Sculpt Live: projected gradient descent with hard geometric constraints, run live under a person's hand; compiled kernels gated against the reference physics; one command layer shared by voice, typing and AI agents, with an eval set behind the router.">
+<title>How 21st-century Sculpt works | MCS Strategies, LLC</title>
+<meta name="description" content="The engineering behind 21st-century Sculpt: projected gradient descent with hard geometric constraints, run live under a person's hand; compiled kernels gated against the reference physics; one command layer shared by voice, typing and AI agents, with an eval set behind the router.">
 <link rel="canonical" href="https://mcs-strategies.com/sculpt/how-it-works.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MCS Strategies, LLC">
-<meta property="og:title" content="How Sculpt Live works: an optimizer under your hand, and one command layer for people and agents">
+<meta property="og:title" content="How 21st-century Sculpt works: an optimizer under your hand, and one command layer for people and agents">
 <meta property="og:description" content="Hard constraints by null-space projection, a learned backbone term, kernels gated against the reference physics, and a voice and agent layer with its own eval set.">
 <meta property="og:url" content="https://mcs-strategies.com/sculpt/how-it-works.html">
 <meta property="og:image" content="https://mcs-strategies.com/assets/sculpt/og.jpg">
@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How Sculpt Live works: an optimizer under your hand, and one command layer for people and agents", "author": {"@type": "Person", "name": "Mark Surles", "url": "https://mcs-strategies.com/track-record.html"}, "publisher": {"@type": "Organization", "name": "MCS Strategies, LLC"}, "url": "https://mcs-strategies.com/sculpt/how-it-works.html", "datePublished": "2026-12-07", "about": "Interactive constrained energy minimization of proteins; voice and AI-agent control of a live scientific model"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How 21st-century Sculpt works: an optimizer under your hand, and one command layer for people and agents", "author": {"@type": "Person", "name": "Mark Surles", "url": "https://mcs-strategies.com/track-record.html"}, "publisher": {"@type": "Organization", "name": "MCS Strategies, LLC"}, "url": "https://mcs-strategies.com/sculpt/how-it-works.html", "datePublished": "2026-12-07", "about": "Interactive constrained energy minimization of proteins; voice and AI-agent control of a live scientific model"}</script>
 <style>
 .handles-split{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:center}
 .handles-split video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);background:#05080e;display:block}
@@ -47,7 +47,7 @@
   <div class="wrap">
     <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · <a href="/sculpt/" style="color:inherit">Sculpt</a> · How it works</p>
     <h1>An optimizer under your hand, <em>and one command layer</em> for people and agents.</h1>
-    <p class="lede">The engineering behind Sculpt Live: how a whole helix, sheet or bond is grabbed and moved, why a
+    <p class="lede">The engineering behind 21st-century Sculpt: how a whole helix, sheet or bond is grabbed and moved, why a
       naive interactive simulation falls apart, what holds the geometry, how a 4–6× speed-up was accepted only after matching the reference physics, and how voice and
       AI agents control it reliably.</p>
     <nav class="toc" aria-label="On this page">
@@ -63,7 +63,7 @@
       <p class="eyebrow">New since 1992</p>
       <h2>Grab a helix, a sheet or a bond as one piece. Five moves, all on exact geometry.</h2>
       <p>In 1992 the open complaint was that turning a helix took "numerous tugs tangent to the helix backbone." The
-        dissertation proposed a knob instead. Sculpt Live builds it: click a helix, a sheet or a bond and it gets handles.</p>
+        dissertation proposed a knob instead. 21st-century Sculpt builds it: click a helix, a sheet or a bond and it gets handles.</p>
     </div>
     <div class="handles-split">
       <div class="table-wrap">
@@ -74,18 +74,18 @@
             <tr><td></td><td>An end ball</td><td><b>Swing</b> it about its other end</td></tr>
             <tr><td></td><td>The ring</td><td><b>Spin</b> it about its own axis</td></tr>
             <tr><td>A sheet</td><td>The slab, the ring</td><td><b>Translate</b> it; <b>twist</b> all its strands together, up to 40°</td></tr>
-            <tr><td>A bond</td><td>The ring</td><td><b>Turn</b> everything beyond it: a side-chain χ or backbone φ/ψ</td></tr>
+            <tr><td>A bond</td><td>The ring</td><td><b>Rotate</b> everything beyond it: a side-chain χ or backbone φ/ψ</td></tr>
           </tbody>
         </table>
       </div>
-      <video src="/assets/sculpt/helix.mp4" poster="/assets/sculpt/helix-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
+      <video src="/assets/sculpt/helix.mp4" poster="/assets/sculpt/helix-poster.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720"
         aria-label="Protein G: the helix gets handles and is translated, swung and spun; then the sheet is twisted."></video>
     </div>
     <ul class="reasons" style="margin-top:22px">
       <li><b>A gesture sets targets, not coordinates.</b> Each move computes where every atom of the piece should go and attaches it there by a spring. The constraints and the energy decide how far the protein actually follows, so bonds stay exact and the neighbors make room. (The dissertation found that jumping coordinates and repairing them afterwards fails.)</li>
       <li><b>Targets come from the pose at the grab.</b> A gesture is reversible and errors never accumulate, however long you drag.</li>
       <li><b>Side chains move with their backbone, and sheets move whole.</b> Grouping only the backbone was a 1992 mistake; one strand's twist means nothing without its neighbors.</li>
-      <li><b>A bond that can't turn says why,</b> in a sentence: it is in a ring, part of a flat group, a proline, or a rigid ligand.</li>
+      <li><b>A bond that can't rotate says why,</b> in a sentence: it is in a ring, part of a flat group, a proline, or a rigid ligand.</li>
       <li><b>Same on a phone.</b> Handles are sized for a finger; the page turns a drag into a move and a size, and never moves an atom itself.</li>
     </ul>
   </div>
@@ -229,7 +229,7 @@
       modeler. Interactive molecular dynamics, now common in desktop and VR tools, follows the same idea. Voice control of
       molecular graphics has a research line going back to 2000; language-model and MCP control of desktop viewers
       appeared in 2025–26.</p>
-    <p>A scan of 15 systems in November 2026 found each piece of Sculpt Live somewhere, but no browser viewer combining
+    <p>A scan of 15 systems in November 2026 found each piece of 21st-century Sculpt somewhere, but no browser viewer combining
       live sculpting, hands-free voice, and one command layer shared by people and outside agents. "Not found" is a
       search result, not proof of absence. Comparators are named by category on this site.</p>
     <p class="fine muted">Sources: Surles, Richardson, Richardson &amp; Brooks, <em>Protein Science</em> 3(2):198–210, 1994;
@@ -243,9 +243,9 @@
     <h2>Building something people steer live? Let's talk.</h2>
     <p>I advise and build AI systems where people, agents and a live model share the controls.</p>
     <div class="grid g3">
-      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Sculpt%20Live">Email me →</a><p>Tell me what your model does and who needs to steer it</p></div>
-      <div class="card"><a href="/sculpt/">See it work →</a><p>The tour, stills and status</p></div>
-      <div class="card"><a href="/assets/sculpt/sculpt-brief.pdf">Two-page brief →</a><p>Sculpt Live on paper</p></div>
+      <div class="card"><a href="https://sculpt.mcs-strategies.com">Try it live →</a><p>A quick look on a Mac or a phone</p></div>
+      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Sculpt">Email me →</a><p>Tell me what your model does and who needs to steer it</p></div>
+      <div class="card"><a href="/assets/sculpt/sculpt-brief.pdf">Two-page brief →</a><p>21st-century Sculpt on paper</p></div>
     </div>
   </div>
 </section>

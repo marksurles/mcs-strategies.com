@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sculpt Live: grab an atom, the protein answers in real time | MCS Strategies, LLC</title>
-<meta name="description" content="Sculpt Live: drag any atom of a protein in a browser or on a phone while constrained gradient descent relaxes the rest in real time. Say or type what to show; an outside AI agent can drive the same commands. Mark Surles invented Sculpt for his 1992 Ph.D. and rebuilt it in 2026.">
+<title>21st-century Sculpt: grab a protein, it answers in real time | MCS Strategies, LLC</title>
+<meta name="description" content="21st-century Sculpt: grab a protein and pull: move a helix, twist a sheet or rotate a bond, in a browser or on a phone, while constrained gradient descent relaxes the rest in real time. Say or type what to show; an outside AI agent can drive the same commands. Mark Surles invented Sculpt for his 1992 Ph.D. and rebuilt it in 2026.">
 <link rel="canonical" href="https://mcs-strategies.com/sculpt/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MCS Strategies, LLC">
-<meta property="og:title" content="Grab an atom. The protein answers in real time.">
+<meta property="og:title" content="Grab a protein and pull. It answers in real time.">
 <meta property="og:description" content="Constrained optimization of a protein's energy, run live under your hand in a browser. Voice, typing and AI agents share one command layer. Invented in 1992, rebuilt in 2026.">
 <meta property="og:url" content="https://mcs-strategies.com/sculpt/">
 <meta property="og:image" content="https://mcs-strategies.com/assets/sculpt/og.jpg">
@@ -18,7 +18,7 @@
 <link rel="icon" type="image/png" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sculpt Live", "applicationCategory": "ScientificApplication", "operatingSystem": "Web browser (tested in Chrome, Safari and Firefox on Mac, iPhone and Android)", "url": "https://mcs-strategies.com/sculpt/", "description": "Interactive protein sculpting: a person drags any atom while projected gradient descent on a CHARMM19-style energy, with a small learned backbone-angle term, relaxes the structure in real time. Bond lengths, bond angles and planar groups are held as hard constraints by projecting each step onto the constraints' null space. One full step takes 0.54 ms for crambin (327 atoms; median of 60 steps, Apple M3); the worst bond error during an 8 Å pull is 0.017 Å or less on six benchmark proteins. Voice, typed commands and outside AI agents (over MCP) share one scene-command layer; the router maps 82 of 82 phrasings in its regression set (each a real request that once failed) to the right command. Status: a working prototype, privately hosted, one visitor at a time, demo link on request. The force field is simplified (no solvent): built for intuition and teaching, not structure prediction.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}, "citation": "Surles, Richardson, Richardson & Brooks. Sculpting proteins interactively: continual energy minimization embedded in a graphical modeling system. Protein Science 3(2):198-210, 1994. doi:10.1002/pro.5560030205"}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Sculpt Live", "alternateName": "21st-century Sculpt", "applicationCategory": "ScientificApplication", "operatingSystem": "Web browser (tested in Chrome, Safari and Firefox on Mac, iPhone and Android)", "url": "https://mcs-strategies.com/sculpt/", "description": "Interactive protein sculpting: a person drags any atom while projected gradient descent on a CHARMM19-style energy, with a small learned backbone-angle term, relaxes the structure in real time. Bond lengths, bond angles and planar groups are held as hard constraints by projecting each step onto the constraints' null space. One full step takes 0.54 ms for crambin (327 atoms; median of 60 steps, Apple M3); the worst bond error during an 8 Å pull is 0.017 Å or less on six benchmark proteins. Voice, typed commands and outside AI agents (over MCP) share one scene-command layer; the router maps 82 of 82 phrasings in its regression set (each a real request that once failed) to the right command. Status: a working prototype. A public quick look runs at https://sculpt.mcs-strategies.com, with talking and typing capped; longer sessions on request. The force field is simplified (no solvent): built for intuition and teaching, not structure prediction.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}, "citation": "Surles, Richardson, Richardson & Brooks. Sculpting proteins interactively: continual energy minimization embedded in a graphical modeling system. Protein Science 3(2):198-210, 1994. doi:10.1002/pro.5560030205"}</script>
 <style>
 .leads h3{font-size:20px;margin:22px 0 8px}.leads h3:first-child{margin-top:0}
 .leads ul,.leads-list{margin:0 0 6px;padding-left:20px}.leads li,.leads-list li{font-size:17px;line-height:1.5;margin:4px 0}
@@ -53,11 +53,12 @@
     <div>
       <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · Sculpt</p>
       <h1>Grab a protein and pull. <em>It answers in real time.</em></h1>
-<p class="lede">Drag an atom, a whole helix or a single bond, with a mouse or a finger. Sculpt Live re-solves the
+<p class="lede">Drag an atom, a whole helix or a single bond, with a mouse or a finger. It re-solves the
 protein's energy hundreds of times a second and holds every bond exact. Talk or type to it; AI agents drive the same commands.
-<strong>I invented Sculpt for my Ph.D. in 1992 and rebuilt it in 2026 with AI coding agents.</strong></p>
+<strong>I invented Sculpt for my Ph.D. in 1992. This is 21st-century Sculpt, rebuilt in 2026 with AI coding agents.</strong></p>
 <div class="actions">
-        <a class="btn btn-primary" href="#new">What's new since 1992</a>
+        <a class="btn btn-primary" href="https://sculpt.mcs-strategies.com">Try it live</a>
+        <a class="btn btn-ghost" href="#new">What's new since 1992</a>
         <a class="btn btn-ghost" href="/sculpt/how-it-works.html">How it works</a>
       </div>
     </div>
@@ -73,7 +74,7 @@ protein's energy hundreds of times a second and holds every bond exact. Talk or 
 <div class="wrap">
 <ul>
 <li><b>0.54 ms</b><span>per optimization step, 327-atom protein. In 1992: 1.5 updates a second.</span></li>
-<li><b>5 moves</b><span>on a whole helix, sheet or bond: translate, swing, spin, twist, turn. New since 1992.</span></li>
+<li><b>5 moves</b><span>on a whole helix, sheet or bond: translate, swing, spin, twist, rotate. New since 1992.</span></li>
 <li><b>≤ 0.017 Å</b><span>worst bond-length error while you pull. Bonds are held exact, not springs.</span></li>
 <li><b>Phone</b><span>in a browser, nothing to install. Touch, talk or type.</span></li>
 </ul>
@@ -94,17 +95,17 @@ protein's energy hundreds of times a second and holds every bond exact. Talk or 
 <li>Bond lengths, angles and flat groups are hard constraints: each step is projected onto their null space, then corrected with a few Newton iterations.</li>
 <li>Hundreds of steps a second, streamed to the screen while you drag.</li>
 </ul>
-<h3>New in 2026</h3>
+<h3>New in 21st-century Sculpt</h3>
 <ul>
 <li><b>Grab a helix or a sheet as one piece.</b> Translate it, swing it about one end, spin it on its axis, or twist a whole sheet. The rest of the protein makes room.</li>
-<li><b>Turn a bond.</b> Click a side-chain or backbone bond and rotate everything beyond it.</li>
+<li><b>Bond rotation.</b> Click a side-chain or backbone bond and rotate everything beyond it.</li>
 <li><b>On a phone,</b> with finger-sized handles. <b>Voice, typing and AI agents</b> share one command layer.</li>
 </ul>
 <h3>1992</h3>
 <ul>
 <li>My dissertation at UNC–Chapel Hill, advised by Fred Brooks, with David and Jane Richardson.</li>
 <li>On the cover of <em>Science</em>; it became Interactive Simulations, which I founded and sold to Reed Elsevier.</li>
-<li>Its open problem: turning a helix took "numerous tugs tangent to the helix backbone." The 2026 handles answer it.</li>
+<li>Its open problem: turning a helix took "numerous tugs tangent to the helix backbone." The new handles answer it.</li>
 </ul>
 <p><a href="/sculpt/how-it-works.html">How it works, in depth →</a></p>
 </div>
@@ -112,11 +113,11 @@ protein's energy hundreds of times a second and holds every bond exact. Talk or 
 <p class="eyebrow">Then and now</p>
 <div class="table-wrap">
 <table class="compare">
-<thead><tr><th></th><th>Sculpt, 1992</th><th>Sculpt Live, 2026</th></tr></thead>
+<thead><tr><th></th><th>Sculpt, 1992</th><th>21st-century Sculpt, 2026</th></tr></thead>
 <tbody>
 <tr><td>Machine</td><td>Silicon Graphics workstation</td><td>A browser, Mac or phone</td></tr>
 <tr><td>Speed, ~350 atoms</td><td>1.5 updates a second</td><td>0.54 ms a step</td></tr>
-<tr class="ours"><td>What you grab</td><td>Atoms; a segment could be made rigid</td><td>Handles on a helix, sheet or bond: translate, swing, spin, twist, turn</td></tr>
+<tr class="ours"><td>What you grab</td><td>Atoms; a segment could be made rigid</td><td>Handles on a helix, sheet or bond: translate, swing, spin, twist, rotate</td></tr>
 <tr><td>How you ask</td><td>Mouse and dial box</td><td>Hand, voice, typing, AI agents</td></tr>
 <tr><td>Hard constraints</td><td>Bonds, angles, peptide planes</td><td>The same, plus side-chain planes</td></tr>
 </tbody>
@@ -134,22 +135,22 @@ Apple M3 (November 2026). Different code and hardware, so read the ratio as roug
 <div class="wrap">
 <div class="section-head">
 <p class="eyebrow">New since 1992</p>
-<h2>Move a helix, twist a sheet, turn a bond. The rest of the protein follows.</h2>
+<h2>Move a helix, twist a sheet, rotate a bond. The rest of the protein follows.</h2>
 <p>Click a helix, a sheet or a bond and it gets handles. Each gesture sets spring targets for every atom in it; the
-constraints and the energy decide how far the rest of the protein comes along. Real app, no sound.</p>
+constraints and the energy decide how far the rest of the protein comes along. Real app, no sound; click a clip to pause it.</p>
 </div>
 <div class="grid g2 clips">
-<figure><video src="/assets/sculpt/helix.mp4" poster="/assets/sculpt/helix-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
-aria-label="Protein G: the helix is clicked and gets purple handles; it is translated, swung about one end and spun on its axis, then the four-strand sheet is twisted."></video>
+<figure><video src="/assets/sculpt/helix.mp4" poster="/assets/sculpt/helix-poster.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720"
+aria-label="Protein G, helix toward the viewer: the helix is clicked and gets purple handles; it is translated, swung about one end and spun on its axis, then the four-strand sheet is twisted."></video>
 <figcaption><b>A helix as one piece.</b> Drag the body to translate, an end to swing, the ring to spin. Then twist the whole sheet.</figcaption></figure>
-<figure><video src="/assets/sculpt/bond.mp4" poster="/assets/sculpt/bond-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
-aria-label="Protein G with side chains: a tryptophan's CA–CB bond is clicked and its ring handle turns the side chain one way, then back."></video>
-<figcaption><b>Turn a bond.</b> Click it; the ring turns everything beyond it. Bonds that can't turn say why.</figcaption></figure>
-<figure><video src="/assets/sculpt/ask.mp4" poster="/assets/sculpt/ask-poster.jpg" autoplay muted loop playsinline preload="metadata" width="1280" height="720"
+<figure><video src="/assets/sculpt/bond.mp4" poster="/assets/sculpt/bond-poster.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720"
+aria-label="Protein G with side chains: a lysine on the near face of the helix has its CA–CB bond clicked, and its ring handle rotates the side chain one way, then back."></video>
+<figcaption><b>Bond rotation.</b> Click a bond; the ring rotates everything beyond it. Bonds that can't rotate say why.</figcaption></figure>
+<figure><video src="/assets/sculpt/ask.mp4" poster="/assets/sculpt/ask-poster.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720"
 aria-label="HIV protease: typed requests show the binding pocket, color by hydrophobicity and fly around the drug."></video>
 <figcaption><b>Say it or type it.</b> "Show the binding pocket", "color by hydrophobicity": the same commands an AI agent calls.</figcaption></figure>
-<figure class="phone-clip"><video src="/assets/sculpt/phone.mp4" poster="/assets/sculpt/phone-poster.jpg" autoplay muted loop playsinline preload="metadata" width="480" height="1040"
-aria-label="Sculpt Live on a phone in portrait: a finger pulls a flap of HIV protease off its drug, then it settles."></video>
+<figure class="phone-clip"><video src="/assets/sculpt/phone.mp4" poster="/assets/sculpt/phone-poster.jpg" autoplay muted loop playsinline controls preload="metadata" width="480" height="1040"
+aria-label="21st-century Sculpt on a phone in portrait: a finger pulls a flap of HIV protease off its drug, then it settles."></video>
 <figcaption><b>On a phone.</b> The same pull with a finger. Nothing to install.</figcaption></figure>
 </div>
 </div>
@@ -195,10 +196,10 @@ aria-label="Sculpt Live on a phone in portrait: a finger pulls a flap of HIV pro
     <div>
       <p class="eyebrow">Who built it</p>
       <h2>The inventor rebuilt it, thirty years on.</h2>
-      <p>Mark Surles founded Interactive Simulations, the venture-backed company behind the first desktop 3D modeling
-        software for drug design, and sold it to Reed Elsevier. He was CEO of ScienceMedia for thirteen years, growing
-        revenue five-fold with nearly 70% recurring. He holds a Ph.D. in computer science from UNC–Chapel Hill, where he
-        was advised by Fred Brooks. He rebuilt Sculpt himself, with AI coding agents, and checked their code against his own 1992 equations, line by line.</p>
+      <p>I founded Interactive Simulations, the venture-backed company behind the first desktop 3D modeling
+        software for drug design, and sold it to Reed Elsevier. I was CEO of ScienceMedia for thirteen years, growing
+        revenue five-fold with nearly 70% recurring. I hold a Ph.D. in computer science from UNC–Chapel Hill, where I
+        was advised by Fred Brooks. I rebuilt Sculpt myself, with AI coding agents, and checked their code against my own 1992 equations, line by line.</p>
       <p><a href="/track-record.html"><strong>Track record →</strong></a> · <a href="/built.html"><strong>Everything built →</strong></a></p>
     </div>
   </div>
@@ -214,7 +215,7 @@ aria-label="Sculpt Live on a phone in portrait: a finger pulls a flap of HIV pro
     </div>
     <div class="table-wrap">
       <table class="compare">
-        <thead><tr><th></th><th>Web viewers</th><th>Desktop suites</th><th>VR apps</th><th>Voice or AI add-ons</th><th>Sculpt Live</th></tr></thead>
+        <thead><tr><th></th><th>Web viewers</th><th>Desktop suites</th><th>VR apps</th><th>Voice or AI add-ons</th><th>21st-century Sculpt</th></tr></thead>
         <tbody>
           <tr><td>Pull an atom; the structure relaxes live</td><td>No</td><td>With add-ons</td><td>Some</td><td>No</td><td>Yes</td></tr>
           <tr><td>Hands-free voice</td><td>Not found</td><td>Via add-ons</td><td>Some</td><td>Yes</td><td>Yes</td></tr>
@@ -247,7 +248,8 @@ aria-label="Sculpt Live on a phone in portrait: a finger pulls a flap of HIV pro
 <section id="status">
   <div class="wrap narrow">
     <p class="eyebrow">Where it stands</p>
-    <p>Sculpt Live is a working prototype, hosted privately and shared by link. It is sized for one visitor at a time. The
+    <p>21st-century Sculpt is a working prototype. The <a href="https://sculpt.mcs-strategies.com">public link</a> is a quick look for a few visitors at a time:
+      talking and typing stop at a spending limit, and dragging never does. For a longer session, <a href="mailto:hello@mcs-strategies.com?subject=Sculpt%20session">ask me</a>. The
       force field is a simplified CHARMM19 united-atom set with no solvent: it is built for intuition, teaching and
       exploration, not for predicting structures, and no outside structural biologist has reviewed it yet. Voice goes to
       a speech model to be transcribed and requests go to a language model to be understood; files people open stay in
@@ -260,9 +262,9 @@ aria-label="Sculpt Live on a phone in portrait: a finger pulls a flap of HIV pro
     <h2>Building something people steer live? Let's talk.</h2>
     <p>I advise and build AI systems where people, agents and a live model share the controls.</p>
     <div class="grid g3">
-      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Sculpt%20Live">Ask for the demo link →</a><p>Try it yourself on a Mac or a phone</p></div>
+      <div class="card"><a href="https://sculpt.mcs-strategies.com">Try it live →</a><p>A quick look on a Mac or a phone. For a longer session, <a href="mailto:hello@mcs-strategies.com?subject=Sculpt%20session">ask me</a>.</p></div>
       <div class="card"><a href="/sculpt/how-it-works.html">How it works →</a><p>The optimizer, the command layer, the evals, and lessons for any live system</p></div>
-      <div class="card"><a href="/assets/sculpt/sculpt-brief.pdf">Two-page brief →</a><p>Sculpt Live on paper</p></div>
+      <div class="card"><a href="/assets/sculpt/sculpt-brief.pdf">Two-page brief →</a><p>21st-century Sculpt on paper</p></div>
     </div>
   </div>
 </section>
