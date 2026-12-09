@@ -3,21 +3,31 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>PillSheet: support | MCS Strategies, LLC</title>
-<meta name="description" content="PillSheet for iPhone reads prescription bottles aloud and prints a wallet medication card and a pill-organizer sheet. Support and privacy.">
+<title>PillSheet: photograph the pill bottle, print the pill box | MCS Strategies, LLC</title>
+<meta name="description" content="PillSheet for iPhone reads prescription labels with AI, says what it read aloud for the person to confirm, and prints a pill box sheet, a wallet card and a medication list. On nine real labels, zero wrong readings reached the confirm page. Built by Mark Surles. Support and privacy.">
 <link rel="canonical" href="https://mcs-strategies.com/pillsheet/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="MCS Strategies, LLC">
-<meta property="og:title" content="PillSheet: support | MCS Strategies, LLC">
-<meta property="og:description" content="PillSheet for iPhone reads prescription bottles aloud and prints a wallet medication card and a pill-organizer sheet. Support and privacy.">
+<meta property="og:title" content="Photograph the pill bottle. Print the pill box.">
+<meta property="og:description" content="An AI label reader that asks instead of guessing, safety rules in code, a person confirming every change, and paper laid out like the pill box. Built by Mark Surles.">
 <meta property="og:url" content="https://mcs-strategies.com/pillsheet/">
-<meta property="og:image" content="https://mcs-strategies.com/assets/og.png">
+<meta property="og:image" content="https://mcs-strategies.com/assets/pillsheet/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0E3A58">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" href="/favicon-32.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PillSheet", "applicationCategory": "HealthApplication", "operatingSystem": "iOS 17 or later (iPhone, iPad)", "url": "https://mcs-strategies.com/pillsheet/", "description": "PillSheet for iPhone keeps one medication list per person and prints a weekly pill box fill sheet, a wallet card and a medication list. A vision model reads pharmacy label photos and proposes the whole new list; safety rules then run in code for any provider (name match, named days for less-than-daily schedules, unread values marked as assumptions, at most one question); the person confirms after a spoken read-back. Three-provider A/B (Claude Opus 5.5, GPT-5.6, Gemini 3.8 Flash), 27 reads each over three runs of nine real labels: critical errors 2 / 5 / 4. Shipped reader (Opus 5.5, Gemini as an 8 s-capped second reader): 9 of 9, 0 critical, 3.6 s median. Lists stay on the phone; photos are read and discarded. Status: beta on Apple TestFlight; not reviewed by a pharmacist; not medical advice.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}}</script>
+<style>
+.ps-hero-art{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:end;margin:0}
+.ps-hero-art img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff}
+.ps-hero-art figcaption{grid-column:1/-1;font-size:14.5px;color:rgba(255,255,255,.78);line-height:1.45}
+.leads h3{font-size:20px;margin:22px 0 8px}.leads h3:first-child{margin-top:0}
+.leads ul{margin:0 0 6px;padding-left:20px}.leads li{font-size:17px;line-height:1.5;margin:4px 0}
+.support-band .actions{margin-top:14px}
+@media (max-width:860px){.ps-hero-art{grid-template-columns:150px 1fr;max-width:520px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -37,38 +47,261 @@
 </header>
 
 <main id="main">
-<section class="hero page-hero">
-  <div class="wrap">
-    <p class="kicker">Products · PillSheet</p>
-    <h1>Your medication list, <em>read aloud and organized.</em></h1>
-    <p class="lede">For older adults, people with low vision, and anyone managing many medications.
-      For iPhone and iPad. Now in beta on TestFlight; App Store release to follow.</p>
+<section class="hero course-hero">
+  <div class="wrap hero-split">
+    <div>
+      <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · PillSheet</p>
+      <h1>Photograph the pill bottle. <em>Print the pill box.</em></h1>
+      <p class="lede">PillSheet reads pharmacy labels with AI, says what it read aloud, and changes nothing until the
+        person confirms. From one list it prints the three pieces of paper people actually use: a sheet for filling the
+        weekly pill box, a wallet card, and a list for the doctor. <strong>I tested three models on nine real labels;
+        the shipped reader read all nine with no critical errors.</strong> Built by me with AI coding agents.</p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#see">See it work</a>
+        <a class="btn btn-ghost" href="/pillsheet/how-it-works.html">How it works</a>
+      </div>
+    </div>
+    <figure class="ps-hero-art">
+      <img src="/assets/pillsheet-screen-change.jpg" width="600" height="1304" alt="PillSheet's confirm page: a proposed change for Metoprolol tartrate, 'Change dose from one half to 1', with Apply change, Discard, and Read it to me.">
+      <img src="/assets/pillsheet-printout-pillbox.jpg" width="1200" height="1545" alt="The pill box sheet it prints: each medication under the times it is taken, with bars across the days of the week and NEW and CHANGED marks.">
+      <figcaption>Real app screen and real printout, shown with a made-up person, Ruth, who takes fourteen medications.</figcaption>
+    </figure>
   </div>
 </section>
 
-<section>
-  <div class="wrap work-item" style="border:0;padding:0">
-    <div class="media phone"><img src="/assets/pillsheet-list.jpg" width="600" height="1304" alt="PillSheet showing a sample medication list grouped by time of day."></div>
-    <div>
-      <div class="app-row" style="margin-bottom:20px"><img class="app-icon" src="/assets/pillsheet-icon.png" width="72" height="72" alt=""><h2 style="margin:0">PillSheet</h2></div>
-      <h3>What it does</h3>
-      <ul class="checks">
-        <li>Photograph a prescription bottle. PillSheet reads the label and speaks back what it found for you to confirm.</li>
-        <li>Keeps one list per person, for yourself or someone you care for.</li>
-        <li>Prints a wallet-sized medication list for emergencies and doctor appointments.</li>
-        <li>Prints an organized sheet for filling a weekly pill organizer, marking what changed.</li>
-        <li>Large text and plain wording throughout.</li>
-        <li>Your lists live on your iPhone, not on our servers. Label photos are read, then discarded.</li>
-      </ul>
-      <p><a class="btn btn-primary" href="mailto:hello@mcs-strategies.com?subject=PillSheet%20beta">Join the beta</a>
-        <a class="btn btn-quiet" href="/built.html#pillsheet-demo">See screens and printouts</a></p>
-      <p class="muted">PillSheet is a personal organizer, not medical advice. Always follow your doctor, your pharmacist, and the pharmacy label.</p>
+<div class="proof">
+<div class="wrap">
+<ul>
+<li><b>0 of 9</b><span>real labels with a wrong drug, strength, dose, schedule or person proposed (shipped reader, one run)</span></li>
+<li><b>3.6 s</b><span>median from photo to a proposed change, on the hosted reader</span></li>
+<li><b>1</b><span>question at most. If a label can't be read for certain, PillSheet asks instead of guessing.</span></li>
+<li><b>180+</b><span>unit tests, every model call mocked. One builder: iOS app, cloud reader, eval, renderer.</span></li>
+</ul>
+</div>
+</div>
 
-      <h3 id="support" style="margin-top:32px">Support</h3>
-      <p>Questions, problems, or suggestions? Email support. Replies usually come within two business days.</p>
-      <p><a class="btn btn-primary" href="mailto:support@mcs-strategies.com?subject=PillSheet">Email PillSheet support</a></p>
-      <p><a href="/pillsheet/privacy.html">Terms of Use &amp; Privacy Policy</a></p>
-      <p class="muted" style="font-size:15px">PillSheet is made by MCS Strategies, LLC, San Diego, California.</p>
+<section id="problem">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The problem</p>
+      <h2>Fourteen bottles, small print, and a pill box to fill every Sunday.</h2>
+    </div>
+    <div class="grid g2">
+      <div class="card">
+        <h3>Today</h3>
+        <p class="muted">Someone sits at the kitchen table with a pile of bottles, squinting at the labels, filling a parent's
+          pill box from a handwritten list. A doctor changes a dose and the list falls behind. At the emergency room, or a new
+          specialist, nobody can say for sure what she takes.</p>
+      </div>
+      <div class="card">
+        <h3>With PillSheet</h3>
+        <p class="muted">Photograph the new bottle. PillSheet reads it, says the change out loud, and updates the list once you
+          agree. Print a sheet that shows exactly what goes in each slot this week, with what changed marked, and a wallet
+          card that is always current. I built it first for my own family.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="why" class="alt">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow">Why it is different</p>
+<h2>A model that reads a pill bottle must never guess. So it doesn't get the last word.</h2>
+</div>
+<div class="claim-stack">
+<div class="prose leads">
+<h3>Graded on what can hurt someone</h3>
+<ul>
+<li>The eval scores two kinds of failure separately. A <em>critical</em> error is a wrong drug, strength, dose,
+  schedule or person that would reach the confirm page as ready to save. A <em>miss</em> is the safe direction: it
+  asked a question it didn't need to.</li>
+<li>I tested three vision models on the same nine labels, three runs each. GPT-5.6 passed the most (24 of 27) but
+  made 5 critical errors, including a wrong drug and another person's prescription. Gemini made 4. Opus made 2, both on
+  one flare-use cream, which became a rule. Opus was also fastest (3.8 s median). It asked too often, so a second
+  reader now tries the labels it can't read.</li>
+</ul>
+<h3>The model proposes; code and a person decide</h3>
+<ul>
+<li>The model never edits the list. It proposes the whole new list; safety rules then run in code, the same for any
+  model: names are matched in code, "twice a week" without named days becomes a question, and every value it did not
+  read is marked as an assumption.</li>
+<li>The confirm page says the change in plain words and reads it aloud. Apply or discard; the last change can be undone.</li>
+</ul>
+<h3>The output is paper, laid out like the pill box</h3>
+<ul>
+<li>Older adults fill a weekly organizer and carry a card. PillSheet prints both, sized for low vision: text never
+  shrinks below the person's minimum; the sheet splits onto a second page instead.</li>
+<li>New and changed doses are marked since the last fill, so this week's difference is visible at the box.</li>
+</ul>
+<p><a href="/pillsheet/how-it-works.html">How it works, in depth →</a></p>
+</div>
+<div class="baseline">
+<p class="eyebrow">The obvious build vs this one</p>
+<div class="table-wrap">
+<table class="compare">
+<thead><tr><th></th><th>Vision model + chat</th><th>PillSheet</th></tr></thead>
+<tbody>
+<tr><td>Blurry label</td><td>A confident guess</td><td>A second reader, then one question</td></tr>
+<tr><td>Who changes the list</td><td>The model</td><td>The person, after a read-back</td></tr>
+<tr><td>Safety rules</td><td>In the prompt</td><td>In code, after any model</td></tr>
+<tr><td>Output</td><td>Text on a screen</td><td>Pill box sheet, wallet card, list</td></tr>
+</tbody>
+</table>
+</div>
+<p class="fine muted">Eval: nine photos of real pharmacy labels (creams, a patch, eye drops, an inhaler, tablets; one
+for a different person), three runs per model as the safety rules changed between runs, October 2026. Expected readings written by me,
+graded by code. Nine labels is a small set: it found the failure modes, it does not estimate a rate.
+<a href="/pillsheet/how-it-works.html#eval">Method and per-model results</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="see">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">See it work</p>
+      <h2>Photograph the label. Hear it back. Print.</h2>
+      <p>Real screens from the beta and real printouts from its renderer, shown with Ruth, a made-up person on fourteen medications.</p>
+    </div>
+    <div class="grid g4 shots">
+      <figure>
+        <img src="/assets/pillsheet-screen-label.jpg" width="600" height="1304" loading="lazy"
+             alt="PillSheet's label screen: take a photo of the pharmacy label, or choose one from Photos.">
+        <figcaption><b>Photograph the label.</b> One bottle or several; up to six photos read in one pass.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/pillsheet-screen-change.jpg" width="600" height="1304" loading="lazy"
+             alt="A proposed change for Metoprolol tartrate, 'Change dose from one half to 1', with Apply change, Discard, and Read it to me.">
+        <figcaption><b>Confirm every change.</b> In plain words, read aloud on request. Apply it or discard it.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/pillsheet-screen-list.jpg" width="600" height="1304" loading="lazy"
+             alt="Ruth's medication list grouped by Morning, Noon, Evening, and Bedtime, with a pill count and the days of the week for each.">
+        <figcaption><b>One list, by time of day.</b> Laid out like the pill box: morning, noon, evening, bedtime.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/pillsheet-screen-print.jpg" width="600" height="1304" loading="lazy"
+             alt="The print screen, listing the pill box sheet, wallet card, and medication list, each with its purpose.">
+        <figcaption><b>Print what you need.</b> To an AirPrint printer, or share a PDF.</figcaption>
+      </figure>
+    </div>
+    <div class="grid g3 shots printouts" style="margin-top:40px">
+      <figure>
+        <img src="/assets/pillsheet-printout-pillbox.jpg" width="1200" height="1545" loading="lazy"
+             alt="Pill box sheet for Ruth: each medication under the times it is taken, with bars across the days of the week and NEW and CHANGED marks.">
+        <figcaption><b>Pill box sheet.</b> Fill the weekly organizer row by row. New and changed doses are marked.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/pillsheet-printout-wallet.jpg" width="782" height="983" loading="lazy"
+             alt="Wallet medication card: name, date of birth, allergies, blood thinner, emergency contact, doctor, pharmacy, and every medication with its times.">
+        <figcaption><b>Wallet card.</b> Allergies, blood thinners, contacts and every medication. Fold and laminate.</figcaption>
+      </figure>
+      <figure>
+        <img src="/assets/pillsheet-printout-list.jpg" width="1200" height="1616" loading="lazy"
+             alt="Full medication list for Ruth, with what each medication is for, how many to take, and when.">
+        <figcaption><b>Medication list.</b> For doctor visits and hospital stays: what each one is for, and when.</figcaption>
+      </figure>
+    </div>
+    <p class="fine muted" style="margin-top:18px"><a href="/assets/pillsheet-sample-printouts.pdf">Sample printouts (PDF)</a> · Ruth and her details are made up.</p>
+  </div>
+</section>
+
+<section id="system" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The system behind it</p>
+      <h2>A model reads. Code checks. A person confirms. The phone keeps the list.</h2>
+      <p>The model's only job is to read the label and propose. Everything that can be a rule is code, and the same code
+        runs whichever model reads.</p>
+    </div>
+    <ul class="sysnums">
+      <li><b>2 vs 5</b><span>critical errors over 27 reads: the chosen reader vs the model with the best pass rate</span></li>
+      <li><b>8 s</b><span>cap on the second reader, which only runs when the first can't read a label</span></li>
+      <li><b>0</b><span>lists or photos stored by the reader. Lists live on the phone; photos are read, then discarded.</span></li>
+      <li><b>1</b><span>renderer for the app and the Mac tool, so the paper is the same everywhere</span></li>
+    </ul>
+    <div class="pipe-scroll"><svg class="pipeline" viewBox="0 0 1040 260" role="img" aria-label="System diagram. On the phone, a label photo or a typed change goes to the label reader. The reader asks the first model; if the label is unreadable, a second reader tries once with an 8 second cap. Code then applies the safety rules: person match, days required for less-than-daily schedules, assumptions marked, at most one question. The result is a proposed whole list. Back on the phone, the confirm page reads it aloud and the person applies or discards it. The list stays on the phone, and one renderer prints the pill box sheet, wallet card and medication list.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
+      <style>.m{fill:#E8F0FE;stroke:#4A6FA5}.c{fill:#EEF7EE;stroke:#4F8A4F}.h{fill:#FFF4E0;stroke:#C98A1A}.b{stroke-width:1.5;rx:10}.t{font:600 13px -apple-system,Segoe UI,sans-serif;fill:#1F2A37}.s{font:12px -apple-system,Segoe UI,sans-serif;fill:#4B5563}.g{font:700 11px -apple-system,Segoe UI,sans-serif;fill:#6B7280;letter-spacing:.06em}.l{stroke:#6B7280;stroke-width:1.5;fill:none;marker-end:url(#ar)}</style>
+      <text class="g" x="10" y="16">ON THE PHONE</text>
+      <text class="g" x="200" y="16">LABEL READER (CLOUD RUN, STORES NOTHING)</text>
+      <text class="g" x="760" y="16">ON THE PHONE</text>
+      <rect class="h b" x="10" y="30" width="150" height="90"/><text class="t" x="85" y="62" text-anchor="middle">Photo or note</text><text class="s" x="85" y="84" text-anchor="middle">1–6 label photos</text><text class="s" x="85" y="100" text-anchor="middle">or "now ½ pill"</text>
+      <rect class="m b" x="200" y="30" width="150" height="90"/><text class="t" x="275" y="62" text-anchor="middle">Read</text><text class="s" x="275" y="84" text-anchor="middle">vision model</text><text class="s" x="275" y="100" text-anchor="middle">proposes whole list</text>
+      <rect class="m b" x="200" y="150" width="150" height="80"/><text class="t" x="275" y="180" text-anchor="middle">Second reader</text><text class="s" x="275" y="200" text-anchor="middle">only if unreadable</text><text class="s" x="275" y="216" text-anchor="middle">8 s cap</text>
+      <rect class="c b" x="390" y="30" width="190" height="200"/><text class="t" x="485" y="62" text-anchor="middle">Safety rules, in code</text><text class="s" x="485" y="90" text-anchor="middle">person name match</text><text class="s" x="485" y="110" text-anchor="middle">"twice a week" → which days?</text><text class="s" x="485" y="130" text-anchor="middle">unread values → assumptions</text><text class="s" x="485" y="150" text-anchor="middle">nothing inferred from the drug</text><text class="s" x="485" y="170" text-anchor="middle">at most one question;</text><text class="s" x="485" y="186" text-anchor="middle">a question means no proposal</text>
+      <rect class="c b" x="620" y="30" width="110" height="90"/><text class="t" x="675" y="62" text-anchor="middle">Proposal</text><text class="s" x="675" y="84" text-anchor="middle">new list +</text><text class="s" x="675" y="100" text-anchor="middle">change lines</text>
+      <rect class="h b" x="760" y="30" width="130" height="90"/><text class="t" x="825" y="62" text-anchor="middle">Confirm</text><text class="s" x="825" y="84" text-anchor="middle">plain words, aloud</text><text class="s" x="825" y="100" text-anchor="middle">apply · discard</text>
+      <rect class="c b" x="760" y="150" width="130" height="80"/><text class="t" x="825" y="180" text-anchor="middle">List</text><text class="s" x="825" y="200" text-anchor="middle">on the phone</text><text class="s" x="825" y="216" text-anchor="middle">one-step undo</text>
+      <rect class="c b" x="920" y="150" width="110" height="80"/><text class="t" x="975" y="180" text-anchor="middle">Print</text><text class="s" x="975" y="200" text-anchor="middle">pill box · wallet</text><text class="s" x="975" y="216" text-anchor="middle">med list</text>
+      <path class="l" d="M160 75H198"/><path class="l" d="M350 75H388"/><path class="l" d="M275 120V148"/><path class="l" d="M350 190H388"/><path class="l" d="M580 75H618"/><path class="l" d="M730 75H758"/><path class="l" d="M825 120V148"/><path class="l" d="M890 190H918"/>
+    </svg></div>
+    <div class="legend"><span style="--c:#E8F0FE">Model step</span><span style="--c:#EEF7EE">Code only</span><span style="--c:#FFF4E0">The person</span></div>
+    <p style="margin-top:24px"><a class="btn btn-primary" href="/pillsheet/how-it-works.html">How it works, in depth</a></p>
+  </div>
+</section>
+
+<section id="field">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Against the field</p>
+      <h2>Others remind you to take pills or read the label. None I found fills the pill box.</h2>
+      <p>Label reading by AI is now common; it is not the point. The paper, the read-back and the refusal to guess are.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th></th><th>Reminder apps</th><th>Label-reading apps</th><th>Guided-fill app</th><th>Printable charts</th><th>PillSheet</th></tr></thead>
+        <tbody>
+          <tr><td>Reads a label photo</td><td>Some, or barcode</td><td>Yes</td><td>No, typed by hand</td><td>No, pen</td><td>Yes, several at once</td></tr>
+          <tr class="ours"><td>Prints a pill box fill sheet</td><td>No</td><td>No</td><td>No</td><td>Blank grid</td><td>Yes, with this week's changes marked</td></tr>
+          <tr><td>Prints a wallet card</td><td>No</td><td>No</td><td>No</td><td>Blank card</td><td>Yes</td></tr>
+          <tr><td>Reads the change back aloud before saving</td><td>No</td><td>Not seen</td><td>No</td><td>No</td><td>Yes</td></tr>
+          <tr><td>Where the list lives</td><td>Often a cloud account</td><td>Varies</td><td>Phone</td><td>Paper</td><td>Phone</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine muted">From a scan of about twenty products in October 2026, re-checked October 30: dose-reminder apps,
+      2026 apps that read labels with a vision model, the one app built for filling an organizer, printable charts and
+      wallet cards, pharmacy pre-sorted packs and smart dispensers. Categories, not products, are named here. Caregiver
+      sharing, where reminder apps lead, is PillSheet's biggest gap. <a href="/pillsheet/how-it-works.html#field">Method</a></p>
+  </div>
+</section>
+
+<section id="status">
+  <div class="wrap narrow">
+    <p class="eyebrow">Where it stands</p>
+    <p>In beta on Apple TestFlight with family testers; I use it daily. App Store release to follow. The reader eval is
+      nine real labels, enough to find failure modes, not to estimate a rate; a larger labeled set is next. No pharmacist
+      or clinician has reviewed it yet. Each phone has a daily cap on label reads. PillSheet is a personal organizer, not
+      medical advice: always follow your doctor, your pharmacist, and the pharmacy label.</p>
+  </div>
+</section>
+
+<section id="support" class="alt support-band">
+  <div class="wrap narrow">
+    <div class="app-row" style="margin-bottom:12px"><img class="app-icon" src="/assets/pillsheet-icon.png" width="72" height="72" alt=""><h2 style="margin:0">PillSheet support</h2></div>
+    <p>Questions, problems, or suggestions? Email support. Replies usually come within two business days.</p>
+    <p>PillSheet runs on iPhone and iPad, iOS 17 or later. Your lists live on your iPhone. The label reader stores
+      nothing; photos are read, then discarded.</p>
+    <div class="actions">
+      <a class="btn btn-primary" href="mailto:support@mcs-strategies.com?subject=PillSheet">Email PillSheet support</a>
+      <a class="btn btn-quiet" href="mailto:hello@mcs-strategies.com?subject=PillSheet%20beta">Join the beta</a>
+    </div>
+    <p style="margin-top:16px"><a href="/pillsheet/privacy.html">Terms of Use &amp; Privacy Policy</a></p>
+    <p class="muted" style="font-size:15px">PillSheet is made by MCS Strategies, LLC, San Diego, California.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Building AI where a wrong answer costs something? Let's talk.</h2>
+    <p>I advise and build AI systems that are graded on the errors that matter, and that ask when they can't be sure.</p>
+    <div class="grid g3">
+      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=PillSheet">Email me →</a><p>A walkthrough of the app, the reader and its eval.</p></div>
+      <div class="card"><a href="/pillsheet/how-it-works.html">How it works →</a><p>Failure modes, the eval and the A/B, safety rules in code, the printouts, and lessons for any team</p></div>
+      <div class="card"><a href="/#contact">About me →</a><p>Who built PillSheet, and how to reach me</p></div>
     </div>
   </div>
 </section>

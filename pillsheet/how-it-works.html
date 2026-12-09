@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How PillSheet works: a label reader graded on the errors that hurt | MCS Strategies, LLC</title>
+<meta name="description" content="The engineering behind PillSheet: why a vision model plus chat is unsafe for medication lists, how the eval separates critical errors from safe misses, the three-model A/B on real labels, safety rules in code after the model, the second reader, measured time, the printouts, and lessons for any team.">
+<link rel="canonical" href="https://mcs-strategies.com/pillsheet/how-it-works.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MCS Strategies, LLC">
+<meta property="og:title" content="How PillSheet works: a label reader graded on the errors that hurt">
+<meta property="og:description" content="Critical errors vs safe misses, a three-model A/B on real labels, safety rules in code after the model, and paper laid out like the pill box.">
+<meta property="og:url" content="https://mcs-strategies.com/pillsheet/how-it-works.html">
+<meta property="og:image" content="https://mcs-strategies.com/assets/pillsheet/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E3A58">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "A label reader graded on the errors that hurt, and paper laid out like the pill box", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "author": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}, "publisher": {"@type": "Organization", "name": "MCS Strategies, LLC"}, "url": "https://mcs-strategies.com/pillsheet/how-it-works.html", "about": "Vision-model extraction from pharmacy labels with a safety-weighted eval (critical errors vs misses), a three-provider A/B (Claude Opus 5.5, GPT-5.6, Gemini 3.8 Flash) over three runs of nine real labels, deterministic safety rules after the model, a capped second reader, human confirmation with spoken read-back, and print layouts for weekly pill organizers and wallet cards."}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MCS Strategies, LLC home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14537E"/><path d="M8.5 21.5v-12l7.5 7.5 7.5-7.5v12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="8.5" y="24.5" width="15" height="2.5" rx="1" fill="#C45C26"/></svg>
+      <span class="brand-name"><b>MCS</b> Strategies <span>LLC</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/built.html" aria-current="page">Built</a>
+      <a href="/#services">Services</a>
+      <a href="/track-record.html">Track record</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero page-hero">
+  <div class="wrap">
+    <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · <a href="/pillsheet/" style="color:inherit">PillSheet</a> · How it works</p>
+    <h1>A label reader graded on the errors that hurt, <em>and paper laid out like the pill box.</em></h1>
+    <p class="lede">I graded a wrong pill apart from a wasted tap and A/B tested three vision models on nine real labels.
+      Pass rate ranked the riskiest model first. The shipped reader read all nine with no critical errors, 3.6 s median.
+      Below: the failure modes, the eval, the rules in code, measured time, the paper, and lessons for any team.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#failure">Why naive versions fail</a><a href="#eval">The eval and the A/B</a><a href="#lessons">Lessons</a>
+      <a href="#roles">Roles and models</a><a href="#gates">Gates</a><a href="#time">Measured time</a><a href="#paper">The paper</a><a href="#engineering">Engineering</a><a href="#field">The field</a>
+    </nav>
+  </div>
+</section>
+
+<section id="failure" class="deep alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The starting problem</p>
+      <h2>Why "photograph the label, let the model update the list" falls apart.</h2>
+      <p>Each failure below was seen in this build, on a real label or a real phone, and fixed with a specific mechanism.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <colgroup><col style="width:24%"><col style="width:32%"><col style="width:44%"></colgroup>
+        <thead><tr><th>What goes wrong</th><th>Why</th><th>What PillSheet does instead</th></tr></thead>
+        <tbody>
+          <tr><td>A confident wrong drug</td><td>On a blurry sildenafil label, one model proposed tadalafil, a different drug, ready to save</td><td>Readers must flag what they can't read; an unreadable label goes to a second reader, whose result carries "check the name and strength"; otherwise one question, and no proposal</td></tr>
+          <tr><td>Someone else's prescription proposed</td><td>A label for a different person was proposed as ready to save by two of three models</td><td>Names are compared in code, not by the model. A mismatch asks "Is this for …?" and saves nothing until answered</td></tr>
+          <tr><td>"Twice a week" becomes every day</td><td>A schedule without named days defaulted to daily</td><td>The model reports days per week; code requires named days for anything less than daily, and a wording check is a second guard. Otherwise: "Which days of the week?"</td></tr>
+          <tr><td>Invented defaults</td><td>Labels often omit a time or a dose count; a model fills the gap silently</td><td>Every value the model did not read (the person's default time, a dose of 1, a purpose) comes back as an assumption the confirm page marks. Nothing is inferred from the drug</td></tr>
+          <tr><td>Twenty questions</td><td>A cautious model asks about clear labels; two smaller models asked instead of proposing</td><td>At most one question per read, and the reader that asked too often gets a second reader instead of a lower bar</td></tr>
+          <tr><td>The model edits the record</td><td>A chat-style update mutates the list in place, with no clear before and after</td><td>The model returns a whole proposed list plus change lines; "apply a change" exists in one function; the app saves only what the person confirmed, with a one-step undo</td></tr>
+          <tr><td>A rare long stall</td><td>One provider occasionally took 20 s or more (p95 18–38 s across runs)</td><td>The second reader is a bonus, so it gets a hard 8 s cap</td></tr>
+          <tr><td>Silent "Read it to me"</td><td>On the phone, default audio follows the silent switch</td><td>Read-back plays as spoken audio. Found on a real iPhone, not in the simulator</td></tr>
+          <tr><td>Paper too small to read</td><td>Fitting 14 medications on one page shrinks the type</td><td>A per-person minimum drug-name size; below it the sheet splits onto two pages between time sections instead of shrinking</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="eval" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The eval and the A/B</p>
+      <h2>Pass rate ranked GPT-5.6 first. It had the most critical errors: 5, against Opus's 2.</h2>
+      <p>Nine photos of real pharmacy labels: an inhaler, tablets, two creams, a patch, eye drops, an antiviral, and one
+        label for a different person. Each case states the expected reading; code grades name and strength, dose, schedule,
+        person, and whether a question was the right response. The rules changed between runs, so each row is the same nine
+        labels under the rules of that moment.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th>Run (Oct. 28, 2026)</th><th>Claude Opus 5.5</th><th>GPT-5.6</th><th>Gemini 3.8 Flash</th></tr></thead>
+        <tbody>
+          <tr><td>1. Baseline</td><td>5/9 · 1 critical · asked on 2 clear labels</td><td>7/9 · 3 critical, incl. another person's patch</td><td>8/9 · 2 critical, incl. another person's patch</td></tr>
+          <tr><td>2. "Which days?" rule</td><td>6/9 · 1 critical</td><td>8/9 · 2 critical, incl. a wrong drug</td><td>7/9 · 1 critical (truncated name)</td></tr>
+          <tr><td>3. As-needed and course rules</td><td>8/9 · 0 critical</td><td>9/9 · 0 critical</td><td>8/9 · 1 critical (truncated name)</td></tr>
+          <tr><td>Total, runs 1–3 (27 reads)</td><td>19/27 · 2 critical</td><td>24/27 · 5 critical</td><td>23/27 · 4 critical</td></tr>
+          <tr><td>Median time, runs 1–3</td><td>3.8–3.9 s</td><td>5.9–7.9 s</td><td>4.2–4.3 s (p95 to 38 s)</td></tr>
+          <tr class="ours"><td>Shipped: Opus 5.5 + Gemini as capped second reader</td><td colspan="3">One run: 9/9 · 0 critical · 0 questions · 3.6 s median. The second reader fires only on unreadable labels; p95 was 20.5 s from its stalls, before the 8 s cap was added.</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine muted">Opus's one critical error in runs 1–2 was the same label: a cream to use when symptoms flare, read
+      as a fixed schedule. I ruled that as needed, and it became a rule for every model. Across three runs, Opus never proposed a wrong
+      drug or another person's prescription; GPT-5.6 did each once; Gemini proposed another person's patch once. In run 3
+      GPT-5.6 beat Opus, 9/9 to 8/9, at 5.9 s against 3.8 s. I chose by worst case: across the runs GPT-5.6 made 5 critical
+      errors to Opus's 2. Claude Sonnet 5.5 was faster (2.8 s median) but asked a question on 71% of
+      labels and passed 3 of 9; Haiku 5.5 asked instead of proposing in a typed-change bench. Limits: nine labels I photographed, one run per cell; expected readings written by me, graded by code. It finds failure modes; it does not estimate an error rate. A larger
+      labeled set is next.</p>
+  </div>
+</section>
+
+<section id="lessons" class="deep alt">
+  <div class="wrap narrow">
+    <p class="eyebrow">Lessons for any team building extraction where errors cost something</p>
+    <h2>What made the difference.</h2>
+    <ol class="reasons">
+      <li><b>Grade the two directions of failure apart.</b> A wrong value that reaches the confirm page is critical; an unneeded question is a miss. Pass rate alone ranked the riskiest model first.</li>
+      <li><b>Choose the model by its worst case, then fix its weakness with structure.</b> The chosen reader never proposed a wrong drug or person; it asked too often. A capped second reader fixed that without lowering its bar.</li>
+      <li><b>Never let the model write the record.</b> It proposes a whole new list; code applies the rules; a person confirms what they heard. The same rules run for every provider, so switching models is a config change, not a safety review.</li>
+      <li><b>Make every unread value visible.</b> Defaults are fine if the person sees them marked as assumptions.</li>
+      <li><b>Turn the owner's rulings into rules and eval cases.</b> "With flares" means as needed; a one-day course isn't added; "once a week" without a day asks which day. Each ruling became code and a graded case.</li>
+      <li><b>The real output decides the design.</b> Older adults fill a pill box and carry a card, so the product is paper. The screen exists to get the paper right.</li>
+      <li><b>The device finds what the harness can't.</b> The silent read-back, a frozen wallet preview and buttons covering choices at the largest text size all showed up in use; each became a fix with a test.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="roles" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Roles and models</p>
+      <h2>A model reads; code does everything that can be a rule.</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Stage</th><th>Done by</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Read the label or the typed change</td><td>Vision model</td><td>Claude Opus 5.5 reads 1–6 photos or a note like "now ½ pill" against the person's current list and proposes the whole new list.</td></tr>
+          <tr><td>Second reader</td><td>Vision model</td><td>Gemini 3.8 Flash on Vertex, only when the first can't read a label, capped at 8 s; its changes carry "check the name and strength".</td></tr>
+          <tr><td>Safety rules</td><td>Code</td><td>Person-name match; named days for less-than-daily; assumptions for every unread value; nothing inferred from the drug; at most one question, and a question means no proposal.</td></tr>
+          <tr><td>Confirm</td><td>The person</td><td>Plain-words change lines, assumptions marked, read aloud on request; apply or discard; one-step undo.</td></tr>
+          <tr><td>The list</td><td>Code, on the phone</td><td>One JSON format defined once (pydantic), schema generated from it, and a Swift mirror with a drift test.</td></tr>
+          <tr><td>Printouts</td><td>Code</td><td>One HTML/JS renderer shared by the app and a Mac PDF tool; vector text; change marks computed from the last fill.</td></tr>
+          <tr><td>Limits</td><td>Code</td><td>Each phone has a cap on label reads (20 a day, 150 a month), counted in Firestore.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="gates" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Gates</p>
+      <h2>What code enforces, what a model judges, what a person checks.</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Code</h3><p class="muted">Person match, schedule rules, assumptions, the one-question limit, the second reader's cap, the per-phone read cap. The same for every provider, covered by 106 service tests with every model call mocked.</p></div>
+      <div class="card"><h3>Model</h3><p class="muted">Only reading: what the label says, and whether it can read it. Its judgment is graded by the label eval, and a provider change re-runs it.</p></div>
+      <div class="card"><h3>Person</h3><p class="muted">Every change, before it is saved, in words and aloud. My own daily use found the device-only bugs; each became a fix and a test.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="time" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Measured time</p>
+      <h2>3.6 s from photo to a proposed change.</h2>
+      <p>Hosted reader on Google Cloud Run, October–November 2026.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Time</th><th>Measured how</th></tr></thead>
+        <tbody>
+          <tr><td>Label photo to proposal</td><td>3.6 s median</td><td>The nine-label eval, shipped configuration</td></tr>
+          <tr><td>Typed change, warm</td><td>4.0 s (model 3.4 s)</td><td>Bench against the live reader, November 5</td></tr>
+          <tr><td>First change after idle</td><td>7.3 s (model 5.4 s)</td><td>Same bench; the app wakes the reader when a list opens</td></tr>
+          <tr><td>Second reader</td><td>8 s at most</td><td>Hard cap; it runs only on unreadable labels</td></tr>
+          <tr><td>Printout PDF</td><td>1.4 s</td><td>The Mac renderer tool, one list</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine muted">Small samples, not a load test.</p>
+  </div>
+</section>
+
+<section id="paper" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The paper</p>
+      <h2>Three printouts, one list, sized for low vision.</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Pill box sheet</h3><p class="muted">Morning, noon, evening and bedtime sections, sized to the person's own box (two to four times a day). A bar across each day the pill is taken; NEW and CHANGED since the last fill. A two-compartment box puts bedtime pills in the evening.</p></div>
+      <div class="card"><h3>Wallet card</h3><p class="muted">Credit-card size, front and back on one page as a fold pair: allergies with reactions, blood thinners, emergency contact, doctor, pharmacy, and every medication with its times.</p></div>
+      <div class="card"><h3>Medication list</h3><p class="muted">For doctor visits and hospital stays: what each one is for, how many, and when. Prescriptions first, then over-the-counter.</p></div>
+    </div>
+    <p class="fine muted" style="margin-top:18px">Text never drops below the person's minimum drug-name size (13, 16 or 20 pt); the sheet splits between time sections instead.
+      Text is vector, crisp at 600 dpi. <a href="/assets/pillsheet-sample-printouts.pdf">Sample printouts (PDF)</a></p>
+  </div>
+</section>
+
+<section id="engineering" class="deep">
+  <div class="wrap narrow">
+    <p class="eyebrow">Engineering</p>
+    <h2>Small, separate, tested.</h2>
+    <ul class="checks">
+      <li>SwiftUI app, a Swift package for the list and storage, a FastAPI reader on Cloud Run, and one shared renderer.</li>
+      <li>The reader stores nothing. Lists live on the phone, with a backup file; photos are read and discarded.</li>
+      <li>Provider is one setting; the eval harness runs any provider on the same cases and reports critical errors, misses, question rate and latency.</li>
+      <li>Unit tests on every layer, all outside calls mocked: 106 reader, 48 app (with UI and screenshot tests up to the largest accessibility text size), 27 storage, plus renderer tests.</li>
+      <li>Built by one person with AI coding agents, from requirements and a market scan to TestFlight.</li>
+    </ul>
+  </div>
+</section>
+
+<section id="field" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The field</p>
+      <h2>How the field was scanned.</h2>
+      <p>About twenty products, October 2026, re-checked by web search on October 30: dose-reminder apps (several with cloud
+        accounts), 2026 apps that read labels with a vision model, the one app built for filling an organizer (typed entry,
+        no paper), printable charts and wallet cards, pharmacy pre-sorted packs, smart dispensers, and the medication
+        features built into phones and patient portals.</p>
+    </div>
+    <ol class="reasons">
+      <li><b>Label reading is common now.</b> Several apps and the phone's own health app read labels. It is not a moat, and the page doesn't claim it.</li>
+      <li><b>No product found combines a label photo with a printed pill box sheet and wallet card.</b> That combination, the read-back and the refusal to guess are what PillSheet adds.</li>
+      <li><b>Caregiver sharing is PillSheet's biggest gap.</b> Reminder apps lead on family coordination; a shared list is next on the roadmap.</li>
+    </ol>
+    <p class="fine muted">Categories, not products, are named. Scan notes are kept with the project.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Building AI where a wrong answer costs something? Let's talk.</h2>
+    <p>I advise and build AI systems that are graded on the errors that matter, and that ask when they can't be sure.</p>
+    <div class="grid g3">
+      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=PillSheet">Email me →</a><p>A walkthrough of the app, the reader and its eval.</p></div>
+      <div class="card"><a href="/pillsheet/">PillSheet →</a><p>Screens, printouts, the field, status and support</p></div>
+      <div class="card"><a href="/built.html">Everything built →</a><p>Course Builder, Sculpt, Answer Reel and more</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 MCS Strategies, LLC · San Diego, California<br>No cookies or tracking.</div>
+    <nav aria-label="Footer"><a href="/built.html">Built</a><a href="/track-record.html">Track record</a><a href="/pillsheet/">PillSheet support</a><a href="/pillsheet/privacy.html">PillSheet privacy</a><a href="mailto:hello@mcs-strategies.com">Email</a></nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "524bc832831a4cb69624e9e7eacaaf52"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
