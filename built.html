@@ -122,15 +122,15 @@
           <em>Science</em> and became Interactive Simulations, the company I founded and sold to Reed Elsevier.</p>
         <p>Under the graphics it is the math of machine learning, run live: gradient descent on a non-linear energy,
           with every bond length, bond angle and peptide plane held exactly as a hard constraint by projecting each step
-          onto the constraints' null space, at 30 updates a second while a person drags an atom.</p>
+          onto the constraints' null space, hundreds of times a second while a person drags an atom.</p>
         <p>In May 2026 I rebuilt it from the two original papers with AI coding agents, in about a week, and added a learned
           term: a small neural network, trained on public protein structures, that scores backbone angles. Few people can
           check thirty-year-old scientific software line by line. Its author can, which made it the ideal benchmark.</p>
         <dl>
           <dt>Inside</dt><dd>Constrained gradient descent with null-space projection and backtracking line search; CHARMM19
             force field; a learned Ramachandran term; Numba-compiled kernels; real-time GPU rendering.</dd>
-          <dt>Speed</dt><dd>One full step (forces, constraint projection, update) in 8 ms for ubiquitin and 21 ms for HIV
-            protease with its drug bound, on a Mac (May 2026 benchmark).</dd>
+          <dt>Speed</dt><dd>One full step (forces, constraint projection, update) while pulling: 0.54 ms for crambin
+            (327 atoms) and 1.95 ms for HIV protease with its drug bound (about 1,600 atoms). Median of 60 steps, Apple M3, November 2026.</dd>
           <dt>Source</dt><dd>Surles, Richardson, Richardson &amp; Brooks, <em>Protein Science</em> 3(2), 1994.</dd>
         </dl>
         <p style="margin-top:18px"><a href="/sculpt/"><strong>Now 21st-century Sculpt, in a browser with voice and agents: see it work →</strong></a></p>
