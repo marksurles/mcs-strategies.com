@@ -92,32 +92,34 @@
       </div>
     </div>
     <div class="art">
-      <video src="/assets/courses/hero-loop.mp4" poster="/assets/courses/hero-poster.jpg" autoplay muted loop playsinline width="1280" height="720"
-        aria-label="The course playing: Walter and Grace at their kitchen table, then animated drawings of bone marrow and myeloma cells."></video>
+      <div class="vid-wrap"><video src="/assets/courses/hero-loop.mp4" poster="/assets/courses/hero-poster.jpg" autoplay muted loop playsinline controls width="1280" height="720"
+        aria-label="The course playing: Walter and Grace at their kitchen table, then animated drawings of bone marrow and myeloma cells."></video><button class="sound-btn" type="button" data-trailer="/assets/courses/trailer.mp4">&#9654;&ensp;Watch with sound &middot; 1:40</button></div><script>document.querySelectorAll("[data-trailer]").forEach(function(b){b.addEventListener("click",function(){var v=b.parentElement.querySelector("video");v.src=b.dataset.trailer;v.loop=false;v.muted=false;v.controls=true;v.play();b.remove();});});</script>
     </div>
   </div>
 
     <div class="feature feature-video" style="margin-top:64px">
       <div>
-        <span class="badge">New · voice and AI agents</span>
+        <span class="badge">New · multi-source video answers</span>
         <h3>Answer Reel</h3>
-        <p class="why">Ask a video library out loud. It says "Got it" in half a second, speaks a short answer, and plays one
-          reel cut from the right moments of several films, cited to each. The narration is the sources' own words,
-          and when the library doesn't cover a question, it says so.</p>
+        <p class="why">Ask a library of videos and slide decks a question. Answer Reel takes the best moments from several
+          sources and cuts them into one video answer, under two minutes long, that plays as one piece: one narrator speaking
+          the sources' own words, one sound level, each clip cited. When the library doesn't cover a question, it says so.</p>
         <ul class="checks">
-          <li>A reel within ten seconds of the question, hands-free</li>
-          <li>"Now in Spanish": re-narrated from the same transcript</li>
-          <li>One engine for voice, a web widget, an API and AI agents (MCP)</li>
+          <li>2 to 4 source videos in most answers, cut into one</li>
+          <li>Footage playing within ten seconds of the question</li>
+          <li>Typed, by voice, in a widget, or from an AI agent (MCP)</li>
         </ul>
         <div class="actions">
           <a class="btn btn-primary" href="/answer-reel/">See Answer Reel</a>
-          <a class="btn btn-quiet" href="/answer-reel/#tour">Watch a conversation</a>
+          <a class="btn btn-quiet" href="/answer-reel/#how">How one answer is made</a>
         </div>
       </div>
       <div class="art">
-        <video src="/assets/answer-reel/hero-loop.mp4" poster="/assets/answer-reel/hero-loop-poster.jpg" autoplay muted loop playsinline width="1280" height="720"
-          aria-label="The real voice page: the question 'What is the Webb telescope?' is heard, the spoken answer appears as text, and a reel cut from NASA videos starts playing."></video>
+        <video src="/assets/answer-reel/answer.mp4" poster="/assets/answer-reel/answer-poster.jpg" autoplay muted loop playsinline controls width="1280" height="720"
+          aria-label="An Answer Reel answer to 'How do comets get their tails?': three NASA videos are drawn as bars with the moments used from each lit; the moments slide into one answer bar; then the narrated answer plays, with page-added labels for the source on screen and a timeline colored by source."></video>
+        <p class="fine muted" style="margin:8px 0 0">Demo footage: NASA Goddard; SOHO (ESA &amp; NASA). Public domain; no endorsement implied.</p>
       </div>
+    </div>
     </div>
 
     <div class="feature" style="margin-top:64px">
@@ -226,7 +228,7 @@
     <h2>Let's talk.</h2>
     <p>Based in San Diego, California. Working with companies anywhere.</p>
     <div class="grid g3">
-      <div class="card"><a href="mailto:hello@mcs-strategies.com">Start a conversation →</a><p>Advisory, product builds, courses, and Answer Reel early access</p></div>
+      <div class="card"><a href="mailto:hello@mcs-strategies.com">Start a conversation →</a><p>Advisory and product builds</p></div>
       <div class="card"><a href="mailto:support@mcs-strategies.com?subject=PillSheet">Get product support →</a><p>Help with PillSheet or other MCS products</p></div>
       <div class="card"><a href="https://www.linkedin.com/in/marksurles">LinkedIn →</a><p>Career history and recommendations</p></div>
     </div>

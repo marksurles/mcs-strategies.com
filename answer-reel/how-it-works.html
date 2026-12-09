@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>How Answer Reel works: retrieval that edits video, and a voice that knows what it doesn't know | MCS Strategies, LLC</title>
-<meta name="description" content="The engineering behind Answer Reel: why transcripts plus chat plus text-to-speech falls short, passage assembly, a stable covered/not-covered verdict, narration from the sources' own words, a five-way voice-stack A/B, measured latency, the gates in code, model and human review, and lessons for any team.">
+<title>How Answer Reel works: one video answer from many sources | MCS Strategies, LLC</title>
+<meta name="description" content="The engineering behind Answer Reel: why transcripts plus chat plus text-to-speech falls short, assembling one answer from passages across many videos, a stable covered/not-covered verdict, narration from the sources' own words, a five-way voice-stack A/B, measured latency, the gates in code, model and human review, and lessons for any team.">
 <link rel="canonical" href="https://mcs-strategies.com/answer-reel/how-it-works.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="MCS Strategies, LLC">
 <meta property="og:title" content="How Answer Reel works">
-<meta property="og:description" content="Retrieval that edits video, a verdict that holds on repeats, and a voice stack chosen by A/B. Measured, with method.">
+<meta property="og:description" content="Retrieval that cuts one video answer from many sources, mastered to play as one, and a verdict that holds on repeats. Measured, with method.">
 <meta property="og:url" content="https://mcs-strategies.com/answer-reel/how-it-works.html">
 <meta property="og:image" content="https://mcs-strategies.com/assets/answer-reel/og.jpg">
 <meta name="twitter:card" content="summary_large_image">
@@ -41,10 +41,10 @@
 <section class="hero page-hero">
   <div class="wrap">
     <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · <a href="/answer-reel/" style="color:inherit">Answer Reel</a> · How it works</p>
-    <h1>Retrieval that edits video, <em>and a voice that knows what it doesn't know.</em></h1>
+    <h1>Retrieval that cuts one answer from many videos, <em>and knows when the library can't answer.</em></h1>
     <p class="lede">The engineering behind Answer Reel: why "transcripts, a chatbot and text-to-speech" falls short, how
-      passages become a reel, how the covered / not-covered verdict was made to hold on repeats, how the voice stack was
-      chosen by A/B, what is measured, and what any team can take from it.</p>
+      passages from several videos become one piece that plays as a whole, and how the covered / not-covered verdict was
+      made to hold on repeats. Measured, with method.</p>
     <nav class="toc" aria-label="On this page">
       <a href="#failure">Why naive versions fail</a><a href="#lessons">Lessons</a><a href="#roles">Roles and models</a>
       <a href="#gates">Gates</a><a href="#time">Measured time</a><a href="#voice">The voice A/B</a><a href="#engineering">Engineering</a><a href="#field">The field</a>
@@ -68,7 +68,7 @@
           <tr><td>Half of a question answered</td><td>One vector query lands on one aspect</td><td>A small model splits "causes, types and duration of X" into sub-queries; each runs on embeddings plus BM25, and the pools are merged with a diversity re-rank.</td></tr>
           <tr><td>The narration drifts from the footage</td><td>A model-written script says what the pictures don't</td><td>The narration is the passages' own transcript, re-voiced in one voice; the model only translates it, on request. The model writes just the short cited text answer.</td></tr>
           <tr><td>"Not covered" flips from run to run</td><td>Answers reword themselves; a one-word "hedged or answered" grade flipped on 24 of 35 public questions over five repeats</td><td>The grader counts the question's parts and the parts the answer gives facts for, and hides the reel only when none are answered. 38 of 38 public questions now hold over five repeats.</td></tr>
-          <tr><td>A reel of mismatched narrators</td><td>Every source has a different voice and level</td><td>One voice, paced per segment with the voice engine's own speaking rate rather than time-stretching. Talking-head segments keep their speaker's own voice (a face in at least 60% of frames sampled every 2 s, at most two cuts; tuned on 46 real segments).</td></tr>
+          <tr><td>A reel that sounds like a playlist</td><td>Every source has its own narrator, loudness and picture size</td><td>Each clip is loudness-normalized and scaled to the sharpest source's size, with short fades at the joins. One voice reads the transcript, paced per segment with the voice engine's own speaking rate rather than time-stretching. Talking-head segments keep their speaker's own voice (a face in at least 60% of frames sampled every 2 s, at most two cuts; tuned on 46 real segments).</td></tr>
           <tr><td>Waiting in silence</td><td>The narrated reel is ready 12–15 s after the question</td><td>"Got it" at about 0.5 s, a short spoken answer, the original-audio clip as soon as it is cut, then a swap to the narrated reel at a segment boundary. Swapping mid-segment replayed words, because each narrated segment runs on its own clock.</td></tr>
           <tr><td>Names misheard</td><td>A speech-to-speech model heard "Donkey" and "Donggu" for Dunkirk</td><td>Streaming transcription with a vocabulary hint built from the libraries' own example questions, then the search, then streaming speech.</td></tr>
           <tr><td>It answers the room</td><td>In a quiet room the transcriber returned its own vocabulary hint as speech; speakers echo the agent</td><td>Transcripts that are mostly hint words, or repeat what the agent just said, are dropped. An interruption mutes at once and cancels only if the transcript has words.</td></tr>
@@ -215,7 +215,7 @@
     <p>A scan of about 20 products, in July 2026 with one AI editing tool added in September, found none that answers a
       question with a new video assembled from a library's own footage and cited to it. "None found" is a search result,
       not proof of absence. The scan did not cover voice or agent access. Comparators are named by category on this site.</p>
-    <p class="fine muted">Footage in the public demo library: NASA; U.S. Army Signal Corps and Office of War Information films via
+    <p class="fine muted">Footage in the public demo library: NASA, NASA/JPL-Caltech and SOHO (ESA &amp; NASA); U.S. Army Signal Corps and Office of War Information films via
       the Internet Archive; Navy and Department of Defense video via DVIDS; National Park Service; USDA Forest Service via the
       National Archives; OSHA; Prelinger Archives. Public domain; none of these sources endorses this work. The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.</p>
   </div>

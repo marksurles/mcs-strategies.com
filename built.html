@@ -66,11 +66,11 @@
         <a class="more" href="/sculpt/">See it →</a>
       </article>
       <article class="card tile">
-        <a class="shot" href="/answer-reel/"><img src="/assets/answer-reel/still-webb.jpg" width="1280" height="720" alt="Answer Reel: a reel about the Webb telescope playing on the voice page, with the spoken answer below." loading="lazy"></a>
-        <span class="badge" style="align-self:flex-start">New · voice and AI agents</span>
+        <a class="shot" href="/answer-reel/"><img src="/assets/answer-reel/still-sources.jpg" width="1280" height="720" alt="Answer Reel: three source videos with the moments used from each lit, merging into one answer video." loading="lazy"></a>
+        <span class="badge" style="align-self:flex-start">New · multi-source video answers</span>
         <h3><a href="/answer-reel/">Answer Reel</a></h3>
-        <p class="muted">Ask a video library out loud. It speaks a short answer, then plays one narrated reel cut from the right
-          moments of several films, cited to each. The narration is the sources' own words; AI agents can call it too.</p>
+        <p class="muted">Ask a video library a question; get one video answer cut from the best moments of several sources,
+          narrated and leveled to play as one piece, each clip cited. Typed, by voice, or from an AI agent.</p>
         <a class="more" href="/answer-reel/">See it →</a>
       </article>
       <article class="card tile">
@@ -253,20 +253,21 @@
 <section class="alt">
   <div class="wrap">
     <article class="work-item" id="answer-reel">
-      <div class="media"><img src="/assets/answer-reel/still-webb.jpg" width="1280" height="720" alt="Answer Reel's voice page: a reel about the Webb telescope playing, with the spoken answer written below it." loading="lazy"></div>
+      <div class="media"><img src="/assets/answer-reel/still-answer.jpg" width="1280" height="720" alt="An Answer Reel answer playing, labeled with the source video on screen and a timeline colored by source." loading="lazy"></div>
       <div>
         <h2>Answer Reel</h2>
-        <p>Ask a video library a question, out loud or typed, and it answers with an edited video: the right moments from
-          several films, cut into one narrated reel and cited to each film and timecode. The narration is the sources' own
-          words, re-voiced in one voice or translated, never a script a model wrote. If the library doesn't cover the
-          question, it says so and plays nothing.</p>
-        <p>Talk to it hands-free: "Got it" in about half a second, a short spoken answer, the reel within ten seconds, and
-          follow-ups like "now in Spanish". The same engine serves a widget for any web page, an API, and AI agents over MCP.</p>
+        <p>Ask a library of videos and slide decks a question and it answers with one edited video: the best moments from
+          several sources, cut into a piece under two minutes long and cited to each source and timecode. It plays as a whole:
+          one narrator speaking the sources' own words (never a script a model wrote), every clip leveled to one loudness.
+          If the library doesn't cover the question, it says so and plays nothing.</p>
+        <p>Ask it typed or out loud, hands-free, with follow-ups like "now in Spanish". The same engine serves a widget for
+          any web page, an API, and AI agents over MCP.</p>
         <dl>
-          <dt>Inside</dt><dd>Hybrid retrieval with query splitting and passage assembly; a covered / not-covered verdict that holds on repeats; ffmpeg assembly; single-voice narration in 14 languages; a voice stack chosen by a five-way A/B.</dd>
-          <dt>Status</dt><dd>A working prototype on Cloud Run, shown on request, with a public-domain demo library of about 41 hours.</dd>
+          <dt>Inside</dt><dd>Hybrid retrieval with query splitting and passage assembly; a covered / not-covered verdict that holds on repeats; per-clip loudness, size and fades so the cut plays as one piece; narration in the sources' own words, translated on request; a voice stack chosen by a five-way A/B.</dd>
+          <dt>Status</dt><dd>A working prototype on Cloud Run, shown on request, with a demo library of about 41 hours of U.S.-government and archive video.</dd>
+          <dt>Footage</dt><dd>Demo footage: NASA Goddard; SOHO (ESA &amp; NASA). Public domain; no endorsement implied.</dd>
         </dl>
-        <p style="margin-top:18px"><a href="/answer-reel/"><strong>See a spoken conversation and how it works →</strong></a></p>
+        <p style="margin-top:18px"><a href="/answer-reel/"><strong>See how one answer is made →</strong></a></p>
       </div>
     </article>
   </div>
