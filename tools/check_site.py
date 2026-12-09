@@ -79,7 +79,39 @@ def chrome(text: str) -> str:
     return (head + foot).replace(' aria-current="page"', "")
 
 
-def check(root: Path = ROOT, privacy_render=None) -> list[str]:
+def has_audio(path: Path) -> bool:
+    """True if the media file carries an audio track (False when ffprobe is missing)."""
+    import shutil
+    import subprocess
+    if not shutil.which("ffprobe"):
+        return False
+    r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a", "-show_entries",
+                        "stream=index", "-of", "csv=p=0", str(path)], capture_output=True, text=True)
+    return bool(r.stdout.strip())
+
+
+VIDEO_TAG = re.compile(r"<video\b[^>]*>", re.S)
+
+
+def video_problems(root: Path, page: Path, text: str, audio=has_audio) -> list[str]:
+    """Sound follows the visitor's computer (Mark, 2026-12-09): a video with sound never autoplays
+    (browsers would force it muted), and no video is muted without autoplay."""
+    out = []
+    for m in VIDEO_TAG.finditer(text):
+        tag = m.group(0)
+        attrs = set(re.findall(r"\s([a-z]+)(?=[\s>=/])", tag))
+        src = re.search(r'\ssrc="([^"]+)"', tag)
+        rel = page.relative_to(root)
+        if "muted" in attrs and "autoplay" not in attrs:
+            out.append(f"{rel}: video muted without autoplay ({src.group(1) if src else '?'})")
+        if "autoplay" in attrs and src:
+            target = resolve(root, page, src.group(1))
+            if target is not None and target.exists() and audio(target):
+                out.append(f"{rel}: video with sound autoplays (forced mute): {src.group(1)}")
+    return out
+
+
+def check(root: Path = ROOT, privacy_render=None, audio=has_audio) -> list[str]:
     problems: list[str] = []
     pages = site_pages(root)
     parsed: dict[Path, Page] = {}
@@ -100,6 +132,7 @@ def check(root: Path = ROOT, privacy_render=None) -> list[str]:
         for pat in BANNED:
             if re.search(pat, text, re.I):
                 problems.append(f"{rel}: banned text /{pat}/")
+        problems += video_problems(root, p, text, audio)
     for p, pg in parsed.items():
         for ref in pg.refs:
             target = resolve(root, p, ref)
