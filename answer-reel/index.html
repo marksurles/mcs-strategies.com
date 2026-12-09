@@ -26,6 +26,7 @@
 .turns{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .turns li{border-left:3px solid var(--copper);padding-left:12px;font-size:15px;color:var(--muted);line-height:1.45}.turns li b{color:var(--ink);display:block}
 @media (max-width:860px){</style>
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -59,10 +60,10 @@
       </div>
     </div>
     <figure class="hero-video">
-      <video src="/assets/answer-reel/answer.mp4" poster="/assets/answer-reel/answer-poster.jpg" autoplay muted loop playsinline controls
+      <video src="/assets/answer-reel/answer.mp4" poster="/assets/answer-reel/answer-poster.jpg" preload="metadata" playsinline controls
         width="1280" height="720" aria-label="An Answer Reel answer to 'How do comets get their tails?': three NASA videos are drawn as bars with the moments used from each lit; the moments slide into one answer bar; then the narrated answer plays, with page-added labels for the source on screen and a timeline colored by source."></video>
       <figcaption>The engine's answer to "How do comets get their tails?": three NASA videos, one 1:01 cut. The opening graphic,
-        labels and colored bar are drawn for this page from the answer's citations. Unmute to hear it play as one piece.
+        labels and colored bar are drawn for this page from the answer's citations. Press play to hear it as one piece.
         <br>Demo footage: NASA Goddard; SOHO (ESA &amp; NASA). Public domain; no endorsement implied.</figcaption>
     </figure>
   </div>
@@ -74,7 +75,7 @@
 <li><b>Many → one</b><span>47 of 55 test answers drew on 2 to 4 different videos; the one above uses 3</span></li>
 <li><b>Under 2 min</b><span>per answer: median 66 s, 46–108 s across those 55 questions</span></li>
 <li><b>Mastered as one</b><span>one loudness, one picture size, one narration of the sources' own words</span></li>
-<li><b>6–9 s</b><span>to footage playing on the hosted service; the narrated cut swaps in at 12–15 s</span></li>
+<li><b>Cited</b><span>every moment names its source video and timecode</span></li>
 </ul>
 </div>
 </div>
@@ -143,7 +144,7 @@ at the joins.</p>
       aria-label="A three-turn spoken session: the Webb telescope, then the same reel re-narrated in Spanish, then Dunkirk from 1940s films."></video>
     <ul class="turns">
       <li><b>"What is the Webb telescope?"</b>A one-sentence answer, then a reel from NASA videos.</li>
-      <li><b>"Ahora en español."</b>The same reel, narrated in Spanish (a 12 s wait is cut).</li>
+      <li><b>"Ahora en español."</b>The same reel, narrated in Spanish (the wait while it re-narrates is cut).</li>
       <li><b>"What happened at Dunkirk?"</b>A different collection: 1940s films, one reel.</li>
     </ul>
     <div class="grid g3 shots wide" style="margin-top:40px">
@@ -197,7 +198,7 @@ at the joins.</p>
       <rect class="c b" x="865" y="150" width="165" height="110"/><text class="t" x="947" y="180" text-anchor="middle">Reel</text><text class="s" x="947" y="202" text-anchor="middle">cut + title card</text><text class="s" x="947" y="218" text-anchor="middle">narrate from transcript</text><text class="s" x="947" y="234" text-anchor="middle">translate · swap in</text>
       <path class="l" d="M140 205H163"/><path class="l" d="M295 205H318"/><path class="l" d="M480 205H503"/><path class="l" d="M655 205H678"/><path class="l" d="M840 205H863"/>
       <path class="l" d="M715 96V122H400V148"/>
-      <text class="s" x="560" y="290" text-anchor="middle">Footage playing at 6–9 s · narrated cut swaps in at 12–15 s</text>
+      <text class="s" x="560" y="290" text-anchor="middle">Footage plays first; the narrated cut swaps in when it is ready</text>
     </svg></div>
     <div class="legend"><span style="--c:#E8F0FE">Model step</span><span style="--c:#EEF7EE">Code only</span><span style="--c:#FFF4E0">A person, a page or an agent</span></div>
     <p style="margin-top:24px"><a class="btn btn-primary" href="/answer-reel/how-it-works.html">How it works, in depth</a></p>
@@ -241,7 +242,7 @@ at the joins.</p>
   <div class="wrap narrow">
     <p class="eyebrow">Where it stands</p>
     <p>A working prototype on Google Cloud Run, shown on request. It scales to zero, so a first question after a quiet
-      spell waits about 18 s while it starts. Each voice session has a spending cap and a 25-minute limit. Retrieval is
+      spell waits a little while it starts. Each voice session has a spending cap and a 25-minute limit. Retrieval is
       graded case by case in an eval harness built from reviewers' notes; there is no public benchmark score yet. Not yet
       in a customer's production.</p>
   </div>

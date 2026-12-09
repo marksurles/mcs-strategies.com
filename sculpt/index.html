@@ -29,6 +29,7 @@
 .clips .phone-clip{grid-row:span 1}.clips .phone-clip video{width:auto;max-width:100%;height:min(420px,90vw);margin:0 auto;object-fit:contain}
 .clips .phone-clip figcaption{text-align:center}
 </style>
+<script src="/assets/site.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -149,7 +150,7 @@ aria-label="Protein G with side chains: a lysine on the near face of the helix h
 <figure><video src="/assets/sculpt/ask.mp4" poster="/assets/sculpt/ask-poster.jpg" autoplay muted loop playsinline controls preload="metadata" width="1280" height="720"
 aria-label="HIV protease: typed requests show the binding pocket, color by hydrophobicity and fly around the drug."></video>
 <figcaption><b>Say it or type it.</b> "Show the binding pocket", "color by hydrophobicity": the same commands an AI agent calls.</figcaption></figure>
-<figure class="phone-clip"><video src="/assets/sculpt/phone.mp4" poster="/assets/sculpt/phone-poster.jpg" muted loop playsinline controls preload="metadata" width="480" height="1040"
+<figure class="phone-clip"><video src="/assets/sculpt/phone.mp4" poster="/assets/sculpt/phone-poster.jpg" loop playsinline controls preload="metadata" width="480" height="1040"
 aria-label="21st-century Sculpt on a phone in portrait: a finger pulls a flap of HIV protease off its drug, then it settles."></video>
 <figcaption><b>On a phone.</b> The same pull with a finger. Nothing to install.</figcaption></figure>
 </div>
@@ -168,7 +169,7 @@ aria-label="21st-century Sculpt on a phone in portrait: a finger pulls a flap of
       <li><b>24</b><span>scene commands: load, color, highlight, hold, pull, settle, undo, describe…</span></li>
       <li><b>4</b><span>ways in: hand, voice, typing, and AI agents over MCP</span></li>
       <li><b>82</b><span>phrasings in the router's regression set, each a real request that once failed; rerun on every change</span></li>
-      <li><b>189</b><span>unit tests in about 5 seconds; every energy gradient checked against finite differences</span></li>
+      <li><b>189</b><span>unit tests; every energy gradient checked against finite differences</span></li>
     </ul>
     <div class="pipe-scroll"><svg class="pipeline" viewBox="0 0 1040 270" role="img" aria-label="System diagram: hand, voice, typed text and outside AI agents feed a router (fast path, then a language model) and a scene-command layer; that updates one session holding the scene state and a live simulation, which streams coordinates to the browser renderer.">
       <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>

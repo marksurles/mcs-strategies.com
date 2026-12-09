@@ -27,6 +27,17 @@ class CheckSite(unittest.TestCase):
         root = site({"index.html": '<a href="/b.html#x">b</a>', "b.html": '<p id="x">x</p>'})
         self.assertEqual(check(root), [])
 
+    def test_video_with_sound_must_not_autoplay(self):
+        root = site({"index.html": '<video src="/v.mp4" autoplay muted loop controls></video>'})
+        (root / "v.mp4").write_bytes(b"x")
+        self.assertEqual(len(check(root, audio=lambda p: True)), 1)
+        self.assertEqual(check(root, audio=lambda p: False), [])
+
+    def test_muted_without_autoplay_is_flagged(self):
+        root = site({"index.html": '<video src="/v.mp4" muted controls></video>'})
+        (root / "v.mp4").write_bytes(b"x")
+        self.assertEqual(len(check(root, audio=lambda p: False)), 1)
+
     def test_broken_link_and_missing_anchor(self):
         root = site({"index.html": '<a href="/nope.html">n</a><a href="/b.html#y">b</a>',
                      "b.html": "<p>x</p>"})
