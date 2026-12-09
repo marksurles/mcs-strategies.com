@@ -52,9 +52,9 @@
       </div>
     </div>
     <figure class="hero-video">
-      <video src="/assets/courses/hero-loop.mp4" poster="/assets/courses/hero-poster.jpg" autoplay muted loop playsinline
-        width="1280" height="720" aria-label="The course playing: Walter and Grace at their kitchen table, then animated drawings of bone marrow and myeloma cells."></video>
-      <figcaption>The real course, playing. Sound off; the captions are the narration.</figcaption>
+      <div class="vid-wrap"><video src="/assets/courses/hero-loop.mp4" poster="/assets/courses/hero-poster.jpg" autoplay muted loop playsinline
+        width="1280" height="720" aria-label="The course playing: Walter and Grace at their kitchen table, then animated drawings of bone marrow and myeloma cells."></video><button class="sound-btn" type="button" data-trailer="/assets/courses/trailer.mp4">&#9654;&ensp;Watch with sound &middot; 1:40</button></div><script>document.querySelectorAll("[data-trailer]").forEach(function(b){b.addEventListener("click",function(){var v=b.parentElement.querySelector("video");v.src=b.dataset.trailer;v.loop=false;v.muted=false;v.controls=true;v.play();b.remove();});});</script>
+      <figcaption>The real course, playing. Sound off; the captions are the narration, or watch the tour with sound.</figcaption>
     </figure>
   </div>
 </section>
