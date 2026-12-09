@@ -273,3 +273,11 @@ section.alt .card{background:var(--bg)}
 .vid-wrap{position:relative}
 .sound-btn{position:absolute;left:12px;top:12px;padding:9px 14px;border:0;border-radius:8px;background:rgba(15,17,21,.82);color:#fff;font:600 14.5px/1 inherit;font-family:inherit;cursor:pointer}
 .sound-btn:hover{background:var(--copper)}
+.course-card{display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit}
+.course-card img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;border:1px solid var(--line)}
+.course-card .badge{align-self:flex-start}
+.course-card h3{margin:0}
+.course-card p{margin:0}
+.course-card .badge{white-space:nowrap}
+.course-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:900px){.course-cards{grid-template-columns:1fr}}
