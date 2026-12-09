@@ -230,7 +230,6 @@ section.alt .card{background:var(--bg)}
 .feature-text .art p{margin:0 0 18px}
 .feature-text .art b{color:var(--copper-light);font-weight:600}
 .feature-text .art .ill{opacity:.7;margin:0}
-.also{margin-top:80px}
 .how{max-width:820px;margin-top:48px}
 
 @media (max-width:900px){.hero-split,.claim{grid-template-columns:1fr}.chapters{grid-template-columns:1fr 1fr}}
