@@ -20,8 +20,18 @@
 <link rel="stylesheet" href="/style.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "PillSheet", "applicationCategory": "HealthApplication", "operatingSystem": "iOS 17 or later (iPhone, iPad)", "url": "https://mcs-strategies.com/pillsheet/", "description": "PillSheet for iPhone keeps one medication list per person and prints a weekly pill box fill sheet, a wallet card and a medication list. A vision model reads pharmacy label photos and proposes the whole new list; safety rules then run in code for any provider (name match, named days for less-than-daily schedules, unread values marked as assumptions, at most one question); the person confirms after a spoken read-back. Three-provider A/B (Claude Opus 5.5, GPT-5.6, Gemini 3.8 Flash), 27 reads each over three runs of nine real labels: critical errors 2 / 5 / 4. Shipped reader (Opus 5.5, Gemini as an 8 s-capped second reader): 9 of 9, 0 critical, 3.6 s median. Lists stay on the phone; photos are read and discarded. Status: beta on Apple TestFlight; not reviewed by a pharmacist; not medical advice.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}}</script>
 <style>
-.ps-hero-art{display:grid;grid-template-columns:200px 1fr;gap:18px;align-items:end;margin:0}
-.ps-hero-art img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff}
+.ps-hero-art{display:grid;grid-template-columns:230px 1fr;gap:14px 18px;align-items:start;margin:0}
+.ps-cam{grid-column:1/-1;width:100%;height:auto;display:block}
+.hero-split{align-items:start}
+.ps-step{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#E07A3D;margin:0 0 6px}
+.ps-cam .scan{animation:ps-scan 2.6s ease-in-out infinite}
+.ps-cam .flash{animation:ps-flash 2.6s ease-out infinite;opacity:0}
+.ps-cam .card{animation:ps-card 2.6s ease-out infinite}
+@keyframes ps-scan{0%{transform:translateY(0)}45%{transform:translateY(74px)}100%{transform:translateY(74px)}}
+@keyframes ps-flash{0%,46%{opacity:0}50%{opacity:.85}62%,100%{opacity:0}}
+@keyframes ps-card{0%,55%{opacity:.25}70%,100%{opacity:1}}
+@media (prefers-reduced-motion:reduce){.ps-cam .scan,.ps-cam .flash,.ps-cam .card{animation:none}.ps-cam .flash{opacity:0}}
+.ps-hero-art img,.ps-hero-art video{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#fff}
 .ps-hero-art figcaption{grid-column:1/-1;font-size:14.5px;color:rgba(255,255,255,.78);line-height:1.45}
 .leads h3{font-size:20px;margin:22px 0 8px}.leads h3:first-child{margin-top:0}
 .leads ul{margin:0 0 6px;padding-left:20px}.leads li{font-size:17px;line-height:1.5;margin:4px 0}
@@ -62,9 +72,59 @@
       </div>
     </div>
     <figure class="ps-hero-art">
-      <img src="/assets/pillsheet-screen-change.jpg" width="600" height="1304" alt="PillSheet's confirm page: a proposed change for Metoprolol tartrate, 'Change dose from one half to 1', with Apply change, Discard, and Read it to me.">
-      <img src="/assets/pillsheet-printout-pillbox.jpg" width="1200" height="1545" alt="The pill box sheet it prints: each medication under the times it is taken, with bars across the days of the week and NEW and CHANGED marks.">
-      <figcaption>Real app screen and real printout, shown with a made-up person, Ruth, who takes fourteen medications.</figcaption>
+      <div style="grid-column:1/-1">
+      <p class="ps-step">1 · Photograph the label</p>
+      <svg class="ps-cam" viewBox="0 0 520 170" role="img" aria-label="Illustration: an iPhone camera frames the label on Ruth's pill bottle, the label is read, and the app shows the proposed change 'Change dose from one half to 1' with Apply change and Read it to me.">
+        <style>.ps-t{font:600 11px -apple-system,Segoe UI,sans-serif}.ps-s{font:10px -apple-system,Segoe UI,sans-serif}</style>
+        <!-- pill bottle -->
+        <rect x="18" y="22" width="92" height="22" rx="5" fill="#F4F6F8"/>
+        <rect x="14" y="40" width="100" height="10" rx="3" fill="#E3E8EE"/>
+        <rect x="22" y="50" width="84" height="112" rx="10" fill="#D98A2B"/>
+        <rect x="22" y="50" width="14" height="112" rx="7" fill="#E9A24A" opacity=".6"/>
+        <rect x="28" y="70" width="72" height="74" rx="4" fill="#FFFFFF"/>
+        <text class="ps-t" x="34" y="84" fill="#1F2A37">Rx</text>
+        <text x="34" y="97" fill="#1F2A37" style="font:600 8px -apple-system,Segoe UI,sans-serif">RUTH EXAMPLE</text>
+        <rect x="34" y="104" width="58" height="5" rx="2" fill="#9AA4B0"/>
+        <rect x="34" y="114" width="48" height="5" rx="2" fill="#C3CAD3"/>
+        <rect x="34" y="124" width="54" height="5" rx="2" fill="#C3CAD3"/>
+        <rect x="34" y="134" width="36" height="5" rx="2" fill="#C3CAD3"/>
+        <!-- phone camera framing the label -->
+        <rect x="140" y="14" width="92" height="150" rx="16" fill="#0B1F30" stroke="#5B7A93" stroke-width="2"/>
+        <rect x="148" y="28" width="76" height="110" rx="6" fill="#123A57"/>
+        <g fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round">
+          <path d="M156 44v-8h10M216 44v-8h-10M156 116v8h10M216 116v8h-10"/>
+        </g>
+        <rect x="160" y="52" width="52" height="56" rx="3" fill="#FFFFFF" opacity=".92"/>
+        <rect x="165" y="60" width="16" height="5" rx="2" fill="#1F2A37"/>
+        <rect x="165" y="70" width="40" height="4" rx="2" fill="#9AA4B0"/>
+        <rect x="165" y="79" width="32" height="4" rx="2" fill="#C3CAD3"/>
+        <rect x="165" y="88" width="36" height="4" rx="2" fill="#C3CAD3"/>
+        <rect x="165" y="97" width="26" height="4" rx="2" fill="#C3CAD3"/>
+        <rect class="scan" x="156" y="44" width="60" height="2.5" rx="1" fill="#E07A3D"/>
+        <circle cx="186" cy="151" r="7" fill="#FFFFFF"/><circle cx="186" cy="151" r="9.5" fill="none" stroke="#FFFFFF" stroke-width="1.5"/>
+        <rect class="flash" x="148" y="28" width="76" height="110" rx="6" fill="#FFFFFF"/>
+        <!-- arrow -->
+        <path d="M244 89h44" stroke="#E07A3D" stroke-width="2.5" fill="none"/><path d="M286 82l10 7-10 7z" fill="#E07A3D"/>
+        <text class="ps-s" x="266" y="76" text-anchor="middle" fill="#D6E2EE">AI reads it</text>
+        <!-- app proposal -->
+        <g class="card">
+          <rect x="306" y="34" width="204" height="110" rx="14" fill="#F2F4F7"/>
+          <text class="ps-s" x="320" y="54" fill="#6B7280">Proposed change</text>
+          <circle cx="328" cy="73" r="8" fill="#0F6E6E"/><path d="M324.5 73l2.5 2.5 4.5-5" stroke="#fff" stroke-width="1.8" fill="none" stroke-linecap="round"/>
+          <text class="ps-t" x="342" y="77" fill="#1F2A37">Metoprolol: dose ½ → 1</text>
+          <rect x="318" y="90" width="88" height="24" rx="12" fill="#0F6E6E"/>
+          <text class="ps-t" x="362" y="106" text-anchor="middle" fill="#FFFFFF">Apply change</text>
+          <rect x="412" y="90" width="86" height="24" rx="12" fill="#CFE3E3"/>
+          <text class="ps-t" x="455" y="106" text-anchor="middle" fill="#0F6E6E">Discard</text>
+          <text class="ps-s" x="320" y="134" fill="#0F6E6E">🔈 Read it to me</text>
+        </g>
+      </svg>
+    </div>
+    <div><p class="ps-step">2 · Confirm</p>
+      <video src="/assets/pillsheet/hero-loop.mp4" poster="/assets/pillsheet/hero-loop-poster.jpg" autoplay muted loop playsinline width="630" height="1268"
+        aria-label="The real app with Ruth's sample list: Metoprolol is opened, 'now 1 tablet' is typed, the reader proposes 'Change dose from one half to 1', the change is applied, and the pill box sheet is previewed for printing."></video></div>
+      <div><p class="ps-step">3 · Print the pill box</p><img src="/assets/pillsheet-printout-pillbox.jpg" width="1200" height="1545" alt="The pill box sheet it prints: each medication under the times it is taken, with bars across the days of the week and NEW and CHANGED marks."></div>
+      <figcaption>Step 1 is an illustration. Steps 2 and 3 are the real app and printout, recorded in the iPhone simulator with the live reader (here a typed change; a label photo lands on the same confirm card). Ruth and her fourteen medications are made up. Waits are cut; typing runs 3×.</figcaption>
     </figure>
   </div>
 </section>
