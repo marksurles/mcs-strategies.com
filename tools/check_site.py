@@ -31,9 +31,17 @@ class Page(HTMLParser):
         self.title = ""
         self._in_title = False
         self.imgs_missing_alt = 0
+        # Divs open inside each open <section>. A stray </div> closes the section's .wrap early, and
+        # the browser silently renders everything after it edge to edge (the home PillSheet row, 2026-12-09).
+        self._section_divs: list[int] = []
+        self.stray_divs = 0
 
     def handle_starttag(self, tag, attrs):
         a = dict(attrs)
+        if tag == "section":
+            self._section_divs.append(0)
+        elif tag == "div" and self._section_divs:
+            self._section_divs[-1] += 1
         if "id" in a:
             self.ids.add(a["id"])
         for k in ("href", "src"):
@@ -49,6 +57,14 @@ class Page(HTMLParser):
     def handle_endtag(self, tag):
         if tag == "title":
             self._in_title = False
+        elif tag == "div" and self._section_divs:
+            if self._section_divs[-1] == 0:
+                self.stray_divs += 1
+            else:
+                self._section_divs[-1] -= 1
+        elif tag == "section" and self._section_divs:
+            if self._section_divs.pop():
+                self.stray_divs += 1
 
     def handle_data(self, data):
         if self._in_title:
@@ -129,6 +145,8 @@ def check(root: Path = ROOT, privacy_render=None, audio=has_audio) -> list[str]:
             problems.append(f"{rel}: missing meta viewport")
         if pg.imgs_missing_alt:
             problems.append(f"{rel}: {pg.imgs_missing_alt} <img> without alt")
+        if pg.stray_divs:
+            problems.append(f"{rel}: {pg.stray_divs} unbalanced <div> inside a <section>")
         for pat in BANNED:
             if re.search(pat, text, re.I):
                 problems.append(f"{rel}: banned text /{pat}/")

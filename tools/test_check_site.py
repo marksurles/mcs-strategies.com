@@ -49,6 +49,10 @@ class CheckSite(unittest.TestCase):
         root = site({"index.html": "<p>TODO " + "mark" + "@" + "mcs-strategies.com</p>"})
         self.assertEqual(len(check(root)), 2)
 
+    def test_stray_div_in_section_is_flagged(self):
+        root = site({"index.html": '<section><div class="wrap"><p>a</p></div></div><p>b</p></section>'})
+        self.assertTrue(any("unbalanced <div>" in p for p in check(root)))
+
     def test_docs_folder_is_not_part_of_site(self):
         root = site({"index.html": "<p>ok</p>", "docs/notes.html": "<p>TODO</p>"})
         self.assertEqual(check(root), [])

@@ -32,7 +32,7 @@
       <span class="brand-name"><b>MCS</b> Strategies <span>LLC</span></span>
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="/built.html">Built</a>
+      <a href="/#built">Built</a>
       <a href="/#services">Services</a>
       <a href="/track-record.html">Track record</a>
       <a href="/#contact">Contact</a>
@@ -49,7 +49,7 @@
       product to acquisition, and as the CEO who grew another five-fold. Today I advise CEOs, boards, and
       investors on growth and financing, and I build AI products myself, <strong>in weeks</strong>.</p>
     <div class="actions">
-      <a class="btn btn-primary" href="/built.html">See what I have built</a>
+      <a class="btn btn-primary" href="/#built">See what I have built</a>
       <a class="btn btn-ghost" href="mailto:hello@mcs-strategies.com">Email me</a>
     </div>
   </div>
@@ -72,10 +72,10 @@
     <div class="section-head">
       <p class="eyebrow">Built</p>
       <h2>Built with AI, by one person.</h2>
-      <p>Each would once have needed a funded team and a year or more. All were built in the last six months, and each is checked by someone who knows the answer.</p>
+      <p>Each would once have needed a funded team and a year or more. All were built in the last six months, and each is graded against a test set or real cases.</p>
     </div>
 
-    <div class="feature feature-course">
+    <div class="feature feature-course" id="course-builder">
     <div>
       <span class="badge">New · three courses published</span>
       <h3>Course Builder</h3>
@@ -85,7 +85,7 @@
         and the only interactive one.</p>
       <ul class="checks">
         <li>Every journal reference verified by code against PubMed</li>
-        <li>Against the classic research, write, judge chain on the same chapter: 4 of 6 must-teach safety items vs at most 1 of 6 in three runs</li>
+        <li>Teaches 4 of 6 must-teach safety items; a standard research, write, judge chain taught at most 1 (same chapter, three runs)</li>
         <li>Chapters build unattended in hours; expert time goes to review, not production</li>
       </ul>
       <div class="actions">
@@ -97,9 +97,9 @@
       <div class="vid-wrap"><video src="/assets/courses/hero-loop.mp4" poster="/assets/courses/hero-poster.jpg" autoplay muted loop playsinline width="1280" height="720"
         aria-label="The course playing: Walter and Grace at their kitchen table, then animated drawings of bone marrow and myeloma cells."></video><button class="sound-btn" type="button" data-trailer="/assets/courses/trailer.mp4">&#9654;&ensp;Watch with sound &middot; 1:40</button></div><script>document.querySelectorAll("[data-trailer]").forEach(function(b){b.addEventListener("click",function(){var v=b.parentElement.querySelector("video");v.src=b.dataset.trailer;v.loop=false;v.muted=false;v.controls=true;v.play();b.remove();});});</script>
     </div>
-  </div>
+    </div>
 
-    <div class="feature feature-video" style="margin-top:64px">
+    <div class="feature feature-video" id="answer-reel">
       <div>
         <span class="badge">New · multi-source video answers</span>
         <h3>Answer Reel</h3>
@@ -122,17 +122,17 @@
         <p class="fine muted" style="margin:8px 0 0">Demo footage: NASA Goddard; SOHO (ESA &amp; NASA). Public domain; no endorsement implied.</p>
       </div>
     </div>
-    </div>
 
-    <div class="feature" style="margin-top:64px">
+    <div class="feature feature-phone">
       <div>
         <span class="badge">Beta · TestFlight</span>
         <div class="app-row" style="margin-bottom:10px"><img class="app-icon" src="/assets/pillsheet-icon.png" width="72" height="72" alt=""><h3 style="margin:0">PillSheet</h3></div>
         <p class="why">Photograph a pill bottle; an AI reads the label, says it aloud, and changes nothing until you
-          confirm. Graded on the errors that hurt: 9 of 9 real labels, 0 critical errors.</p>
+          confirm. Then it prints what older adults actually use: a sheet for filling the weekly pill box, a wallet card,
+          and a list for the doctor. Graded on the errors that hurt: 9 of 9 real labels, 0 critical errors.</p>
         <ul class="checks">
-          <li>A wallet-sized medication list for emergencies and doctor visits</li>
-          <li>An organized sheet for filling a weekly pill organizer</li>
+          <li>Three vision models A/B tested and graded on critical errors, because pass rate picked the riskiest one</li>
+          <li>The model proposes; safety rules run in code; a person confirms</li>
           <li>Large text and plain wording throughout</li>
         </ul>
         <div class="actions">
@@ -140,29 +140,68 @@
           <a class="btn btn-quiet" href="/pillsheet/how-it-works.html">How it works</a>
         </div>
       </div>
-      <div class="art art-phone">
-        <img src="/assets/pillsheet-tile.jpg" width="800" height="500" alt="PillSheet showing a sample medication list grouped by time of day." loading="lazy">
+      <div class="art">
+        <video src="/assets/pillsheet/hero-loop.mp4" poster="/assets/pillsheet/hero-loop-poster.jpg" autoplay muted loop playsinline controls width="630" height="1268"
+          aria-label="The real app with a sample list: a medication is opened, a dose change is typed, the reader proposes the change, it is applied, and the pill box sheet is previewed for printing."></video>
       </div>
     </div>
 
-    <div class="grid g2" style="margin-top:64px">
-      <article class="card tile">
-        <div class="shot"><img src="/assets/sculpt.jpg" width="800" height="1031" alt="Sculpt rebuilt: a protein rendered with ribbons, atoms, and hydrogen bonds on a dark background." loading="lazy"></div>
-        <h3><a href="/sculpt/">21st-century Sculpt</a></h3>
-        <p class="muted">My Ph.D. system, which became Interactive Simulations: grab a protein and watch it relax in real
-          time, held to thousands of hard constraints. In 2026 I rebuilt it with AI: grab a whole helix, sheet or bond, in any browser or on a phone, steered by hand, voice or AI agents.</p>
-        <div class="tags"><span>Molecular mechanics</span><span>WebGL</span><span>Voice + MCP</span></div>
-        <a class="more" href="/sculpt/">See it →</a>
-      </article>
-      <article class="card tile">
-        <div class="shot text" role="img" aria-label="Illustrative question and cited answer from a long clinical protocol."><b>Q</b> Contrast dosing across the treatment arms.<br><br><b>A</b> Arm A starts at… Arm B adds…<br><br><b>Sources</b> §6.2 p.41 · Table 4 p.43<br><br><span style="opacity:.7">(illustrative)</span></div>
-        <h3>Long-document Q&amp;A</h3>
-        <p class="muted">Ask a 100-page clinical trial protocol a question. The answer respects the document's
-          structure, from multi-page tables to cross-references, and cites the exact pages.</p>
-        <div class="tags"><span>Agents</span><span>RAG</span><span>API-first</span></div>
-      </article>
+    <div class="feature feature-video" id="sculpt">
+      <div>
+        <span class="badge">New · try it live</span>
+        <h3>21st-century Sculpt</h3>
+        <p class="why">Grab a protein and pull: drag an atom, a whole helix or a single bond, with a mouse or a finger, and
+          it re-solves the protein's energy hundreds of times a second while holding every bond exact. I invented Sculpt
+          for my Ph.D. in 1992; it made the cover of <em>Science</em> and became Interactive Simulations. In 2026 I rebuilt it
+          with AI coding agents.</p>
+        <ul class="checks">
+          <li>Five moves on a whole helix, sheet or bond: translate, swing, spin, twist, rotate. New since 1992</li>
+          <li>Bonds are hard constraints, not springs: worst bond-length error 0.017 Å while you pull</li>
+          <li>Runs in a phone browser; touch, talk or type, or let an AI agent drive</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-primary" href="/sculpt/">See Sculpt</a>
+          <a class="btn btn-quiet" href="https://sculpt.mcs-strategies.com">Try it live</a>
+        </div>
+      </div>
+      <div class="art">
+        <video src="/assets/sculpt/hero-loop.mp4" poster="/assets/sculpt/hero-loop-poster.jpg" autoplay muted loop playsinline controls width="1280" height="720"
+          aria-label="HIV protease with its drug in the pocket: a hand pulls one flap off the drug while contact dots show where atoms press together, then the structure settles, colored by how far each part moved."></video>
+      </div>
     </div>
-    <p style="margin-top:28px"><a href="/built.html"><strong>Everything built →</strong></a></p>
+
+    <div class="feature feature-text" id="document-qa">
+      <div>
+        <span class="badge">Built twice · API-first</span>
+        <h3>Long-document Q&amp;A</h3>
+        <p class="why">Clinical teams live inside 100-page trial protocols, where one answer spans a multi-page table, three
+          sections and an amendment. Generic chat tools lose that structure. This system keeps it: an AI agent navigates the
+          document's own section tree and answers with clickable, page-anchored citations.</p>
+        <ul class="checks">
+          <li>20 of 20 test questions answered correctly with the right citations (18 checked by code, 2 by hand)</li>
+          <li>Built twice: first by hand, then rebuilt API-first with an evaluation set and a latency budget</li>
+          <li>An embeddable API for document-heavy products, plus a review UI</li>
+        </ul>
+        <div class="actions">
+          <a class="btn btn-quiet" href="mailto:hello@mcs-strategies.com?subject=Long-document%20Q%26A">Ask for a demo</a>
+        </div>
+      </div>
+      <div class="art" role="img" aria-label="Illustrative question and cited answer from a long clinical protocol.">
+        <p><b>Q</b> Contrast dosing across the treatment arms.</p>
+        <p><b>A</b> Arm A starts at… Arm B adds…</p>
+        <p><b>Sources</b> §6.2 p.41 · Table 4 p.43</p>
+        <p class="ill">(illustrative)</p>
+      </div>
+    </div>
+
+    <div class="also">
+      <p class="eyebrow">Also built</p>
+      <div class="grid g3">
+        <div class="card"><h3>Patient video pipeline</h3><p class="muted">Multi-agent pipeline that turns clinician training video into patient-friendly education: script, visuals, voice-over, and assembly. The forerunner of Answer Reel.</p></div>
+        <div class="card"><h3>KitchenGPT</h3><p class="muted">An OpenAI custom GPT backed by an evolving web database: a household cookbook that remembers what was cooked and what worked. Built with a different AI coding agent, to compare toolchains head to head.</p></div>
+        <div class="card"><h3>Financial modeling</h3><p class="muted">Monte Carlo forecasting, tax optimization, and scenario engines, checked line by line against professional results. The same rigor I bring to pricing, market sizing, and cash-flow models.</p></div>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -208,6 +247,15 @@
         </ul>
       </div>
     </div>
+    <div class="how">
+      <p class="eyebrow">How I build</p>
+      <ul class="checks">
+        <li><strong>Service first.</strong> One business-logic layer behind an API; every UI, and every AI agent, is a client of it.</li>
+        <li><strong>Measured.</strong> Latency budgets and an evaluation harness from day one, so every change is graded, not guessed.</li>
+        <li><strong>Model-agnostic.</strong> OpenAI, Anthropic, and Google models A/B-tested behind one interface, with local options where data must stay in-house.</li>
+        <li><strong>Audit-ready.</strong> System cards, data-flow tables, and acceptance criteria a buyer's diligence team expects.</li>
+      </ul>
+    </div>
   </div>
 </section>
 
@@ -241,7 +289,7 @@
 <footer class="site-footer">
   <div class="wrap">
     <div>© 2026 MCS Strategies, LLC · San Diego, California<br>No cookies or tracking.</div>
-    <nav aria-label="Footer"><a href="/built.html">Built</a><a href="/track-record.html">Track record</a><a href="/pillsheet/">PillSheet support</a><a href="/pillsheet/privacy.html">PillSheet privacy</a><a href="mailto:hello@mcs-strategies.com">Email</a></nav>
+    <nav aria-label="Footer"><a href="/#built">Built</a><a href="/track-record.html">Track record</a><a href="/pillsheet/">PillSheet support</a><a href="/pillsheet/privacy.html">PillSheet privacy</a><a href="mailto:hello@mcs-strategies.com">Email</a></nav>
   </div>
 </footer>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "524bc832831a4cb69624e9e7eacaaf52"}'></script><!-- End Cloudflare Web Analytics -->

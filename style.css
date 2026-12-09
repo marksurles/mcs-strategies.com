@@ -223,6 +223,15 @@ section.alt .card{background:var(--bg)}
 .feature-course .art video,.feature-course .art img{width:100%;height:auto;display:block}
 .feature-video .art{padding:0;overflow:hidden;background:#0f1115}
 .feature-video .art video{width:100%;height:auto;display:block}
+.feature + .feature{margin-top:72px}
+.feature-phone .art{padding:24px;background:#F2F2F7;display:flex;justify-content:center}
+.feature-phone .art video{height:440px;width:auto;max-width:100%;border-radius:22px;display:block;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.feature-text .art{background:var(--hero);border-color:var(--hero);color:var(--hero-muted);padding:36px 32px;font:500 15px/1.5 ui-monospace,Menlo,monospace}
+.feature-text .art p{margin:0 0 18px}
+.feature-text .art b{color:var(--copper-light);font-weight:600}
+.feature-text .art .ill{opacity:.7;margin:0}
+.also{margin-top:80px}
+.how{max-width:820px;margin-top:48px}
 
 @media (max-width:900px){.hero-split,.claim{grid-template-columns:1fr}.chapters{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.stages{grid-template-columns:1fr 1fr}.chapters{grid-template-columns:1fr}.deep td:first-child{white-space:normal}}
