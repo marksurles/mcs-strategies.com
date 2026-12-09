@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Answer Reel works: retrieval that edits video, and a voice that knows what it doesn't know | MCS Strategies, LLC</title>
+<meta name="description" content="The engineering behind Answer Reel: why transcripts plus chat plus text-to-speech falls short, passage assembly, a stable covered/not-covered verdict, narration from the sources' own words, a five-way voice-stack A/B, measured latency, the gates in code, model and human review, and lessons for any team.">
+<link rel="canonical" href="https://mcs-strategies.com/answer-reel/how-it-works.html">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="MCS Strategies, LLC">
+<meta property="og:title" content="How Answer Reel works">
+<meta property="og:description" content="Retrieval that edits video, a verdict that holds on repeats, and a voice stack chosen by A/B. Measured, with method.">
+<meta property="og:url" content="https://mcs-strategies.com/answer-reel/how-it-works.html">
+<meta property="og:image" content="https://mcs-strategies.com/assets/answer-reel/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E3A58">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "TechArticle", "headline": "How Answer Reel works: retrieval that edits video, and a voice that knows what it doesn't know", "author": {"@type": "Person", "name": "Mark Surles", "url": "https://mcs-strategies.com/track-record.html"}, "publisher": {"@type": "Organization", "name": "MCS Strategies, LLC"}, "url": "https://mcs-strategies.com/answer-reel/how-it-works.html", "datePublished": "2026-12-08", "about": "Retrieval-augmented video answers: hybrid search, passage assembly, answer grading, video assembly, single-voice narration from source transcripts, hands-free voice, MCP"}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MCS Strategies, LLC home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14537E"/><path d="M8.5 21.5v-12l7.5 7.5 7.5-7.5v12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="8.5" y="24.5" width="15" height="2.5" rx="1" fill="#C45C26"/></svg>
+      <span class="brand-name"><b>MCS</b> Strategies <span>LLC</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/built.html" aria-current="page">Built</a>
+      <a href="/#services">Services</a>
+      <a href="/track-record.html">Track record</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero page-hero">
+  <div class="wrap">
+    <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · <a href="/answer-reel/" style="color:inherit">Answer Reel</a> · How it works</p>
+    <h1>Retrieval that edits video, <em>and a voice that knows what it doesn't know.</em></h1>
+    <p class="lede">The engineering behind Answer Reel: why "transcripts, a chatbot and text-to-speech" falls short, how
+      passages become a reel, how the covered / not-covered verdict was made to hold on repeats, how the voice stack was
+      chosen by A/B, what is measured, and what any team can take from it.</p>
+    <nav class="toc" aria-label="On this page">
+      <a href="#failure">Why naive versions fail</a><a href="#lessons">Lessons</a><a href="#roles">Roles and models</a>
+      <a href="#gates">Gates</a><a href="#time">Measured time</a><a href="#voice">The voice A/B</a><a href="#engineering">Engineering</a><a href="#field">The field</a>
+    </nav>
+  </div>
+</section>
+
+<section id="failure" class="deep alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The starting problem</p>
+      <h2>Why "index the transcripts, add a chatbot, read it aloud" falls apart.</h2>
+      <p>Each failure below was seen in this build, measured, and fixed with a specific mechanism.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <colgroup><col style="width:24%"><col style="width:32%"><col style="width:44%"></colgroup>
+        <thead><tr><th>What goes wrong</th><th>Why</th><th>What Answer Reel does instead</th></tr></thead>
+        <tbody>
+          <tr><td>Choppy or bloated clips</td><td>A matching sentence is too short to watch; a whole scene is too long</td><td>Sentence hits grow into complete passages, duplicates across videos are dropped, passages are ordered as a story (definition first), and the reel fits a time budget that grows with the question's breadth.</td></tr>
+          <tr><td>Half of a question answered</td><td>One vector query lands on one aspect</td><td>A small model splits "causes, types and duration of X" into sub-queries; each runs on embeddings plus BM25, and the pools are merged with a diversity re-rank.</td></tr>
+          <tr><td>The narration drifts from the footage</td><td>A model-written script says what the pictures don't</td><td>The narration is the passages' own transcript, re-voiced in one voice; the model only translates it, on request. The model writes just the short cited text answer.</td></tr>
+          <tr><td>"Not covered" flips from run to run</td><td>Answers reword themselves; a one-word "hedged or answered" grade flipped on 24 of 35 public questions over five repeats</td><td>The grader counts the question's parts and the parts the answer gives facts for, and hides the reel only when none are answered. 38 of 38 public questions now hold over five repeats.</td></tr>
+          <tr><td>A reel of mismatched narrators</td><td>Every source has a different voice and level</td><td>One voice, paced per segment with the voice engine's own speaking rate rather than time-stretching. Talking-head segments keep their speaker's own voice (a face in at least 60% of frames sampled every 2 s, at most two cuts; tuned on 46 real segments).</td></tr>
+          <tr><td>Waiting in silence</td><td>The narrated reel is ready 12–15 s after the question</td><td>"Got it" at about 0.5 s, a short spoken answer, the original-audio clip as soon as it is cut, then a swap to the narrated reel at a segment boundary. Swapping mid-segment replayed words, because each narrated segment runs on its own clock.</td></tr>
+          <tr><td>Names misheard</td><td>A speech-to-speech model heard "Donkey" and "Donggu" for Dunkirk</td><td>Streaming transcription with a vocabulary hint built from the libraries' own example questions, then the search, then streaming speech.</td></tr>
+          <tr><td>It answers the room</td><td>In a quiet room the transcriber returned its own vocabulary hint as speech; speakers echo the agent</td><td>Transcripts that are mostly hint words, or repeat what the agent just said, are dropped. An interruption mutes at once and cancels only if the transcript has words.</td></tr>
+          <tr><td>Video breaks on a phone</td><td>iOS asks for a whole file in one range; the host turns any reply over 32 MiB into an error</td><td>Range replies are capped at 16 MB, and the pages fetch reels in ranged pieces.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="lessons" class="deep">
+  <div class="wrap narrow">
+    <p class="eyebrow">Lessons for any team building on retrieval</p>
+    <h2>What made the difference.</h2>
+    <ol class="reasons">
+      <li><b>Make "not covered" a first-class answer, and test that it is stable.</b> A grade that flips on rewording is worse than none. Counting the question's parts made it hold: on 53 labeled answers, three runs each, the part-counting rubric scored 100% on a small model, against 75% for a one-word rubric on the same model and 92% on a larger one.</li>
+      <li><b>Never let the model write what the viewer takes as the source.</b> The model may summarize, with citations; what the reel says comes from the transcript.</li>
+      <li><b>A/B the voice stack on your own task, not a demo.</b> Five options, 60 turns, the same questions and service. The newest speech-to-speech models lost to a plain cascade on time to speak, and one misheard place names.</li>
+      <li><b>Show something sooner, then upgrade it in place.</b> The text answer, then the original-audio clip, then the narrated reel at a clean cut. Each step was measured on the hosted service.</li>
+      <li><b>The device finds what the harness can't.</b> My sessions on a real iPhone and Mac found the hosting response cap, the transcriber echoing its own hint in a quiet room, and a laptop listening to a silent phone microphone. Each became a fix plus a test or a scripted check.</li>
+      <li><b>Keep the voice layer separate.</b> The voice kit holds no Answer Reel code, and a test fails if it imports any. The same kit now drives voice in a second product.</li>
+      <li><b>Put the safety rules in code.</b> A deploy refuses to upload any vector, video or transcript from the private library; it fired on the unfiltered index and passes the staged one with zero.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="roles" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Roles and models</p>
+      <h2>Small models where they are enough, chosen by A/B; code for everything that can be code.</h2>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Stage</th><th>Done by</th><th>Detail</th></tr></thead>
+        <tbody>
+          <tr><td>Transcription</td><td>Speech model, or captions</td><td>OpenAI Whisper at ingest; NASA's own captions where they exist. Slide decks: speaker notes become narrated segments.</td></tr>
+          <tr><td>Tags</td><td>Code</td><td>Scenes; speaker voiceprints (ECAPA-TDNN) to group recordings by speaker; faces (YuNet) for the talking-head rule.</td></tr>
+          <tr><td>Index</td><td>Code</td><td>Every sentence embedded (text-embedding-3-small) and keyword-indexed (BM25) in one store.</td></tr>
+          <tr><td>Question split</td><td>Small model</td><td>gpt-4.1-mini turns a multi-part question into sub-queries.</td></tr>
+          <tr><td>Assembly</td><td>Code</td><td>Passages, de-duplication, story order, filler removal, breadth-aware time budget.</td></tr>
+          <tr><td>Answer and verdict</td><td>Small model</td><td>gpt-4.1-mini writes the cited answer; a separate call grades parts covered. A weak answer gets one retry with the question restated in the sources' vocabulary, kept only if it grades well on new footage.</td></tr>
+          <tr><td>Reel</td><td>Code</td><td>ffmpeg cuts, fades and loudness-normalizes the passages behind a title card, capped at 720p.</td></tr>
+          <tr><td>Narration</td><td>Voice engine</td><td>Google Chirp3-HD voices, per segment and in parallel with the cut; gpt-4.1-mini translates when asked.</td></tr>
+          <tr><td>Voice turns</td><td>Small model</td><td>gpt-4o-mini-transcribe streams the question; gpt-5.4-mini routes each turn: search, re-narrate, replay, describe a library, control the player, or reply.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section id="gates" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Gates</p>
+      <h2>What code enforces, what a model judges, what a person checks.</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Code</h3><p class="muted">Private-library hard stop before every deploy. Filler and course-navigation filters. Time budget. The talking-head rule. Range caps. A spending cap and a 25-minute limit per voice session.</p></div>
+      <div class="card"><h3>Model</h3><p class="muted">The covered / not-covered verdict, with its own eval: 38 of 38 public and 42 of 42 full-library questions stable over five repeats, including three that must stay "not covered". The router, with its own eval of 40 turns.</p></div>
+      <div class="card"><h3>Person</h3><p class="muted">My sessions on a Mac and an iPhone, read back from the turn logs. Each finding became a fix with a test, an eval case, or a line in the scripted spoken-session check.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="time" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Measured time</p>
+      <h2>Under a second to the first word; under ten to a reel.</h2>
+      <p>Hosted service (Google Cloud Run, 8 vCPU), scripted spoken sessions with recorded questions, November 18–19 and December 8, 2026.</p>
+    </div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>Step</th><th>Time</th><th>Measured how</th></tr></thead>
+        <tbody>
+          <tr><td>First word ("Got it")</td><td>0.49–0.54 s median; worst 0.73 s</td><td>After the end of speech, four 3-turn sessions</td></tr>
+          <tr><td>Barge-in</td><td>207–278 ms</td><td>From the interruption to playback stopping</td></tr>
+          <tr><td>Spoken answer</td><td>2.8–3.4 s (Nov.); 3.7–4.9 s (Dec. recordings)</td><td>After the end of speech, new questions</td></tr>
+          <tr><td>Reel playing</td><td>5.6–8.8 s (Nov.); 6–9 s (Dec.)</td><td>Original-audio clip, after the end of speech</td></tr>
+          <tr><td>Narrated reel</td><td>11.8–15.1 s</td><td>Ready to swap in; it swaps at the next segment boundary</td></tr>
+          <tr><td>"Now in Spanish"</td><td>1.5–1.7 s spoken; 4.5–14 s to the Spanish reel</td><td>Spoken: November sessions; reel: three December recordings</td></tr>
+          <tr><td>Typed answer</td><td>2.9–3.4 s</td><td>Search plus cited answer, two example questions</td></tr>
+          <tr><td>Cold start</td><td>About 18 s to a served page</td><td>The service scales to zero; the 495 MB index downloads at boot</td></tr>
+          <tr><td>Ingest</td><td>49 hours of NASA video in 14 minutes</td><td>836 videos on 20 parallel cloud tasks; 737 kept after filters, later trimmed to the 31-hour Space collection</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine muted">Small samples: each row is a handful of scripted sessions, not a load test. The December recordings spoke later than the November
+      sessions; the cause is not yet measured. A retry for weak answers adds about 5 s when it fires.</p>
+  </div>
+</section>
+
+<section id="voice" class="deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The voice A/B</p>
+      <h2>Five voice stacks, the same twelve questions. The plain cascade won.</h2>
+      <p>Each option ran the same 12 spoken questions against the same search service (60 turns, November 2026, one run each).
+        "Right search" means it searched for what was asked.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th>Option</th><th>Kind</th><th>Answer starts, median</th><th>Worst</th><th>Right search</th></tr></thead>
+        <tbody>
+          <tr class="ours"><td>Transcribe → search → stream speech</td><td>Cascade</td><td>2.78 s</td><td>3.78 s</td><td>12 of 12</td></tr>
+          <tr><td>Speech-to-speech, small</td><td>Realtime model</td><td>3.56 s</td><td>5.05 s</td><td>10 of 12</td></tr>
+          <tr><td>Speech-to-speech, large</td><td>Realtime model</td><td>4.28 s</td><td>4.96 s</td><td>12 of 12</td></tr>
+          <tr><td>Full-duplex voice layer</td><td>Live voice</td><td>3.78 s</td><td>5.11 s</td><td>11 of 12</td></tr>
+          <tr><td>Speech-to-speech, second provider</td><td>Live model</td><td>3.51 s</td><td>4.56 s</td><td>12 of 12</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine muted">Push-to-talk, measured from release. The shipped page is hands-free and adds "Got it" at about 0.5 s.
+      The router was chosen the same way: four models on 40 labeled turns; the chosen one scored 40 of 40 at an 874 ms median.</p>
+  </div>
+</section>
+
+<section id="engineering" class="alt deep">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Engineering</p>
+      <h2>Built like a product, by one person with coding agents.</h2>
+    </div>
+    <div class="grid g3">
+      <div class="card"><h3>Service first</h3><p class="muted">One service layer; the four ways in (voice, widget, HTTP API, agent server) and a CLI all call the same functions.</p></div>
+      <div class="card"><h3>Agents are clients</h3><p class="muted">An MCP server with five tools. Slow work waits server-side; results carry signed, 24-hour links to a player page that plays inside a chat app. "Not covered" is a normal result.</p></div>
+      <div class="card"><h3>One voice kit, two products</h3><p class="muted">Turn-taking, barge-in, echo and mic handling live in a kit with no product code; Answer Reel and 21st-century Sculpt are adapters over it.</p></div>
+      <div class="card"><h3>Tests and evals</h3><p class="muted">522 unit tests with every outside call mocked; graded evals for retrieval cases, verdict stability and the talking-head rule; a scripted spoken session in headless Chrome with the questions as the microphone.</p></div>
+      <div class="card"><h3>Hosting</h3><p class="muted">One container that scales to zero; the index downloads from storage at boot; media streams from a bucket. Ingest runs as a separate parallel cloud job.</p></div>
+      <div class="card"><h3>Everything logged</h3><p class="muted">Every voice turn and session close goes to the cloud log and every tool call to a call log, so a person's session can be read back and replayed as a script.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="field" class="deep">
+  <div class="wrap narrow">
+    <p class="eyebrow">The field</p>
+    <h2>Where this sits.</h2>
+    <p>Video search is mature: platforms jump to the moment inside one video, and video-understanding APIs retrieve
+      across a library. Their generated output is text. Enterprise agents for sales enablement and conversation
+      intelligence answer in text from transcripts. AI video tools generate from scripts or avatars, or speed up an editor
+      working on one project's footage.</p>
+    <p>A scan of about 20 products, in July 2026 with one AI editing tool added in September, found none that answers a
+      question with a new video assembled from a library's own footage and cited to it. "None found" is a search result,
+      not proof of absence. The scan did not cover voice or agent access. Comparators are named by category on this site.</p>
+    <p class="fine muted">Footage in the public demo library: NASA; U.S. Army Signal Corps and Office of War Information films via
+      the Internet Archive; Navy and Department of Defense video via DVIDS; National Park Service; USDA Forest Service via the
+      National Archives; OSHA; Prelinger Archives. Public domain; none of these sources endorses this work. The appearance of U.S. Department of War (DoW) visual information does not imply or constitute DoW endorsement.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Want to see it live? Let's talk.</h2>
+    <p>I advise and build AI systems that answer from what an organization already owns.</p>
+    <div class="grid g3">
+      <div class="card"><a href="/answer-reel/#tour">Watch a conversation →</a><p>Three spoken turns, recorded on the hosted service</p></div>
+      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Answer%20Reel">Email me →</a><p>Tell me what your library holds and who asks it questions</p></div>
+      <div class="card"><a href="/assets/answer-reel/answer-reel-brief.pdf">Two-page brief →</a><p>Answer Reel on paper</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 MCS Strategies, LLC · San Diego, California<br>No cookies or tracking.</div>
+    <nav aria-label="Footer"><a href="/built.html">Built</a><a href="/track-record.html">Track record</a><a href="/pillsheet/">PillSheet support</a><a href="/pillsheet/privacy.html">PillSheet privacy</a><a href="mailto:hello@mcs-strategies.com">Email</a></nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "524bc832831a4cb69624e9e7eacaaf52"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

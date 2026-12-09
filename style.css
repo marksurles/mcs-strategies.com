@@ -221,6 +221,8 @@ section.alt .card{background:var(--bg)}
 .toc a:hover{border-color:#fff;color:#fff}
 .feature-course .art{padding:0;overflow:hidden;background:#f3ede4}
 .feature-course .art video,.feature-course .art img{width:100%;height:auto;display:block}
+.feature-video .art{padding:0;overflow:hidden;background:#0f1115}
+.feature-video .art video{width:100%;height:auto;display:block}
 
 @media (max-width:900px){.hero-split,.claim{grid-template-columns:1fr}.chapters{grid-template-columns:1fr 1fr}}
 @media (max-width:560px){.stages{grid-template-columns:1fr 1fr}.chapters{grid-template-columns:1fr}.deep td:first-child{white-space:normal}}

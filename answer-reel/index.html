@@ -1,0 +1,290 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Answer Reel: ask a video library out loud, watch the answer | MCS Strategies, LLC</title>
+<meta name="description" content="Answer Reel: ask a video library a question, out loud or typed, and hear a spoken answer within seconds and watch a narrated video in under ten, cut from the right moments of several films and cited to each. The narration is the sources' own words, in any of 14 languages. AI agents call the same engine over MCP. Built by Mark Surles.">
+<link rel="canonical" href="https://mcs-strategies.com/answer-reel/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="MCS Strategies, LLC">
+<meta property="og:title" content="Ask a video library out loud. Watch the answer.">
+<meta property="og:description" content="A spoken answer in about three seconds, then a narrated video cut from several films and cited to each. The narration is the sources' own words. Voice, a web widget and AI agents share one engine.">
+<meta property="og:url" content="https://mcs-strategies.com/answer-reel/">
+<meta property="og:image" content="https://mcs-strategies.com/assets/answer-reel/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E3A58">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon-32.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="stylesheet" href="/style.css">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Answer Reel", "applicationCategory": "MultimediaApplication", "operatingSystem": "Web browser (Mac, iPhone); API; MCP server for AI agents", "url": "https://mcs-strategies.com/answer-reel/", "description": "Answer Reel answers a question about a video library with a produced video: hybrid search (embeddings plus BM25, with query decomposition and MMR) finds passages across many videos, a language model writes a short cited answer and grades whether the question was covered, ffmpeg cuts the passages into one reel, and the reel is re-narrated in one voice from the source transcript itself (translated when asked; 14 languages). Talking heads keep their own voice. Hands-free voice on a cloud deployment, measured in scripted sessions: first spoken word about 0.5 s after the person stops talking (median), the spoken answer at about 3 to 5 s, a playing reel at about 6 to 9 s, barge-in stopping playback in 207 to 278 ms. A five-way voice-stack A/B (60 turns) chose a transcribe-search-speak cascade over speech-to-speech models. The covered/not-covered verdict is stable on 38 of 38 public example questions over five repeats. The same functions serve a web widget, an HTTP API and an MCP server for AI agents. Public demo library: about 41 hours, 550 public-domain videos in four collections (NASA space, WWII films, wildfire, training films). Status: working prototype on Google Cloud Run; demo by request.", "creator": {"@type": "Person", "name": "Mark Surles", "honorificSuffix": "Ph.D.", "url": "https://mcs-strategies.com/track-record.html"}}</script>
+<style>
+.leads h3{font-size:20px;margin:22px 0 8px}.leads h3:first-child{margin-top:0}
+.leads ul,.leads-list{margin:0 0 6px;padding-left:20px}.leads li,.leads-list li{font-size:17px;line-height:1.5;margin:4px 0}
+.leads-list li{font-size:18px}
+.tour-split{display:grid;grid-template-columns:1fr 260px;gap:28px;align-items:start}
+.tour-split .phone{margin:0}.tour-split .phone video{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);background:#0f1115}
+.tour-split figcaption{font-size:14.5px;color:var(--muted);margin-top:10px;line-height:1.45}.tour-split figcaption b{color:var(--ink)}
+.turns{margin:18px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.turns li{border-left:3px solid var(--copper);padding-left:12px;font-size:15px;color:var(--muted);line-height:1.45}.turns li b{color:var(--ink);display:block}
+@media (max-width:860px){.tour-split{grid-template-columns:1fr}.tour-split .phone{max-width:260px;margin:0 auto}.turns{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="MCS Strategies, LLC home">
+      <svg class="brand-mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#14537E"/><path d="M8.5 21.5v-12l7.5 7.5 7.5-7.5v12" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><rect x="8.5" y="24.5" width="15" height="2.5" rx="1" fill="#C45C26"/></svg>
+      <span class="brand-name"><b>MCS</b> Strategies <span>LLC</span></span>
+    </a>
+    <nav class="nav" aria-label="Main">
+      <a href="/built.html" aria-current="page">Built</a>
+      <a href="/#services">Services</a>
+      <a href="/track-record.html">Track record</a>
+      <a href="/#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero course-hero">
+  <div class="wrap hero-split">
+    <div>
+      <p class="kicker"><a href="/built.html" style="color:inherit">Built</a> · Answer Reel</p>
+      <h1>Ask a video library out loud. <em>Watch the answer.</em></h1>
+      <p class="lede">Answer Reel finds the right moments across hundreds of videos, speaks a short answer, then plays one
+        reel cut from the real footage and cited to each film. The narration is the sources' own words, never a model's
+        script. <strong>Voice, a web widget, an API and AI agents all call one engine.</strong></p>
+      <div class="actions">
+        <a class="btn btn-primary" href="#tour">Watch a conversation</a>
+        <a class="btn btn-ghost" href="/answer-reel/how-it-works.html">How it works</a>
+      </div>
+    </div>
+    <figure class="hero-video">
+      <video src="/assets/answer-reel/hero-loop.mp4" poster="/assets/answer-reel/hero-loop-poster.jpg" autoplay muted loop playsinline
+        width="1280" height="720" aria-label="The real voice page: the question 'What is the Webb telescope?' is heard, the spoken answer appears as text, and a reel cut from NASA videos starts playing."></video>
+      <figcaption>The real page, recorded on the hosted service: "What is the Webb telescope?" Sound is in the tour below.</figcaption>
+    </figure>
+  </div>
+</section>
+
+<div class="proof">
+<div class="wrap">
+<ul>
+<li><b>3–5 s</b><span>to a spoken answer, hands-free, on the hosted service ("Got it" at 0.5 s)</span></li>
+<li><b>6–9 s</b><span>to footage playing, cut from up to three videos; the narrated reel swaps in at 12–15 s</span></li>
+<li><b>14</b><span>narration languages (Spanish shown). "Now in Spanish" re-narrates the reel in 5–15 s.</span></li>
+<li><b>38 of 38</b><span>public questions keep their covered / not-covered verdict over 5 repeats (3 must stay "not covered")</span></li>
+</ul>
+</div>
+</div>
+
+<section id="why" class="alt">
+<div class="wrap">
+<div class="section-head">
+<p class="eyebrow">Why it is different</p>
+<h2>Video search hands you a timestamp. Chat hands you text. Answer Reel hands you the footage, edited.</h2>
+</div>
+<div class="claim-stack">
+<div class="prose leads">
+<h3>An answer you can watch</h3>
+<ul>
+<li>Hybrid search over every sentence in the library, then whole passages, ordered as a story and kept within a time budget.</li>
+<li>One reel from several videos, opening on a title card; the written answer cites each film and timecode.</li>
+<li>The narration is the passages' own transcript, re-voiced in one voice or translated. Interview subjects keep their own voices.</li>
+</ul>
+<h3>A conversation, not a search box</h3>
+<ul>
+<li>Hands-free after one tap. Interrupt it mid-sentence; it stops in about a quarter second.</li>
+<li>Follow-ups work: "just the Churchill part", "now in Spanish", "pause", "louder".</li>
+<li>While a reel renders, the original-audio clip plays at once and swaps to the narrated one at a cut, so there is no wait in silence.</li>
+</ul>
+<h3>Honest when it can't answer</h3>
+<ul>
+<li>If the library doesn't cover the question, it says so in one sentence and plays nothing. That verdict is graded by counting the question's parts the answer actually covers, and holds on repeats. On 53 labeled answers it scored 100%, against 75% for a one-word grade on the same model.</li>
+</ul>
+<p><a href="/answer-reel/how-it-works.html">How it works, in depth →</a></p>
+</div>
+<div class="baseline">
+<p class="eyebrow">The obvious build vs this one</p>
+<div class="table-wrap">
+<table class="compare">
+<thead><tr><th></th><th>Transcripts + chat + TTS</th><th>Answer Reel</th></tr></thead>
+<tbody>
+<tr><td>What you get</td><td>A paragraph, read aloud</td><td>A reel cut from the footage, cited</td></tr>
+<tr><td>Who wrote the narration</td><td>The model</td><td>The sources; translated when asked</td></tr>
+<tr><td>Not covered</td><td>A confident paragraph</td><td>"Not covered", and no reel</td></tr>
+<tr class="ours"><td>Voice stack A/B: speaking starts</td><td>3.5–4.3 s median (speech-to-speech models)</td><td>2.8 s median (transcribe, search, speak)</td></tr>
+</tbody>
+</table>
+</div>
+<p class="fine muted">Voice A/B: push-to-talk, 12 spoken questions per option, one run, the same search service, November
+2026. On the hosted hands-free page in December the spoken answer started 3.7–4.9 s after the question; the cause of
+the gap is not yet measured. <a href="/answer-reel/how-it-works.html#voice">Details</a></p>
+</div>
+</div>
+</div>
+</section>
+
+<section id="tour">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">See it work</p>
+      <h2>One conversation, three turns, no typing.</h2>
+      <p>Recorded on the hosted service against the public demo library. Every frame and every sound is the page itself;
+        the only aids are that the three questions were played in as recorded speech and the microphone picker is hidden. Cut for
+        length inside the reels.</p>
+    </div>
+    <div class="tour-split">
+      <div>
+        <video class="demo-video" src="/assets/answer-reel/tour.mp4" poster="/assets/answer-reel/tour-poster.jpg" controls preload="none" playsinline width="1280" height="720"
+          aria-label="A three-turn spoken session: the Webb telescope, then the same reel re-narrated in Spanish, then Dunkirk from 1940 films."></video>
+        <ul class="turns">
+          <li><b>"What is the Webb telescope?"</b>"Got it." A spoken answer, then a reel from three NASA videos.</li>
+          <li><b>"Ahora en español."</b>The same reel, re-narrated in Spanish from the same transcript (a 12 s wait is cut).</li>
+          <li><b>"What happened at Dunkirk?"</b>Another library mid-conversation: three 1940s films, one reel.</li>
+        </ul>
+      </div>
+      <figure class="phone">
+        <video src="/assets/answer-reel/phone.mp4" poster="/assets/answer-reel/phone-poster.jpg" autoplay muted loop playsinline controls preload="metadata" width="480" height="1042"
+          aria-label="The voice page on a phone in portrait: a question about helicopters on Mars, the spoken answer as text, and the reel playing."></video>
+        <figcaption><b>On a phone.</b> The same page at iPhone size, recorded in Chrome's phone mode; used on a real iPhone in Safari and Chrome. Nothing to install.</figcaption>
+      </figure>
+    </div>
+    <div class="grid g3 shots wide" style="margin-top:40px">
+      <figure><img src="/assets/answer-reel/still-ask.jpg" width="1280" height="720" alt="The voice page before the first question: a card listing the four collections, each with one question to try." loading="lazy">
+        <figcaption><b>It says what it knows.</b> Four collections, about 41 hours, each with one question to try.</figcaption></figure>
+      <figure><img src="/assets/answer-reel/still-webb.jpg" width="1280" height="720" alt="A reel about the Webb telescope's sunshield playing, with the spoken answer written below it." loading="lazy">
+        <figcaption><b>Answer, then footage.</b> The spoken answer is under 25 words; the reel carries the rest.</figcaption></figure>
+      <figure><img src="/assets/answer-reel/still-dunkirk.jpg" width="1280" height="720" alt="A reel about Dunkirk cut from 1940s films, with the spoken answer written below it." loading="lazy">
+        <figcaption><b>Any library, mid-conversation.</b> "What happened at Dunkirk?" answered from three 1940s films.</figcaption></figure>
+      <figure><img src="/assets/answer-reel/still-spanish.jpg" width="1280" height="720" alt="The Webb reel re-narrated in Spanish after the request 'Ahora en español'." loading="lazy">
+        <figcaption><b>Spanish narration of English footage.</b> From the same transcript; 14 voice languages available.</figcaption></figure>
+      <figure><img src="/assets/answer-reel/still-typed.jpg" width="1280" height="720" alt="The embeddable widget: a typed question about Mars rovers, a cited answer with three film and timecode citations, and the reel." loading="lazy">
+        <figcaption><b>Typed, on any web page.</b> One script tag; the answer cites each film and timecode.</figcaption></figure>
+      <figure><img src="/assets/answer-reel/still-typed-es.jpg" width="1280" height="720" alt="A question typed in Spanish about the Battle of Britain, answered in Spanish from English-language WWII films." loading="lazy">
+        <figcaption><b>Ask in your language.</b> A Spanish question answered from 1940s English films.</figcaption></figure>
+    </div>
+    <p class="fine muted" style="margin-top:18px">Footage: NASA and NASA/JPL-Caltech; U.S. Office of War Information and Army Signal Corps films via the
+      Internet Archive; the phone clip shows NASA/JPL-Caltech Mars helicopter footage. Public domain, shown as a demonstration; none of these sources endorses MCS Strategies or Answer
+      Reel. The corner label on each reel is the app's own, not a claim on the footage.</p>
+  </div>
+</section>
+
+<section id="system" class="alt">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">The system behind it</p>
+      <h2>Ingest once. Then every question is search, a graded answer, and an edit.</h2>
+      <p>Models transcribe, route, write the short answer and grade it; code does the search, the assembly and the cut;
+        the narration comes from the sources. Voice, the widget, the API and AI agents all call the same service functions.</p>
+    </div>
+    <ul class="sysnums">
+      <li><b>4</b><span>ways in: hands-free voice, a web widget, an HTTP API, and AI agents over MCP</span></li>
+      <li><b>40 of 40</b><span>voice turns routed right (search, re-narrate, replay or reply) by the chosen router model</span></li>
+      <li><b>14 min</b><span>to ingest 49 h of NASA video (836 files) on 20 parallel cloud tasks, before filtering to the demo library</span></li>
+      <li><b>522</b><span>unit tests, every outside call mocked; graded evals for the verdict and for keeping interviewees' own voices</span></li>
+    </ul>
+    <div class="pipe-scroll"><svg class="pipeline" viewBox="0 0 1040 300" role="img" aria-label="System diagram. Ingest: videos, webinars, decks and audio are transcribed, split into sentences and scenes with speaker and face tags, and indexed with embeddings and keywords. Query: voice, the widget or an AI agent sends a question to a router, then search, passage assembly, a cited answer with a covered verdict, and a reel cut with ffmpeg and re-narrated from the source transcript.">
+      <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#6B7280"/></marker></defs>
+      <style>.m{fill:#E8F0FE;stroke:#4A6FA5}.c{fill:#EEF7EE;stroke:#4F8A4F}.h{fill:#FFF4E0;stroke:#C98A1A}.b{stroke-width:1.5;rx:10}.t{font:600 13px -apple-system,Segoe UI,sans-serif;fill:#1F2A37}.s{font:12px -apple-system,Segoe UI,sans-serif;fill:#4B5563}.g{font:700 11px -apple-system,Segoe UI,sans-serif;fill:#6B7280;letter-spacing:.06em}.l{stroke:#6B7280;stroke-width:1.5;fill:none;marker-end:url(#ar)}</style>
+      <text class="g" x="10" y="16">INGEST, ONCE PER VIDEO</text>
+      <rect class="h b" x="10" y="26" width="150" height="70"/><text class="t" x="85" y="54" text-anchor="middle">Your library</text><text class="s" x="85" y="74" text-anchor="middle">video · webinars</text><text class="s" x="85" y="88" text-anchor="middle">decks · audio</text>
+      <rect class="m b" x="200" y="26" width="160" height="70"/><text class="t" x="280" y="54" text-anchor="middle">Transcribe</text><text class="s" x="280" y="74" text-anchor="middle">speech model, or the</text><text class="s" x="280" y="88" text-anchor="middle">source's own captions</text>
+      <rect class="c b" x="400" y="26" width="190" height="70"/><text class="t" x="495" y="54" text-anchor="middle">Segment and tag</text><text class="s" x="495" y="74" text-anchor="middle">sentences · scenes</text><text class="s" x="495" y="88" text-anchor="middle">speaker voiceprints · faces</text>
+      <rect class="c b" x="630" y="26" width="170" height="70"/><text class="t" x="715" y="54" text-anchor="middle">Index</text><text class="s" x="715" y="74" text-anchor="middle">embeddings + keywords</text><text class="s" x="715" y="88" text-anchor="middle">per sentence</text>
+      <path class="l" d="M160 61H198"/><path class="l" d="M360 61H398"/><path class="l" d="M590 61H628"/>
+      <text class="g" x="10" y="140">EVERY QUESTION</text>
+      <rect class="h b" x="10" y="150" width="130" height="110"/><text class="t" x="75" y="180" text-anchor="middle">Ask</text><text class="s" x="75" y="202" text-anchor="middle">voice</text><text class="s" x="75" y="218" text-anchor="middle">web widget · API</text><text class="s" x="75" y="234" text-anchor="middle">AI agent (MCP)</text>
+      <rect class="m b" x="165" y="150" width="130" height="110"/><text class="t" x="230" y="180" text-anchor="middle">Router</text><text class="s" x="230" y="202" text-anchor="middle">search · re-narrate</text><text class="s" x="230" y="218" text-anchor="middle">replay · reply</text><text class="s" x="230" y="234" text-anchor="middle">control the player</text>
+      <rect class="c b" x="320" y="150" width="160" height="110"/><text class="t" x="400" y="180" text-anchor="middle">Search</text><text class="s" x="400" y="202" text-anchor="middle">split multi-part questions</text><text class="s" x="400" y="218" text-anchor="middle">embeddings + BM25</text><text class="s" x="400" y="234" text-anchor="middle">diversity re-rank</text>
+      <rect class="c b" x="505" y="150" width="150" height="110"/><text class="t" x="580" y="180" text-anchor="middle">Assemble</text><text class="s" x="580" y="202" text-anchor="middle">grow whole passages</text><text class="s" x="580" y="218" text-anchor="middle">drop filler, order</text><text class="s" x="580" y="234" text-anchor="middle">fit a time budget</text>
+      <rect class="m b" x="680" y="150" width="160" height="110"/><text class="t" x="760" y="180" text-anchor="middle">Answer + verdict</text><text class="s" x="760" y="202" text-anchor="middle">short cited answer</text><text class="s" x="760" y="218" text-anchor="middle">parts covered? if none:</text><text class="s" x="760" y="234" text-anchor="middle">"not covered", no reel</text>
+      <rect class="c b" x="865" y="150" width="165" height="110"/><text class="t" x="947" y="180" text-anchor="middle">Reel</text><text class="s" x="947" y="202" text-anchor="middle">cut + title card</text><text class="s" x="947" y="218" text-anchor="middle">narrate from transcript</text><text class="s" x="947" y="234" text-anchor="middle">translate · swap in</text>
+      <path class="l" d="M140 205H163"/><path class="l" d="M295 205H318"/><path class="l" d="M480 205H503"/><path class="l" d="M655 205H678"/><path class="l" d="M840 205H863"/>
+      <path class="l" d="M715 96V122H400V148"/>
+      <text class="s" x="560" y="290" text-anchor="middle">Spoken answer at ~3–5 s · original-audio clip at 6–9 s · narrated reel swaps in at a cut</text>
+    </svg></div>
+    <div class="legend"><span style="--c:#E8F0FE">Model step</span><span style="--c:#EEF7EE">Code only</span><span style="--c:#FFF4E0">A person, a page or an agent</span></div>
+    <p style="margin-top:24px"><a class="btn btn-primary" href="/answer-reel/how-it-works.html">How it works, in depth</a></p>
+  </div>
+</section>
+
+<section id="builder" class="builder-band">
+  <div class="wrap builder">
+    <img class="headshot" src="/assets/mark.png" width="155" height="160" alt="Mark Surles">
+    <div>
+      <p class="eyebrow">Who built it</p>
+      <h2>Thirteen years as a video-education CEO. I built this engine myself.</h2>
+      <p>I was CEO of ScienceMedia for thirteen years, growing revenue five-fold with nearly 70% recurring. Before that I founded Interactive Simulations, the
+        venture-backed company behind the first desktop 3D modeling software for drug design, and sold it to Reed Elsevier.
+        I hold a Ph.D. in computer science from UNC–Chapel Hill. I built Answer Reel myself, with AI coding agents:
+        retrieval, video assembly, voice, the agent server and the cloud deployment.</p>
+      <p><a href="/track-record.html"><strong>Track record →</strong></a> · <a href="/built.html"><strong>Everything built →</strong></a></p>
+    </div>
+  </div>
+</section>
+
+<section id="field">
+  <div class="wrap">
+    <div class="section-head">
+      <p class="eyebrow">Against the field</p>
+      <h2>Others find the moment or write about it. None I found edits the answer from the footage.</h2>
+      <p>Video platforms search inside their videos; video-understanding APIs and enterprise agents answer in text; AI video
+        tools generate or edit, but not from a search across a library.</p>
+    </div>
+    <div class="table-wrap">
+      <table class="compare">
+        <thead><tr><th></th><th>Video platforms</th><th>Video AI APIs</th><th>Text answer agents</th><th>AI video tools</th><th>Answer Reel</th></tr></thead>
+        <tbody>
+          <tr><td>Finds moments across many videos</td><td>Yes</td><td>Yes</td><td>Yes, in transcripts</td><td>No, one project</td><td>Yes</td></tr>
+          <tr><td>One answer drawn from several videos</td><td>No, one timestamp</td><td>As text</td><td>As text</td><td>No</td><td>Yes</td></tr>
+          <tr class="ours"><td>The answer is video from the real footage</td><td>No</td><td>No</td><td>No</td><td>Generated or hand-edited</td><td>Yes</td></tr>
+          <tr><td>Each claim cited to film and timecode</td><td>Timestamp links</td><td>Some</td><td>Some</td><td>No</td><td>Yes</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="fine muted">From a scan of about 20 products in 2026 (July, with one AI editing tool added in September):
+      enterprise and consumer video platforms, learning sites, a video-understanding API, document notebooks, conversation
+      intelligence and sales-enablement agents, course generators, avatar video generators and AI editors. Categories,
+      not products, are named here. Voice and agent access were not part of that scan.
+      <a href="/answer-reel/how-it-works.html#field">Method</a> ·
+      <a href="/assets/answer-reel/answer-reel-vs-the-field.pdf">one-page PDF</a></p>
+  </div>
+</section>
+
+
+<section id="status">
+  <div class="wrap narrow">
+    <p class="eyebrow">Where it stands</p>
+    <p>A working prototype on Google Cloud Run, shown on request. It scales to zero, so a first question after a quiet
+      spell waits about 18 s while it starts. Each voice session has a spending cap and a 25-minute limit. Retrieval is
+      graded case by case in an eval harness built from reviewers' notes; there is no public benchmark score yet. Not yet
+      in a customer's production.</p>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>Want to see it live? Let's talk.</h2>
+    <p>I advise and build AI systems that answer from what an organization owns, and say so when they can't.</p>
+    <div class="grid g3">
+      <div class="card"><a href="mailto:hello@mcs-strategies.com?subject=Answer%20Reel%20live%20demo">Ask for a live session →</a><p>I'll send a link to the hosted demo, voice and widget.</p></div>
+      <div class="card"><a href="/answer-reel/how-it-works.html">How it works →</a><p>Retrieval, the graded verdict, the edit, the voice stack A/B, and lessons for any team</p></div>
+      <div class="card"><a href="/assets/answer-reel/answer-reel-brief.pdf">Two-page brief →</a><p>Answer Reel on paper</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <div>© 2026 MCS Strategies, LLC · San Diego, California<br>No cookies or tracking.</div>
+    <nav aria-label="Footer"><a href="/built.html">Built</a><a href="/track-record.html">Track record</a><a href="/pillsheet/">PillSheet support</a><a href="/pillsheet/privacy.html">PillSheet privacy</a><a href="mailto:hello@mcs-strategies.com">Email</a></nav>
+  </div>
+</footer>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "524bc832831a4cb69624e9e7eacaaf52"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

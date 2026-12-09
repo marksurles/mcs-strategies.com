@@ -66,12 +66,12 @@
         <a class="more" href="/sculpt/">See it →</a>
       </article>
       <article class="card tile">
-        <a class="shot contain" href="#answer-reel"><img src="/assets/answer-reel-mark.jpg" width="1100" height="474" alt="Answer Reel: a search query flows through stacked film frames and comes out as a single playable video answer." loading="lazy"></a>
-        <span class="badge" style="align-self:flex-start">Pre-launch · early access</span>
-        <h3><a href="#answer-reel">Answer Reel</a></h3>
-        <p class="muted">Ask a video library a question and get one narrated answer video, cut from the right moments of
-          many sources and cited to each. Nothing is made up.</p>
-        <a class="more" href="#answer-reel">Details ↓</a>
+        <a class="shot" href="/answer-reel/"><img src="/assets/answer-reel/still-webb.jpg" width="1280" height="720" alt="Answer Reel: a reel about the Webb telescope playing on the voice page, with the spoken answer below." loading="lazy"></a>
+        <span class="badge" style="align-self:flex-start">New · voice and AI agents</span>
+        <h3><a href="/answer-reel/">Answer Reel</a></h3>
+        <p class="muted">Ask a video library out loud. It speaks a short answer, then plays one narrated reel cut from the right
+          moments of several films, cited to each. The narration is the sources' own words; AI agents can call it too.</p>
+        <a class="more" href="/answer-reel/">See it →</a>
       </article>
       <article class="card tile">
         <a class="shot light" href="#pillsheet"><img src="/assets/pillsheet-tile.jpg" width="800" height="500" alt="PillSheet showing a sample medication list grouped by time of day." loading="lazy"></a>
@@ -253,78 +253,22 @@
 <section class="alt">
   <div class="wrap">
     <article class="work-item" id="answer-reel">
-      <div class="media"><div class="art" style="background:#fff;border:1px solid var(--line);border-radius:16px;padding:20px"><img style="border:0;border-radius:0" src="/assets/answer-reel-mark.jpg" width="1100" height="474" alt="Answer Reel: a search query flows through stacked film frames and comes out as a single playable video answer."></div></div>
+      <div class="media"><img src="/assets/answer-reel/still-webb.jpg" width="1280" height="720" alt="Answer Reel's voice page: a reel about the Webb telescope playing, with the spoken answer written below it." loading="lazy"></div>
       <div>
-        <span class="badge">Pre-launch · early access</span>
         <h2>Answer Reel</h2>
-        <p class="why" style="font-size:19px">Trusted video answers from massive content libraries. Ask a question and
-          Answer Reel cuts the right moments from many sources and stitches them, in real time, into one cohesive,
-          narrated video. Linear content becomes as searchable as the web, without hallucinations: the narration comes
-          from your own source scripts and is never invented.</p>
+        <p>Ask a video library a question, out loud or typed, and it answers with an edited video: the right moments from
+          several films, cut into one narrated reel and cited to each film and timecode. The narration is the sources' own
+          words, re-voiced in one voice or translated, never a script a model wrote. If the library doesn't cover the
+          question, it says so and plays nothing.</p>
+        <p>Talk to it hands-free: "Got it" in about half a second, a short spoken answer, the reel within ten seconds, and
+          follow-ups like "now in Spanish". The same engine serves a widget for any web page, an API, and AI agents over MCP.</p>
         <dl>
-          <dt>Who it's for</dt><dd>Organizations with large training, sales, educational, or documentary video libraries that need answers, not playlists.</dd>
-          <dt>In</dt><dd>Produced video, recorded webinars, slide decks with speaker notes, audio.</dd>
-          <dt>Out</dt><dd>A 60–90 second narrated answer, as video or audio, cited to source, in any of 14 languages.</dd>
-          <dt>Ships as</dt><dd>An API, an embeddable search box for any web page, and a hosted service.</dd>
-          <dt>Status</dt><dd>Working today; now taking early-access customers.</dd>
+          <dt>Inside</dt><dd>Hybrid retrieval with query splitting and passage assembly; a covered / not-covered verdict that holds on repeats; ffmpeg assembly; single-voice narration in 14 languages; a voice stack chosen by a five-way A/B.</dd>
+          <dt>Status</dt><dd>A working prototype on Cloud Run, shown on request, with a public-domain demo library of about 41 hours.</dd>
         </dl>
-        <p style="margin-top:24px"><a class="btn btn-primary" href="mailto:hello@mcs-strategies.com?subject=Answer%20Reel%20early%20access">Request early access</a>
-          <a class="btn btn-quiet" href="#answer-reel-demo">Watch it work</a></p>
+        <p style="margin-top:18px"><a href="/answer-reel/"><strong>See a spoken conversation and how it works →</strong></a></p>
       </div>
     </article>
-    <div class="demo-block" id="answer-reel-demo">
-      <div class="section-head">
-        <p class="eyebrow">Answer Reel in action</p>
-        <h2>One question. Three films. One answer.</h2>
-        <p>A real, unedited run against a demo library of nine public-domain U.S. government WWII films (about seven hours).
-          The written answer arrives in about three seconds, and the narrated video a few seconds later. It is cut from three
-          different films, and every claim is cited to the film and timecode it came from.</p>
-      </div>
-      <video class="demo-video" controls playsinline preload="none" width="960" height="720"
-             poster="/assets/answer-reel-demo-poster.jpg"
-             aria-label="Screen recording: a question about Britain after Dunkirk is typed, a cited answer appears, and a narrated answer video cut from three films plays.">
-        <source src="/assets/answer-reel-demo.mp4" type="video/mp4">
-      </video>
-      <p class="muted demo-note">40 seconds, with sound. Footage: public-domain U.S. government films (Why We Fight).</p>
-
-      <div class="grid g4 shots">
-        <figure>
-          <img src="/assets/answer-reel-history_dunkirk.jpg" width="720" height="967" loading="lazy"
-               alt="Answer Reel widget: a question about Britain after Dunkirk, a three-sentence cited answer, three citations from three films, and the answer video.">
-          <figcaption><b>Many sources, one answer.</b> Moments from three films, stitched and narrated.</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/answer-reel-history_es.jpg" width="720" height="993" loading="lazy"
-               alt="The same English-language library asked in Spanish, with the answer written in Spanish and the video narrated in Spanish.">
-          <figcaption><b>Ask in your language.</b> A Spanish question gets a Spanish answer and Spanish narration from English footage.</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/answer-reel-sales.jpg" width="720" height="1020" loading="lazy"
-               alt="A sales-training library answering how to handle a customer's objection, with citations to two training films.">
-          <figcaption><b>Training that answers back.</b> “How do I handle an objection?” answered from sales-training films.</figcaption>
-        </figure>
-        <figure>
-          <img src="/assets/answer-reel-dday.jpg" width="720" height="960" loading="lazy"
-               alt="An oral-history interview with a D-Day veteran, answered with his own words and his own voice.">
-          <figcaption><b>Real voices stay real.</b> Interviews keep the speaker's own voice. Nothing is re-voiced.</figcaption>
-        </figure>
-      </div>
-
-      <div class="grid g2" style="margin-top:48px">
-        <div class="card">
-          <h3>For media and archive owners</h3>
-          <p class="muted">Decades of documentaries can answer viewers' questions directly. Short answer videos come from
-            footage you already own, with no new shoot. Research desks find the right minute across seasons in seconds.
-            Every clip traces back to its master.</p>
-        </div>
-        <div class="card">
-          <h3>For sales and training teams</h3>
-          <p class="muted">A rep asks a question mid-deal and gets a 60-second answer from your own training, cited to
-            the approved module. New hires ask questions instead of sitting through hours of courses. It embeds in the
-            portal, CRM, or LMS your team already uses.</p>
-        </div>
-      </div>
-    </div>
   </div>
 </section>
 
