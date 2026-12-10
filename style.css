@@ -287,5 +287,5 @@ section.alt .card{background:var(--bg)}
 .course-card h3{margin:0}
 .course-card p{margin:0}
 .course-card .badge{white-space:nowrap}
-.course-cards{grid-template-columns:repeat(3,minmax(0,1fr))}
+.course-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
 @media (max-width:900px){.course-cards{grid-template-columns:1fr}}
