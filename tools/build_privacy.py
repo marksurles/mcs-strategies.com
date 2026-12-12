@@ -5,7 +5,7 @@ so the Swift file is the single source and this page is generated, never hand-ed
 """
 import html, pathlib, re, sys
 
-SRC = pathlib.Path.home() / "Documents/code/Rx/ios/PillSheet/PillSheet/Model/Terms.swift"
+SRC = pathlib.Path.home() / "code/Rx/ios/PillSheet/PillSheet/Model/Terms.swift"
 OUT = pathlib.Path(__file__).resolve().parent.parent / "pillsheet/privacy.html"
 
 def render() -> str:
