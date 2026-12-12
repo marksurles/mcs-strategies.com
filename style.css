@@ -288,4 +288,7 @@ section.alt .card{background:var(--bg)}
 .course-card p{margin:0}
 .course-card .badge{white-space:nowrap}
 .course-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media (min-width:901px){.course-cards>:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:auto auto 1fr;column-gap:24px}
+  .course-cards>:last-child:nth-child(odd) img{grid-row:1/-1}
+  .course-cards>:last-child:nth-child(odd) .badge{justify-self:start}}
 @media (max-width:900px){.course-cards{grid-template-columns:1fr}}
