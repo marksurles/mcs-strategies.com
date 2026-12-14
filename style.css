@@ -292,3 +292,32 @@ section.alt .card{background:var(--bg)}
   .course-cards>:last-child:nth-child(odd) img{grid-row:1/-1}
   .course-cards>:last-child:nth-child(odd) .badge{justify-self:start}}
 @media (max-width:900px){.course-cards{grid-template-columns:1fr}}
+
+/* Home first screen: technology tiles. Sized so tiles and the career strip both fit a 1440x900 Mac without scrolling. */
+.hero-tech{padding:44px 0 46px}
+.hero-tech h1{font-size:clamp(34px,4.3vw,56px);max-width:none;margin-bottom:30px;word-spacing:.06em}
+.hero-tech h1 em{display:block}
+.hero-tech h1 span{white-space:nowrap}
+.techs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.tech{display:flex;flex-direction:column;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);border-radius:14px;overflow:hidden;color:var(--hero-ink);text-decoration:none}
+.tech:hover{border-color:var(--copper-light);color:var(--hero-ink)}
+.tech video{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;background:#0f1115}
+.tech-phone video{object-position:top}
+.tech-body{display:flex;flex-direction:column;flex:1;gap:8px;padding:14px 16px 16px}
+.tech b{font:800 20px/1.18 var(--display);letter-spacing:-.015em}
+.tech-body span{font-size:15px;line-height:1.42;color:var(--hero-muted)}
+.tech small{margin-top:auto;padding-top:4px;font-size:13px;line-height:1.35;font-weight:600;color:var(--copper-light)}
+@media (max-width:700px){
+  .hero-tech{padding:30px 0 34px}
+  .hero-tech h1{font-size:33px;margin-bottom:20px}
+  .techs{grid-template-columns:1fr;gap:12px}
+  .tech{flex-direction:row}
+  .tech{position:relative;min-height:124px}
+  .tech video{position:absolute;left:0;top:0;width:36%;height:100%;aspect-ratio:auto}
+  .tech-body{margin-left:36%;padding:12px 14px;gap:5px;min-width:0}
+  .tech b{font-size:18px}
+  .tech-body span{font-size:14.5px;line-height:1.38}
+  .tech-left video{object-position:left}
+  .proof-career b{font-size:21px}
+}
+@media (max-height:480px) and (min-width:701px){.hero-tech{padding-top:20px}.hero-tech .kicker{margin-bottom:10px}.hero-tech h1{font-size:30px;margin-bottom:16px}.hero-tech h1 em{display:inline}}

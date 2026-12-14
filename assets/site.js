@@ -10,3 +10,7 @@
     document.addEventListener(e, unmute, { once: true, capture: true });
   });
 })();
+// The home tiles loop without controls, so visitors who ask for less motion get the still posters.
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  document.querySelectorAll(".tech video").forEach(function (v) { v.removeAttribute("autoplay"); v.pause(); });
+}
