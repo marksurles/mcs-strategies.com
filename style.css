@@ -321,3 +321,9 @@ section.alt .card{background:var(--bg)}
   .proof-career b{font-size:21px}
 }
 @media (max-height:480px) and (min-width:701px){.hero-tech{padding-top:20px}.hero-tech .kicker{margin-bottom:10px}.hero-tech h1{font-size:30px;margin-bottom:16px}.hero-tech h1 em{display:inline}}
+
+/* Positioning v1: audience line under the hero lede; "for a product company" line on each proof row */
+.hero-tech .lede{margin:-8px 0 10px}
+.hero .aud{font:700 13px/1.3 var(--font);letter-spacing:.08em;text-transform:uppercase;color:var(--hero-muted);margin:0 0 28px}
+.for{border-left:3px solid var(--copper);padding:2px 0 2px 12px;margin:0 0 14px;font-size:15.5px;line-height:1.5}
+.for b{color:var(--accent)}
