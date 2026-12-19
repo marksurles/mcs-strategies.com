@@ -9,6 +9,7 @@ with the custom domain in `CNAME`.
 | `pillsheet/` | PillSheet support page and the generated Terms & Privacy page |
 | `assets/` | Images, the social preview image, icons |
 | `tools/build_privacy.py` | Regenerates `pillsheet/privacy.html` from the app's `Terms.swift` (never hand-edit that page) |
+| `tools/build_og_home.py` | Renders the home link-preview card `assets/og-home.jpg` (`uv run tools/build_og_home.py`); rerun when the headline or tile names change, and bump `?v=` on `og:image` |
 | `tools/check_site.py` | Pre-publish gate: links, anchors, placeholders, header drift, privacy sync |
 
 ```bash
