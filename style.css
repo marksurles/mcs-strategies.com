@@ -347,3 +347,74 @@ section.alt .card{background:var(--bg)}
 .for b{color:var(--accent)}
 @media (max-width:1000px) and (min-width:701px){.hero-herd .lede{max-width:22em;font-size:18px}.herd-note{max-width:24em}}
 .hero-herd .btn-ghost{background:rgba(12,38,54,.62)}
+
+
+/* Home, career strip through Proof: color taken from the herd film (copper hide, dry grass, acacia, sky) and its own pictures. */
+:root{--sand:#F4E7CE;--sand-line:#DDC79F;--sky:#D9E7F1;--copper-deep:#A3461A;--acacia:#43602F;--sand-label:#A3461A}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sand:#2A2115;--sand-line:#4B3C26;--sky:#122635;--copper-deep:#8F3E18;--acacia:#3A5429;--sand-label:#F09A66}}
+.proof-career{background:var(--copper-deep);border:0}
+.proof-career li{border-color:rgba(255,255,255,.45)}
+.proof-career b{color:#fff}
+.proof-career span{color:#FBE9DD}
+
+.home-about{background:var(--sand)}
+.home-about .eyebrow{color:var(--sand-label)}
+.home-about .about-grid{align-items:start}
+.career{background:var(--hero);color:#fff;border-radius:18px;padding:28px 28px 8px;box-shadow:0 16px 40px rgba(60,40,10,.22)}
+.career .about-photo{border:4px solid var(--copper-light)}
+.career .timeline{margin-left:6px;border-color:rgba(255,255,255,.28)}
+.career .timeline li::before{background:var(--hero);border-color:#7DB4E0}
+.career .timeline li:first-child::before{border-color:var(--copper-light)}
+.career .timeline .yr{color:#F09A66}
+.career .timeline .org{color:#B9C9D8}
+
+/* Heading on the savanna; the three cards overlap its lower edge. */
+.home-help{position:relative;background:var(--sky);overflow:hidden}
+.home-help::before{content:"";position:absolute;inset:0 0 auto;height:440px;background:var(--hero)}
+.home-help .band-art{position:absolute;right:0;top:0;width:min(calc(50% + 150px),calc(100% - 370px));height:440px;object-fit:cover;object-position:62% 40%;
+  -webkit-mask-image:linear-gradient(90deg,transparent 4%,#000 48%);mask-image:linear-gradient(90deg,transparent 4%,#000 48%)}
+.home-help .wrap{position:relative}
+.home-help .section-head{max-width:500px;min-height:232px;margin-bottom:32px;color:#fff}
+.home-help .section-head .eyebrow,.proof-band .eyebrow{font-size:13px;color:#F09A66;margin-bottom:12px}
+.home-help .section-head p:last-child,.proof-band p:last-child{color:#DCE6EE}
+.home-help .card{border:0;color:#fff;background:#14537E;box-shadow:0 14px 34px rgba(10,34,51,.25)}
+.home-help .card:nth-child(2){background:var(--copper-deep)}
+.home-help .card:nth-child(3){background:var(--acacia)}
+.home-help .card .num{font-size:44px;letter-spacing:-.02em;color:rgba(255,255,255,.6)}
+.home-help .card ul,.home-help .card .muted{color:#F3F6F8}
+.home-help .how{max-width:none}
+.needs{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.needs li{grid-column:span 2;background:var(--surface);border-top:5px solid #14537E;border-radius:12px;padding:20px 22px;font-size:16px;line-height:1.5}
+.needs li:nth-child(n+4){grid-column:span 3}
+.needs li:nth-child(even){border-color:var(--copper)}
+.needs li:last-child{background:var(--hero);border-color:var(--copper-light);color:#DCE6EE}
+.needs strong{display:block;font-size:18px;margin-bottom:4px}
+.needs li:last-child strong{color:#fff}
+
+.home-work{padding-top:0}
+.proof-band{position:relative;overflow:hidden;background:var(--hero);color:#fff;margin-bottom:64px}
+.proof-band .band-art{position:absolute;right:max(24px,calc(50% - 540px));top:50%;height:124%;width:auto;max-width:none;transform:translateY(-50%);mix-blend-mode:screen;
+  -webkit-mask-image:radial-gradient(closest-side,#000 72%,transparent);mask-image:radial-gradient(closest-side,#000 72%,transparent)}
+.proof-band .section-head{position:relative;max-width:1080px;margin:0 auto;padding-top:72px;padding-bottom:72px}
+.proof-band h2,.proof-band p{max-width:600px}
+@media (max-width:900px){
+  .home-help::before{height:480px}
+  .home-help .band-art{height:480px}
+  .home-help .section-head{max-width:420px}
+  .needs li,.needs li:nth-child(n+4){grid-column:1/-1}
+  .proof-band .band-art{opacity:.35}
+}
+@media (max-width:700px){
+  .home-help{padding-top:calc(52vw + 28px)}
+  .home-help .band-art{width:100%;height:52vw;-webkit-mask-image:none;mask-image:none}
+  .home-help::before{height:calc(52vw + 330px)}
+  .home-help .section-head{min-height:0;max-width:none}
+  .career{padding:22px 20px 4px}
+  .proof-band{margin-bottom:44px}
+  .proof-band .section-head{padding-top:52px;padding-bottom:52px}
+  .proof-band .band-art{right:-120px}
+}
+@media print{.home-help::before,.band-art{display:none}.home-help .section-head,.home-help .card,.proof-band,.proof-career b,.proof-career span,.career{color:#000}}
+/* Menu jumps stop below the sticky header, which wraps to two lines on phones. */
+.home-help,.home-work{scroll-margin-top:64px}
+@media (max-width:560px){.home-help,.home-work{scroll-margin-top:98px}}
