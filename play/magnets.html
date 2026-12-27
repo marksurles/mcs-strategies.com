@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Play with magnets</title>
+<meta name="description" content="Bar magnets you can pull, flip and snap together, with iron filings that follow the field. After the Sculpt exhibit at the Exploratorium in San Francisco.">
+<link rel="canonical" href="https://mcs-strategies.com/play/magnets.html">
+<meta property="og:type" content="website"><meta property="og:title" content="Play with magnets">
+<meta property="og:description" content="Bar magnets you can pull, flip and snap together, with iron filings that follow the field. After the Sculpt exhibit at the Exploratorium in San Francisco.">
+<meta property="og:url" content="https://mcs-strategies.com/play/magnets.html">
+<meta property="og:image" content="https://mcs-strategies.com/assets/play/og-magnets.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="play.css">
+</head>
+<body class="magnets" data-mode="table">
+<canvas id="view" aria-label="Bar magnets you can drag"></canvas>
+<header><a href="./">Sculpt Play</a><h1>Magnets</h1></header>
+<p class="hint"><span>Drag a magnet. Double-tap one to flip it.</span></p>
+<nav class="bar" aria-label="Controls">
+  <div class="seg" role="group" aria-label="Where"><button data-mode="table">Table</button><button data-mode="space">Space</button></div>
+  <div class="seg" role="group" aria-label="How many"><button data-set="pair">Two</button><button data-set="six">Six</button><button data-set="pile">Pile</button></div>
+  <button id="add">Add one</button>
+  <button id="sound" aria-pressed="true">Sound</button>
+</nav>
+<script type="module" src="magnets.js"></script>
+</body></html>
