@@ -346,3 +346,4 @@ section.alt .card{background:var(--bg)}
 .for{border-left:3px solid var(--copper);padding:2px 0 2px 12px;margin:0 0 14px;font-size:15.5px;line-height:1.5}
 .for b{color:var(--accent)}
 @media (max-width:1000px) and (min-width:701px){.hero-herd .lede{max-width:22em;font-size:18px}.herd-note{max-width:24em}}
+.hero-herd .btn-ghost{background:rgba(12,38,54,.62)}
