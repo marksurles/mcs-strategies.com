@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>A calf that taught itself to walk</title>
+<meta name="description" content="A giraffe calf that taught itself to walk and follow its mother, with a brain of 986 numbers. Lead them across the savanna, look inside, or raise one from birth.">
+<link rel="canonical" href="https://mcs-strategies.com/play/calf.html">
+<meta property="og:type" content="website"><meta property="og:title" content="A calf that taught itself to walk">
+<meta property="og:description" content="A giraffe calf that taught itself to walk and follow its mother, with a brain of 986 numbers. Lead them across the savanna, look inside, or raise one from birth.">
+<meta property="og:url" content="https://mcs-strategies.com/play/calf.html">
+<meta property="og:image" content="https://mcs-strategies.com/assets/play/og-calf.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="stylesheet" href="play.css">
+</head>
+<body class="giraffes calf">
+<canvas id="view" aria-label="A giraffe calf learning to walk and to follow its mother. Tap the ground to lead her."></canvas>
+<header><a href="./">Sculpt Play</a><h1>First steps</h1><button id="about">How it works</button></header>
+<div id="key" class="note" hidden><b>Blue</b> is how far each joint can bend. <b>Red</b> means it is against its limit.</div>
+<section class="learn" aria-live="off">
+  <p><strong id="what"></strong><span id="now"></span></p>
+  <input id="age" type="range" min="0" max="0" value="0" aria-label="Look back at how it moved earlier">
+  <p class="fine" id="lives"></p>
+  <p class="fine" id="hint">Tap the ground to show Momma where to go.</p>
+</section>
+<nav class="bar" aria-label="Controls"><button id="skip" hidden>Skip ahead</button><button id="bones" aria-pressed="false">Bones</button><button id="pause" aria-label="Pause or resume learning">Keep learning</button><button id="again">Start from birth</button></nav>
+<dialog id="info" aria-labelledby="info-title">
+  <form method="dialog"><button aria-label="Close">Close</button></form>
+  <h2 id="info-title">A calf that taught itself to walk</h2>
+  <p>Nobody animated this calf. A small neural network works its leg muscles, and it learned to use them by falling over thousands of times. Its mother is different: I programmed how she walks.</p>
+  <h3>Things to try</h3>
+  <ul>
+    <li><b>Tap the ground.</b> The mother walks there and the calf follows. She waits if it falls behind.</li>
+    <li><b>Drag the calf</b> to tug it and see if it keeps its feet.</li>
+    <li><b>Drag the slider back</b> to see how it moved earlier in its training, from its first wobbles.</li>
+    <li><b>Bones</b> shows the skeleton. Blue fans are how far each joint can bend; red means it has hit its limit.</li>
+    <li><b>Start from birth</b> gives you a newborn that learns on your own device. It takes a few minutes, longer on a phone, and some calves are slow. <b>Skip ahead</b> brings the practiced one back.</li>
+    <li>Drag the background to look around. Scroll or pinch to zoom.</li>
+  </ul>
+  <h3>The body</h3>
+  <p>The calf is a skeleton under gravity. Its bones can't stretch and its joints stop where they should: the front knee folds back but barely forward. Muscles only turn one bone against another, so the calf moves only by pushing off the ground. The bones are held rigid by the same method that keeps chemical bonds at fixed lengths in <a href="/sculpt/">Sculpt</a>, my protein modeling program.</p>
+  <h3>The brain</h3>
+  <p>Sixty times a second it senses its balance, its joints, the weight on each hoof, which way its mother is, and whether she is far enough away to walk to. It answers with how hard to swing, fold and spread each leg. One network runs both sides of the body, half a step apart.</p>
+  <h3>How it learned</h3>
+  <p>By trial and error. Each round tries 96 slightly different brains, scores them on staying up, making headway and stepping properly, and shifts toward the ones that did better. It learned to walk first, then to follow its mother and stand quietly beside her.</p>
+  <p>It isn't a blank slate. Like a real calf, it is born with a stepping reflex and a reflex to catch itself when it tips. Balance and getting anywhere had to be learned.</p>
+  <h3>By the numbers</h3>
+  <table>
+    <tr><th>Brain size</th><td>986 weights, about 4 KB</td></tr>
+    <tr><th>Brain layout</th><td>42 senses, 20 hidden cells, 6 muscle commands, used once for each side</td></tr>
+    <tr><th>Degrees of freedom</th><td>50: 6 for the body as a whole, 44 for how it bends</td></tr>
+    <tr><th>Skeleton</th><td>31 points held by 43 fixed lengths</td></tr>
+    <tr><th>Leg joints</th><td>16, four to a leg, each with a limited range</td></tr>
+    <tr><th>Muscle commands</th><td>12, three to a leg</td></tr>
+    <tr><th>Physics</th><td>240 steps for each second of the calf's time</td></tr>
+    <tr><th>Practice</th><td>About 47,500 short lives: some 50 hours of calf time in 7 minutes on a Mac</td></tr>
+    <tr><th>Result</th><td>No falls in 46 of 48 trials of 40 seconds, following its mother over hills</td></tr>
+  </table>
+  <p class="fine">The joint ranges are estimates for large hoofed animals, not measurements of giraffes. The calf can't feel its mother's body, so it sometimes brushes through her legs. Everything runs in your browser.</p>
+</dialog>
+<script type="module" src="calf.js"></script>
+</body></html>
